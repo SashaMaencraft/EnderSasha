@@ -2542,71 +2542,63 @@
             }
         }
 
+/* ===== ОСОБЫЙ СВЕТ ДЛЯ БИОГРАФИИ (ОПТИМИЗИРОВАНО) ===== */
 .bio-glow-wrap {
     position: relative;
     border-radius: clamp(1.2rem, 3vw, 2rem);
     padding: 2px;
     margin: 0 0 0.5rem;
+    /* статичный градиент вместо анимации */
     background: linear-gradient(135deg,
         rgba(0, 212, 255, 0.55),
         rgba(167, 139, 250, 0.45),
         rgba(245, 215, 110, 0.55),
         rgba(0, 212, 255, 0.55));
+    /* убрали animation: bioBorderFlow */
     box-shadow: 0 0 15px rgba(0, 212, 255, 0.15);
     overflow: hidden;
-}
+        }
 
-/* Тяжёлые анимации только на устройствах с мышью и широким экраном */
-@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
-    .bio-glow-wrap {
-        background-size: 300% 300%;
-        animation: bioBorderFlow 8s ease infinite;
-        box-shadow:
-            0 0 25px rgba(0, 212, 255, 0.25),
-            0 0 60px rgba(167, 139, 250, 0.15),
-            inset 0 0 30px rgba(245, 215, 110, 0.06);
-    }
+        @keyframes bioBorderFlow {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
 
-    .bio-glow-wrap::before {
-        content: '';
-        position: absolute;
-        top: -60%;
-        left: -60%;
-        width: 220%;
-        height: 220%;
-        background: conic-gradient(from 0deg,
-            transparent 0deg,
-            rgba(0, 212, 255, 0.18) 60deg,
-            transparent 120deg,
-            rgba(245, 215, 110, 0.18) 200deg,
-            transparent 260deg,
-            rgba(167, 139, 250, 0.18) 320deg,
-            transparent 360deg);
-        animation: bioRotate 10s linear infinite;
-        pointer-events: none;
-        z-index: 0;
-    }
+        .bio-glow-wrap::before {
+            content: '';
+            position: absolute;
+            top: -60%;
+            left: -60%;
+            width: 220%;
+            height: 220%;
+            background: conic-gradient(from 0deg,
+                transparent 0deg,
+                rgba(0, 212, 255, 0.18) 60deg,
+                transparent 120deg,
+                rgba(245, 215, 110, 0.18) 200deg,
+                transparent 260deg,
+                rgba(167, 139, 250, 0.18) 320deg,
+                transparent 360deg);
+            animation: bioRotate 10s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
 
-    @keyframes bioBorderFlow {
-        0%   { background-position: 0% 50%; }
-        50%  { background-position: 100% 50%; }
-        100% { background-position: 0% 50%; }
-    }
+        @keyframes bioRotate {
+            to { transform: rotate(360deg); }
+        }
 
-    @keyframes bioRotate {
-        to { transform: rotate(360deg); }
-    }
-}
-
-.bio-glow-inner {
-    position: relative;
-    z-index: 1;
-    background: var(--card-bg);   /* уже непрозрачный на 0.92 */
-    border-radius: calc(clamp(1.2rem, 3vw, 2rem) - 2px);
-    padding: clamp(1rem, 2.5vw, 1.8rem) /* ... остальное без изменений */;
-    /* backdrop-filter: blur(14px); — УБРАТЬ */
-    /* -webkit-backdrop-filter: blur(14px); — УБРАТЬ */
-}
+        .bio-glow-inner {
+            position: relative;
+            z-index: 1;
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: calc(clamp(1.2rem, 3vw, 2rem) - 2px);
+            padding: clamp(1rem, 2.5vw, 1.8rem) clamp(1rem, 2.5vw, 2rem);
+            overflow: hidden;
+        }
 
         .bio-glow-inner::after {
             content: '';
@@ -2710,9 +2702,14 @@
                         </div>
                         <div class="tagline" style="margin-top: 0.2rem; font-size: clamp(0.8rem, 1.5vw, 0.9rem); color: #6a7fa0; flex-wrap: wrap; gap: 0.4rem 0.8rem;">
                             <span><i class="fas fa-map-pin"></i> Россия · 23 года</span>
-                            <span class="status-item">
-                                <i class="fas fa-heart"></i> Не женат, детей не имеет
-                            </span>
+<span class="status-item">
+    <i class="fas fa-heart"></i>
+    Верификацирован
+</span>
+<span class="status-item">
+    <i class="fas fa-heart-broken"></i>
+    Не женат, детей не имеет
+</span>
                             <span class="foreign-agent-badge" tabindex="0">
                                 <i class="fas fa-shield-alt"></i> Не является иноагентом
                                 <span class="tooltip-fa">
