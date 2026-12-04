@@ -19,6 +19,124 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+/* ===== АНИМИРОВАННАЯ ОБВОДКА КАРТОЧЕК ДОНАТОВ ===== */
+.donate-container .platform-card {
+    position: relative;
+    border: none;
+    background-image: linear-gradient(120deg,
+        rgba(0, 212, 255, 0.55) 0%,
+        rgba(167, 139, 250, 0.55) 25%,
+        rgba(0, 212, 255, 0.55) 50%,
+        rgba(251, 191, 36, 0.55) 75%,
+        rgba(0, 212, 255, 0.55) 100%);
+    background-size: 300% 100%;
+    background-position: 0% 50%;
+    animation: donateBorderFlow 6s linear infinite;
+    box-shadow: inset 0 0 0 2px var(--bg-gradient-start);
+}
+
+@keyframes donateBorderFlow {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+}
+
+.donate-container .platform-card::before {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border-radius: calc(clamp(16px, 3vw, 24px) - 2px);
+    background: var(--platform-bg);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.donate-container .platform-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== НЕАКТИВНАЯ КАРТОЧКА (СберБанк) ===== */
+.donate-container .platform-card.disabled {
+    cursor: not-allowed;
+    filter: grayscale(1) brightness(0.6);
+    animation: none;
+    background-image: linear-gradient(120deg, #4a4a4a 0%, #3a3a3a 100%);
+    background-size: 100% 100%;
+    box-shadow: inset 0 0 0 2px #1a1a1a;
+}
+
+.donate-container .platform-card.disabled:hover {
+    transform: none;
+}
+
+.donate-container .platform-card.disabled .arrow {
+    display: none;
+}
+
+.donate-container .platform-card.disabled .tooltip-disabled {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    background: #1a1f2e;
+    color: #ffb3b3;
+    padding: 10px 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 107, 107, 0.35);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+    font-size: clamp(0.75rem, 1.2vw, 0.85rem);
+    font-style: italic;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+    z-index: 999;
+}
+
+.donate-container .platform-card.disabled .tooltip-disabled::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: #1a1f2e;
+}
+
+.donate-container .platform-card.disabled:hover .tooltip-disabled,
+.donate-container .platform-card.disabled.touched .tooltip-disabled {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 768px) {
+    .donate-container .platform-card.disabled .tooltip-disabled {
+        left: 0;
+        transform: translateX(-10%) translateY(6px);
+        white-space: normal;
+        max-width: calc(100vw - 32px);
+    }
+    .donate-container .platform-card.disabled:hover .tooltip-disabled,
+    .donate-container .platform-card.disabled.touched .tooltip-disabled {
+        transform: translateX(-10%) translateY(0);
+    }
+    .donate-container .platform-card.disabled .tooltip-disabled::after {
+        left: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .donate-container .platform-card {
+        animation: none;
+        background-image: none;
+        box-shadow: inset 0 0 0 2px rgba(0, 212, 255, 0.4);
+    }
+}
         :root {
             --bg-gradient-start: #0b0d15;
             --bg-gradient-end: #13161f;
@@ -2775,6 +2893,29 @@
                         <a href="https://www.tinkoff.ru/rm/r_ZCBhQXGUtt.twPLRrzefk/4aCXQ33211" target="_blank" rel="noopener noreferrer" class="platform-card">
                             <div class="platform-info"><div class="platform-icon">💳</div><div class="platform-name"><h3>Т-Банк (СБП)</h3><p>Прямой перевод по ссылке</p></div></div>
                             <div class="arrow">→</div>
+                            <a href="https://vtb.paymo.ru/collect-money/?transaction=472a62a6-8697-47b4-a15a-a4330724e926"
+       class="platform-card"
+       target="_blank"
+       rel="noopener noreferrer">
+        <div class="platform-info">
+            <div class="platform-icon" style="color: #0a5bff;"><i class="fas fa-university"></i></div>
+            <div class="platform-name">
+                <h3>ВТБ</h3>
+                <p>Быстрый перевод через Paymo</p>
+            </div>
+        </div>
+        <i class="fas fa-chevron-right arrow"></i>
+    </a>
+    <div class="platform-card disabled" tabindex="0" aria-disabled="true">
+        <div class="platform-info">
+            <div class="platform-icon" style="color: #21a038;"><i class="fas fa-credit-card"></i></div>
+            <div class="platform-name">
+                <h3>СберБанк</h3>
+                <p>Временно недоступен</p>
+            </div>
+        </div>
+        <span class="tooltip-disabled">Извините, сервис отключён или недоступен</span>
+    </div>
                         </a>
                     </div>
                     <div class="divider">другие способы</div>
@@ -2847,6 +2988,11 @@
                             <div class="link-title">📊 Информационная система <span class="badge-light">система</span></div>
                             <div class="link-meta">sashamaencraft.github.io/Information-system/</div>
                             <div class="link-desc"><span class="minitag info">данные</span> аналитика, портал</div>
+                        </a>
+                        <a href="https://sashamaencraft.github.io/Orange-maple/" class="link-card glass-tile secondary" target="_blank" rel="noopener noreferrer">
+                            <div class="link-title">🍁 Orange Maple <span class="badge-light">сайт</span></div>
+                            <div class="link-meta">sashamaencraft.github.io/Orange-maple/</div>
+                            <div class="link-desc"><span class="minitag">проект</span> новый сайт</div>
                         </a>
                     </section>
                     <div class="bottom-actions">
