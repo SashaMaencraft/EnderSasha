@@ -17,7 +17,6 @@
             min-height: 100vh;
             overflow-x: hidden;
             color: #fff;
-            cursor: crosshair;
             -webkit-tap-highlight-color: transparent;
         }
 
@@ -319,7 +318,6 @@
 </head>
 <body>
     <div class="dark-overlay"></div>
-
     <div class="gradient-orb orb1"></div>
     <div class="gradient-orb orb2"></div>
     <div class="gradient-orb orb3"></div>
@@ -367,7 +365,6 @@
         
         <h1>Смотри в будущее</h1>
         <p>Глаз следит за курсором на ПК и реагирует на касания на телефоне.</p>
-        <!-- Кнопка "Начать" теперь является ссылкой -->
         <a href="about.html" class="cta">Начать</a>
     </section>
 
@@ -378,7 +375,7 @@
 
         if (burger && navMenu) {
             burger.addEventListener('click', function(e) {
-                e.stopPropagation();
+                e.preventDefault();
                 burger.classList.toggle('open');
                 navMenu.classList.toggle('open');
             });
@@ -391,52 +388,58 @@
             });
         }
 
-        // Анимация глаза
+        // Глаз
         const eye = document.getElementById('eye');
         const iris = document.getElementById('iris');
-        let mouseX = window.innerWidth / 2;
-        let mouseY = window.innerHeight / 2;
+        
+        if (eye && iris) {
+            let mouseX = window.innerWidth / 2;
+            let mouseY = window.innerHeight / 2;
 
-        document.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-        });
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
 
-        function handleTouch(e) {
-            if (e.touches && e.touches.length > 0) {
-                if (e.cancelable) e.preventDefault();
-                mouseX = e.touches[0].clientX;
-                mouseY = e.touches[0].clientY;
+            document.addEventListener('touchstart', (e) => {
+                if (e.touches && e.touches.length > 0) {
+                    mouseX = e.touches[0].clientX;
+                    mouseY = e.touches[0].clientY;
+                }
+            }, { passive: true });
+
+            document.addEventListener('touchmove', (e) => {
+                if (e.touches && e.touches.length > 0) {
+                    mouseX = e.touches[0].clientX;
+                    mouseY = e.touches[0].clientY;
+                }
+            }, { passive: true });
+
+            let posX = 0, posY = 0;
+
+            function animateEye() {
+                const rect = eye.getBoundingClientRect();
+                const eyeCenterX = rect.left + rect.width / 2;
+                const eyeCenterY = rect.top + rect.height / 2;
+
+                const dx = mouseX - eyeCenterX;
+                const dy = mouseY - eyeCenterY;
+                const angle = Math.atan2(dy, dx);
+                const distance = Math.min(Math.hypot(dx, dy), rect.width * 0.15);
+
+                const targetX = Math.cos(angle) * distance;
+                const targetY = Math.sin(angle) * distance;
+
+                posX += (targetX - posX) * 0.18;
+                posY += (targetY - posY) * 0.18;
+
+                iris.style.transform = `translate(calc(-50% + ${posX}px), calc(-50% + ${posY}px))`;
+
+                requestAnimationFrame(animateEye);
             }
+
+            animateEye();
         }
-
-        document.addEventListener('touchstart', handleTouch, { passive: false });
-        document.addEventListener('touchmove', handleTouch, { passive: false });
-
-        let posX = 0, posY = 0;
-
-        function animateEye() {
-            const rect = eye.getBoundingClientRect();
-            const eyeCenterX = rect.left + rect.width / 2;
-            const eyeCenterY = rect.top + rect.height / 2;
-
-            const dx = mouseX - eyeCenterX;
-            const dy = mouseY - eyeCenterY;
-            const angle = Math.atan2(dy, dx);
-            const distance = Math.min(Math.hypot(dx, dy), rect.width * 0.15);
-
-            const targetX = Math.cos(angle) * distance;
-            const targetY = Math.sin(angle) * distance;
-
-            posX += (targetX - posX) * 0.18;
-            posY += (targetY - posY) * 0.18;
-
-            iris.style.transform = `translate(calc(-50% + ${posX}px), calc(-50% + ${posY}px))`;
-
-            requestAnimationFrame(animateEye);
-        }
-
-        animateEye();
     </script>
 </body>
 </html>

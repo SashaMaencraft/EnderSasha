@@ -17,7 +17,6 @@
             min-height: 100vh;
             overflow-x: hidden;
             color: #fff;
-            cursor: crosshair;
             -webkit-tap-highlight-color: transparent;
         }
 
@@ -332,7 +331,6 @@
 </head>
 <body>
     <div class="dark-overlay"></div>
-
     <div class="gradient-orb orb1"></div>
     <div class="gradient-orb orb2"></div>
     <div class="gradient-orb orb3"></div>
@@ -377,40 +375,28 @@
 
         <div class="blog-list">
             <a href="#" class="blog-card reveal">
-                <div class="blog-meta">
-                    <span class="blog-tag">Разработка</span>
-                    <span>12 октября 2026</span>
-                </div>
+                <div class="blog-meta"><span class="blog-tag">Разработка</span><span>12 октября 2026</span></div>
                 <h2>Как мы создавали анимированный глаз на CSS и JS</h2>
                 <p>Разбираем процесс создания интерактивного элемента, который следит за курсором. От математики до оптимизации анимаций.</p>
                 <span class="read-more">Читать далее <span>→</span></span>
             </a>
 
             <a href="#" class="blog-card reveal" style="transition-delay: 0.1s;">
-                <div class="blog-meta">
-                    <span class="blog-tag">OpenSource</span>
-                    <span>5 сентября 2026</span>
-                </div>
+                <div class="blog-meta"><span class="blog-tag">OpenSource</span><span>5 сентября 2026</span></div>
                 <h2>Почему OpenSource важен для начинающих разработчиков</h2>
                 <p>Рассказываю о том, как участие в открытых проектах помогло мне найти первых заказчиков и прокачать навыки.</p>
                 <span class="read-more">Читать далее <span>→</span></span>
             </a>
 
             <a href="#" class="blog-card reveal" style="transition-delay: 0.2s;">
-                <div class="blog-meta">
-                    <span class="blog-tag">Геймдев</span>
-                    <span>20 августа 2026</span>
-                </div>
+                <div class="blog-meta"><span class="blog-tag">Геймдев</span><span>20 августа 2026</span></div>
                 <h2>Моды для Minecraft, которые изменили мой взгляд на код</h2>
                 <p>Первый мод в 14 лет, первые баги, первый успех. Делюсь опытом создания игровых модификаций и серверов.</p>
                 <span class="read-more">Читать далее <span>→</span></span>
             </a>
 
             <a href="#" class="blog-card reveal" style="transition-delay: 0.3s;">
-                <div class="blog-meta">
-                    <span class="blog-tag">Дизайн</span>
-                    <span>2 июля 2026</span>
-                </div>
+                <div class="blog-meta"><span class="blog-tag">Дизайн</span><span>2 июля 2026</span></div>
                 <h2>Тёмная тема: как сделать её не скучной</h2>
                 <p>Разбавляем черный фон градиентами, стеклянными панелями и неоновыми акцентами. Принципы современного UI.</p>
                 <span class="read-more">Читать далее <span>→</span></span>
@@ -424,7 +410,7 @@
 
         if (burger && navMenu) {
             burger.addEventListener('click', function(e) {
-                e.stopPropagation();
+                e.preventDefault();
                 burger.classList.toggle('open');
                 navMenu.classList.toggle('open');
             });
@@ -438,7 +424,7 @@
         }
 
         const revealItems = document.querySelectorAll('.reveal');
-        if ('IntersectionObserver' in window) {
+        if (revealItems.length > 0 && 'IntersectionObserver' in window) {
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
@@ -448,7 +434,7 @@
                 });
             }, { threshold: 0.12 });
             revealItems.forEach((el) => observer.observe(el));
-        } else {
+        } else if (revealItems.length > 0) {
             revealItems.forEach((el) => el.classList.add('visible'));
         }
     </script>

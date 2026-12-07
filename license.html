@@ -17,7 +17,6 @@
             min-height: 100vh;
             overflow-x: hidden;
             color: #fff;
-            cursor: crosshair;
             -webkit-tap-highlight-color: transparent;
         }
 
@@ -330,7 +329,6 @@
 </head>
 <body>
     <div class="dark-overlay"></div>
-
     <div class="gradient-orb orb1"></div>
     <div class="gradient-orb orb2"></div>
     <div class="gradient-orb orb3"></div>
@@ -415,7 +413,7 @@
 
         if (burger && navMenu) {
             burger.addEventListener('click', function(e) {
-                e.stopPropagation();
+                e.preventDefault();
                 burger.classList.toggle('open');
                 navMenu.classList.toggle('open');
             });
@@ -429,7 +427,7 @@
         }
 
         const revealItems = document.querySelectorAll('.reveal');
-        if ('IntersectionObserver' in window) {
+        if (revealItems.length > 0 && 'IntersectionObserver' in window) {
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
@@ -439,7 +437,7 @@
                 });
             }, { threshold: 0.12 });
             revealItems.forEach((el) => observer.observe(el));
-        } else {
+        } else if (revealItems.length > 0) {
             revealItems.forEach((el) => el.classList.add('visible'));
         }
     </script>
