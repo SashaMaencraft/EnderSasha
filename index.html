@@ -528,7 +528,7 @@
             <i>⚠️</i> Внимание!
         </div>
         <div class="toast-body">
-            Вы на сайте больше 3 часов! Пожалуйста, перейдите на любую другую страницу, чтобы вернуть обычный вид.
+            Вы на сайте больше 1 часа! Пожалуйста, перейдите на любую другую страницу, чтобы вернуть обычный вид.
         </div>
         <div class="toast-hint">
             <i>💡</i> Нажмите на любую ссылку в меню, чтобы сбросить время.
@@ -659,7 +659,7 @@
             }
         }
 
-        // Проверка 2: Красный режим (нахождение на сайте > 3 часов)
+        // Проверка 2: Красный режим (нахождение на сайте > 1 часа)
         function checkStayTime() {
             let startTime = localStorage.getItem('siteStartTime');
             
@@ -667,10 +667,11 @@
             if (!startTime) {
                 localStorage.setItem('siteStartTime', Date.now());
             } else {
+                // Изменено с 3 часов на 1 час
                 const elapsedHours = (Date.now() - parseInt(startTime)) / 1000 / 60 / 60;
                 
-                // Если прошло больше 3 часов
-                if (elapsedHours >= 3) {
+                // Если прошло больше 1 часа
+                if (elapsedHours >= 1) {
                     if (!document.body.classList.contains('red-mode')) {
                         document.body.classList.add('red-mode');
                         // Глаз принудительно поворачиваем в месяц
