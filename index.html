@@ -22,7 +22,7 @@
             min-height: 100vh;
             overflow-x: hidden;
             color: #fff;
-            transition: background 2s ease, color 2s ease;
+            transition: background 1s ease, color 1s ease;
             -webkit-tap-highlight-color: transparent;
         }
 
@@ -33,7 +33,7 @@
             background: rgba(calc(50 * var(--red-intensity)), 0, 0, calc(0.4 + 0.2 * var(--red-intensity)));
             pointer-events: none;
             z-index: 0;
-            transition: background 2s ease;
+            transition: background 1s ease;
         }
 
         .gradient-orb {
@@ -42,7 +42,7 @@
             filter: blur(100px);
             pointer-events: none;
             z-index: 0;
-            transition: background 2s ease;
+            transition: background 1s ease;
         }
         .orb1 {
             width: 500px; height: 500px;
@@ -236,7 +236,7 @@
             overflow: hidden;
             box-shadow: 0 0 60px rgba(255, 255, 255, 0.1);
             clip-path: ellipse(50% 50% at 50% 50%);
-            transition: all 2s ease;
+            transition: all 1s ease;
         }
 
         .iris {
@@ -248,7 +248,7 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            transition: transform 0.1s ease-out, box-shadow 2s ease, background 2s ease;
+            transition: transform 0.1s ease-out, box-shadow 1s ease, background 1s ease;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -262,7 +262,7 @@
             position: absolute;
             top: 15%;
             left: 15%;
-            transition: opacity 2s ease;
+            transition: opacity 1s ease;
         }
 
         @keyframes blink {
@@ -476,10 +476,10 @@
         </div>
         <div class="secret-text">
             <strong>2. Красный режим</strong><br>
-            Если не уходить с главной страницы больше 30 минут, сайт начнет медленно краснеть. Через час он станет полностью багровым, а главный глаз превратится в месяц 🌙.
+            Если не уходить с главной страницы, сайт начнет медленно краснеть. Ровно через <strong>30 минут</strong> он станет полностью багровым, а главный глаз превратится в месяц 🌙.
         </div>
         <div class="secret-text" style="margin-bottom: 0; font-size: 0.8rem; opacity: 0.5;">
-            Чтобы вернуть всё обратно, просто перейди на другую страницу.
+            Чтобы вернуть всё обратно, просто перезагрузи страницу или перейди на другую.
         </div>
     </div>
     <div class="secret-toggle" id="secretToggle">👁️</div>
@@ -614,37 +614,36 @@
             }
         }
 
-        // Проверка 2: Плавное покраснение (от 30 до 60 минут)
+        // --- ИСПРАВЛЕННАЯ ЛОГИКА КРАСНОГО РЕЖИМА ---
+        // Используем переменную в памяти, а не sessionStorage, чтобы таймер
+        // сбрасывался при обновлении страницы.
+        let pageStartTime = Date.now(); 
+
         function checkStayTime() {
-            let startTime = sessionStorage.getItem('siteStartTime');
-            if (!startTime) {
-                sessionStorage.setItem('siteStartTime', Date.now());
-            } else {
-                const elapsedMinutes = (Date.now() - parseInt(startTime)) / 1000 / 60;
-                
-                // Плавное покраснение с 30-й по 60-ю минуту
-                let intensity = 0;
-                if (elapsedMinutes > 30) {
-                    intensity = (elapsedMinutes - 30) / 30; // От 0 до 1
-                }
-                if (intensity > 1) intensity = 1;
+            const elapsedMinutes = (Date.now() - pageStartTime) / 1000 / 60;
+            
+            // Начинаем краснеть с 0-й минуты и становимся полностью красными к 30-й минуте
+            let intensity = elapsedMinutes / 30; 
+            
+            // Ограничиваем максимумом 1
+            if (intensity > 1) intensity = 1;
 
-                document.documentElement.style.setProperty('--red-intensity', intensity);
+            document.documentElement.style.setProperty('--red-intensity', intensity);
 
-                // Включаем "месяц" на максимуме
-                if (intensity >= 1) {
-                    document.body.classList.add('red-mode');
-                }
+            // Если достигли пика (прошло 30 минут)
+            if (intensity >= 1) {
+                document.body.classList.add('red-mode');
             }
-        } // <--- Вот здесь была пропущена скобка, теперь всё ок
+        }
 
         checkNightTime();
         checkStayTime();
 
+        // Проверяем каждую секунду, чтобы плавно менять цвет
         setInterval(() => {
             checkNightTime();
             checkStayTime();
-        }, 5000);
+        }, 1000);
     </script>
 </body>
 </html>
