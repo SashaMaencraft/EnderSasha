@@ -476,7 +476,7 @@
         </div>
         <div class="secret-text">
             <strong>2. Красный режим</strong><br>
-            Если не уходить с главной страницы, сайт начнет медленно краснеть. Ровно через <strong>30 минут</strong> он станет полностью багровым, а главный глаз превратится в месяц 🌙.
+            Если не уходить с главной страницы, сайт начнет медленно краснеть. Ровно через <strong>30 секунд</strong> он станет полностью багровым, а главный глаз превратится в месяц 🌙.
         </div>
         <div class="secret-text" style="margin-bottom: 0; font-size: 0.8rem; opacity: 0.5;">
             Чтобы вернуть всё обратно, просто перезагрузи страницу или перейди на другую.
@@ -615,22 +615,20 @@
         }
 
         // --- ИСПРАВЛЕННАЯ ЛОГИКА КРАСНОГО РЕЖИМА ---
-        // Используем переменную в памяти, а не sessionStorage, чтобы таймер
-        // сбрасывался при обновлении страницы.
         let pageStartTime = Date.now(); 
 
         function checkStayTime() {
-            const elapsedMinutes = (Date.now() - pageStartTime) / 1000 / 60;
+            const elapsedSeconds = (Date.now() - pageStartTime) / 1000;
             
-            // Начинаем краснеть с 0-й минуты и становимся полностью красными к 30-й минуте
-            let intensity = elapsedMinutes / 30; 
+            // Начинаем краснеть с 0-й секунды и становимся полностью красными к 30-й секунде
+            let intensity = elapsedSeconds / 30; 
             
             // Ограничиваем максимумом 1
             if (intensity > 1) intensity = 1;
 
             document.documentElement.style.setProperty('--red-intensity', intensity);
 
-            // Если достигли пика (прошло 30 минут)
+            // Если достигли пика (прошло 30 секунд)
             if (intensity >= 1) {
                 document.body.classList.add('red-mode');
             }
@@ -639,11 +637,11 @@
         checkNightTime();
         checkStayTime();
 
-        // Проверяем каждую секунду, чтобы плавно менять цвет
+        // Проверяем каждые 100 миллисекунд, чтобы плавно менять цвет
         setInterval(() => {
             checkNightTime();
             checkStayTime();
-        }, 1000);
+        }, 100);
     </script>
 </body>
 </html>
