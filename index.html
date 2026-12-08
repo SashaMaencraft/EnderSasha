@@ -11,27 +11,21 @@
             box-sizing: border-box;
         }
 
+        /* Переменная для плавной интенсивности красного */
+        :root {
+            --red-intensity: 0;
+        }
+
         body {
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background: #000;
+            background: rgb(calc(26 * var(--red-intensity)), 0, 0);
             min-height: 100vh;
             overflow-x: hidden;
             color: #fff;
-            /* Плавный переход для всех фонов */
             transition: background 2s ease, color 2s ease;
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* --- СТИЛИ ДЛЯ РЕЖИМА "КРАСНЫЙ" (включаются через JS) --- */
-        /* Мы будем управлять прозрачностью и цветом через переменные */
-        :root {
-            --red-intensity: 0; /* 0 - черный, 1 - красный */
-        }
-
-        body {
-            background: rgb(calc(26 * var(--red-intensity)), 0, 0);
-        }
-        
         .dark-overlay {
             position: fixed;
             top: 0; left: 0;
@@ -237,7 +231,7 @@
         .eye-white {
             width: 100%;
             height: 100%;
-            background: #fff;
+            background: rgb(255, calc(255 - 50 * var(--red-intensity)), calc(255 - 50 * var(--red-intensity)));
             position: relative;
             overflow: hidden;
             box-shadow: 0 0 60px rgba(255, 255, 255, 0.1);
@@ -254,7 +248,7 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            transition: transform 0.1s ease-out, box-shadow 0.5s ease, background 0.5s ease;
+            transition: transform 0.1s ease-out, box-shadow 2s ease, background 2s ease;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -268,7 +262,7 @@
             position: absolute;
             top: 15%;
             left: 15%;
-            transition: opacity 0.5s ease;
+            transition: opacity 2s ease;
         }
 
         @keyframes blink {
@@ -318,6 +312,41 @@
             box-shadow: 0 10px 40px rgba(255,255,255,0.1);
         }
 
+        /* --- ПАСХАЛКА: АНИМАЦИЯ ГЛАЗИКОВ --- */
+        .eye-replacement {
+            font-size: 1.2em;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+        .glazik-move {
+            animation: moveGlazik 3s infinite alternate ease-in-out;
+        }
+        @keyframes moveGlazik {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(2px, -1px); }
+            50% { transform: translate(-1px, 2px); }
+            75% { transform: translate(1px, 1px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        /* --- ФИНАЛЬНЫЙ КРАСНЫЙ РЕЖИМ (месяц) --- */
+        body.red-mode .iris {
+            width: 110px;
+            height: 110px;
+            background: transparent;
+            box-shadow: -15px 10px 0 0 #000;
+            border-radius: 50%;
+            transform: translate(-50%, -50%) rotate(-20deg) !important;
+        }
+        body.red-mode .highlight {
+            opacity: 0;
+        }
+        body.red-mode .hero .cta {
+            background: linear-gradient(135deg, #4a0000, #1a0000);
+            border-color: rgba(255, 50, 50, 0.3);
+            color: #ff9999;
+        }
+
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
@@ -330,19 +359,6 @@
             .eye-container { width: 240px; height: 135px; }
             .iris { width: 80px; height: 80px; }
             .highlight { width: 32px; height: 32px; }
-            
-            /* Уведомление на мобильных */
-            .toast-notification {
-                top: auto;
-                bottom: 20px;
-                right: 20px;
-                left: 20px;
-                max-width: none;
-                transform: translateY(150%);
-            }
-            .toast-notification.show {
-                transform: translateY(0);
-            }
         }
     </style>
 </head>
@@ -463,7 +479,7 @@
                 posX += (targetX - posX) * 0.18;
                 posY += (targetY - posY) * 0.18;
 
-                // Если красный режим активен, глаз не двигается
+                // Блокируем движение зрачка, если активен пиковый красный режим
                 if (!document.body.classList.contains('red-mode')) {
                     iris.style.transform = `translate(calc(-50% + ${posX}px), calc(-50% + ${posY}px))`;
                 }
@@ -474,19 +490,11 @@
             animateEye();
         }
 
-        // --- 3. ПАСХАЛКИ ---
+        // --- 3. ПАСХАЛКИ (АВТОМАТИЧЕСКИЕ) ---
         const navLinks = document.querySelectorAll('.nav-links a');
         const navMenuLinks = document.querySelectorAll('.nav-menu a');
         const mainCta = document.getElementById('mainCta');
         const logo = document.querySelector('.logo');
-
-        // Сохраняем изначальные тексты
-        const originalTexts = {
-            logo: logo.innerHTML,
-            navLinks: Array.from(navLinks).map(el => el.innerHTML),
-            navMenuLinks: Array.from(navMenuLinks).map(el => el.innerHTML),
-            mainCta: mainCta.innerHTML
-        };
 
         // Проверка 1: Ночной режим (с 3:00 до 3:59 по МСК)
         function checkNightTime() {
@@ -501,54 +509,56 @@
             }
         }
 
-        // Проверка 2: Красный режим (нахождение на сайте > 1 часа)
+        // Проверка 2: Красный режим (плавное покраснение после 1 часа)
         function checkStayTime() {
-            let startTime = localStorage.getItem('siteStartTime');
+            // Если мы перешли с другой страницы, sessionStorage очищен,
+            // значит таймер начинается заново.
+            let startTime = sessionStorage.getItem('siteStartTime');
             
             if (!startTime) {
-                localStorage.setItem('siteStartTime', Date.now());
+                sessionStorage.setItem('siteStartTime', Date.now());
             } else {
-                const elapsedHours = (Date.now() - parseInt(startTime)) / 1000 / 60 / 60;
+                // Считаем сколько секунд прошло
+                const elapsedSeconds = (Date.now() - parseInt(startTime)) / 1000;
+                const elapsedMinutes = elapsedSeconds / 60;
                 
-                // Если прошло больше 1 часа
-                if (elapsedHours >= 1) {
-                    // Плавное увеличение интенсивности
-                    // Считаем, сколько времени прошло сверх часа (от 0 до 1)
-                    let extraTime = elapsedHours - 1;
-                    // Ограничиваем до 1 (максимальная интенсивность через 1 час после начала)
-                    let intensity = Math.min(1, extraTime);
+                // 1 час = 60 минут.
+                // Мы хотим, чтобы после 60 минут он начал краснеть,
+                // и полностью покраснел к 90 минутам (через полчаса).
+                // Формула: интенсивность от 0 до 1
+                let intensity = 0;
+                
+                if (elapsedMinutes > 60) {
+                    // Если прошло больше часа, начинаем плавный переход
+                    // 30 минут (от 60 до 90) = 1.0 интенсивности
+                    intensity = (elapsedMinutes - 60) / 30;
+                }
 
-                    // Устанавливаем CSS-переменную для плавной смены цветов
-                    document.documentElement.style.setProperty('--red-intensity', intensity);
+                // Ограничиваем максимумом 1
+                if (intensity > 1) intensity = 1;
 
-                    // Когда интенсивность достигает пика, добавляем класс для изменения логики
-                    if (intensity >= 0.9) {
-                        if (!document.body.classList.contains('red-mode')) {
-                            document.body.classList.add('red-mode');
-                            iris.style.transform = 'translate(-50%, -50%) rotate(-20deg)';
-                        }
-                    }
+                // Применяем CSS переменную
+                document.documentElement.style.setProperty('--red-intensity', intensity);
+
+                // Если интенсивность достигла пика, включаем логику "месяца"
+                if (intensity >= 1) {
+                    document.body.classList.add('red-mode');
                 }
             }
         }
-
-        // Сброс таймера при переходе по ссылкам
-        const allLinks = document.querySelectorAll('a');
-        allLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                localStorage.removeItem('siteStartTime');
-            });
-        });
 
         // Запуск проверок
         checkNightTime();
         checkStayTime();
 
-        // Проверка каждые 10 секунд, чтобы реакция была быстрее
+        // Проверка каждые 10 секунд для плавности
         setInterval(() => {
             checkNightTime();
             checkStayTime();
         }, 10000);
+
+        // ВАЖНО: При переходе на любую другую страницу sessionStorage автоматически
+        // очищается (так как это новая сессия), и таймер сбрасывается.
     </script>
 </body>
 </html>
