@@ -168,6 +168,24 @@
             padding-top: 10px;
             margin-top: 4px;
         }
+        
+        /* Кнопка сброса в уведомлении */
+        .toast-reset-btn {
+            margin-top: 8px;
+            background: #fff;
+            color: #a00;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            align-self: flex-start;
+        }
+        .toast-reset-btn:hover {
+            background: #ffdddd;
+        }
 
         /* Базовые стили */
         .dark-overlay {
@@ -531,8 +549,9 @@
             Вы на сайте больше 1 часа! Пожалуйста, перейдите на любую другую страницу, чтобы вернуть обычный вид.
         </div>
         <div class="toast-hint">
-            <i>💡</i> Нажмите на любую ссылку в меню, чтобы сбросить время.
+            <i>💡</i> Или нажмите кнопку ниже, чтобы сбросить таймер прямо сейчас.
         </div>
+        <button class="toast-reset-btn" id="resetStayTimeBtn">Сбросить режим</button>
     </div>
 
     <section class="hero">
@@ -614,7 +633,6 @@
                 posX += (targetX - posX) * 0.18;
                 posY += (targetY - posY) * 0.18;
 
-                // В красном режиме глаз становится месяцем и не двигается
                 if (!document.body.classList.contains('red-mode')) {
                     iris.style.transform = `translate(calc(-50% + ${posX}px), calc(-50% + ${posY}px))`;
                 }
@@ -631,6 +649,7 @@
         const mainCta = document.getElementById('mainCta');
         const logo = document.querySelector('.logo');
         const toast = document.getElementById('toastNotification');
+        const resetBtn = document.getElementById('resetStayTimeBtn');
 
         // Сохраняем изначальные тексты
         const originalTexts = {
@@ -659,35 +678,54 @@
             }
         }
 
+        // Функция сброса таймера и красного режима
+        function resetRedMode() {
+            localStorage.removeItem('siteStartTime');
+            document.body.classList.remove('red-mode');
+            toast.classList.remove('show');
+            iris.style.transform = 'translate(-50%, -50%)'; // Возвращаем глаз в центр
+        }
+
         // Проверка 2: Красный режим (нахождение на сайте > 1 часа)
         function checkStayTime() {
             let startTime = localStorage.getItem('siteStartTime');
             
-            // Если время старта нет, значит пользователь только зашел
+            // Если время старта нет, значит пользователь только зашел или сбросил
             if (!startTime) {
                 localStorage.setItem('siteStartTime', Date.now());
             } else {
-                // Изменено с 3 часов на 1 час
                 const elapsedHours = (Date.now() - parseInt(startTime)) / 1000 / 60 / 60;
                 
                 // Если прошло больше 1 часа
                 if (elapsedHours >= 1) {
                     if (!document.body.classList.contains('red-mode')) {
                         document.body.classList.add('red-mode');
-                        // Глаз принудительно поворачиваем в месяц
                         iris.style.transform = 'translate(-50%, -50%) rotate(-20deg)';
-                        // Показываем плашку
                         toast.classList.add('show');
                     }
                 }
             }
         }
 
+        // --- ВАЖНОЕ ИСПРАВЛЕНИЕ ---
+        // При клике на любую ссылку (переход на другую страницу) сбрасываем таймер
+        const allLinks = document.querySelectorAll('a');
+        allLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                localStorage.removeItem('siteStartTime');
+            });
+        });
+
+        // Кнопка сброса в уведомлении
+        if (resetBtn) {
+            resetBtn.addEventListener('click', resetRedMode);
+        }
+
         // Запускаем проверки при загрузке
         checkNightTime();
         checkStayTime();
 
-        // И проверяем каждую минуту, чтобы отслеживать время
+        // Проверяем каждую минуту
         setInterval(() => {
             checkNightTime();
             checkStayTime();
