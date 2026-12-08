@@ -312,6 +312,67 @@
             box-shadow: 0 10px 40px rgba(255,255,255,0.1);
         }
 
+        /* --- СЕКРЕТНАЯ КНОПКА --- */
+        .secret-toggle {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            opacity: 0.1;
+            cursor: pointer;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            user-select: none;
+            z-index: 10;
+        }
+        .secret-toggle:hover {
+            opacity: 0.6;
+            transform: scale(1.1);
+        }
+        
+        /* --- ИНФОРМАЦИОННАЯ ПАНЕЛЬ --- */
+        .secret-panel {
+            position: fixed;
+            bottom: 70px;
+            right: 20px;
+            width: 320px;
+            background: rgba(13, 13, 13, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 24px;
+            z-index: 10;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+        }
+        .secret-panel.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+        .secret-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 12px;
+        }
+        .secret-text {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        .secret-text strong {
+            color: #fff;
+        }
+
         /* --- ПАСХАЛКА: АНИМАЦИЯ ГЛАЗИКОВ --- */
         .eye-replacement {
             font-size: 1.2em;
@@ -341,11 +402,6 @@
         body.red-mode .highlight {
             opacity: 0;
         }
-        body.red-mode .hero .cta {
-            background: linear-gradient(135deg, #4a0000, #1a0000);
-            border-color: rgba(255, 50, 50, 0.3);
-            color: #ff9999;
-        }
 
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(30px); }
@@ -359,6 +415,17 @@
             .eye-container { width: 240px; height: 135px; }
             .iris { width: 80px; height: 80px; }
             .highlight { width: 32px; height: 32px; }
+            
+            .secret-panel {
+                right: 10px;
+                left: 10px;
+                width: auto;
+                bottom: 60px;
+            }
+            .secret-toggle {
+                bottom: 15px;
+                right: 15px;
+            }
         }
     </style>
 </head>
@@ -399,6 +466,23 @@
         <a href="support.html">Поддержка</a>
         <a href="max.html">MAX</a>
     </nav>
+
+    <!-- Секретная панель и кнопка -->
+    <div class="secret-panel" id="secretPanel">
+        <div class="secret-title">👁️ Секреты этого сайта</div>
+        <div class="secret-text">
+            <strong>1. Ночной режим</strong><br>
+            Если зайти на сайт с 3:00 до 3:59 по Москве, все кнопки в меню превратятся в забавные глазки, которые будут следить за тобой.
+        </div>
+        <div class="secret-text">
+            <strong>2. Красный режим</strong><br>
+            Если не уходить с главной страницы больше 30 минут, сайт начнет медленно краснеть. Через час он станет полностью багровым, а главный глаз превратится в месяц 🌙.
+        </div>
+        <div class="secret-text" style="margin-bottom: 0; font-size: 0.8rem; opacity: 0.5;">
+            Чтобы вернуть всё обратно, просто перейди на другую страницу.
+        </div>
+    </div>
+    <div class="secret-toggle" id="secretToggle">👁️</div>
 
     <section class="hero">
         <div class="eye-container" id="eye">
@@ -479,7 +563,6 @@
                 posX += (targetX - posX) * 0.18;
                 posY += (targetY - posY) * 0.18;
 
-                // Блокируем движение зрачка, если активен пиковый красный режим
                 if (!document.body.classList.contains('red-mode')) {
                     iris.style.transform = `translate(calc(-50% + ${posX}px), calc(-50% + ${posY}px))`;
                 }
@@ -490,75 +573,78 @@
             animateEye();
         }
 
-        // --- 3. ПАСХАЛКИ (АВТОМАТИЧЕСКИЕ) ---
+        // --- 3. ЛОГИКА ПАСХАЛОК ---
         const navLinks = document.querySelectorAll('.nav-links a');
         const navMenuLinks = document.querySelectorAll('.nav-menu a');
         const mainCta = document.getElementById('mainCta');
         const logo = document.querySelector('.logo');
 
-        // Проверка 1: Ночной режим (с 3:00 до 3:59 по МСК)
-        function checkNightTime() {
-            const now = new Date();
-            const mskHours = (now.getUTCHours() + 3) % 24;
-            
-            if (mskHours === 3) {
+        // Открытие/закрытие секретной панели
+        const secretToggle = document.getElementById('secretToggle');
+        const secretPanel = document.getElementById('secretPanel');
+        
+        secretToggle.addEventListener('click', () => {
+            secretPanel.classList.toggle('show');
+        });
+
+        // Функция "Ночной режим"
+        let isNightModeOn = false;
+        function toggleNightMode() {
+            isNightModeOn = !isNightModeOn;
+            if (isNightModeOn) {
                 logo.innerHTML = '<span class="eye-replacement glazik-move">👁️</span>';
                 navLinks.forEach(el => el.innerHTML = '<span class="eye-replacement glazik-move" style="animation-delay: '+Math.random()+'s;">👁️</span>');
                 navMenuLinks.forEach(el => el.innerHTML = '<span class="eye-replacement glazik-move" style="animation-delay: '+Math.random()+'s;">👁️</span>');
                 mainCta.innerHTML = '<span class="eye-replacement glazik-move">👁️</span>';
+            } else {
+                logo.innerHTML = 'EYE';
+                const names = ["Главная", "О нас", "Проекты", "Контакты", "Донаты", "Блог", "Поддержка", "MAX"];
+                navLinks.forEach((el, i) => el.innerHTML = names[i]);
+                navMenuLinks.forEach((el, i) => el.innerHTML = names[i]);
+                mainCta.innerHTML = 'Начать';
             }
         }
 
-        // Проверка 2: Красный режим (плавное покраснение после 1 часа)
+        // Проверка 1: Ночной режим (с 3:00 до 3:59)
+        function checkNightTime() {
+            const now = new Date();
+            const mskHours = (now.getUTCHours() + 3) % 24;
+            if (mskHours === 3 && !isNightModeOn) {
+                toggleNightMode();
+            }
+        }
+
+        // Проверка 2: Плавное покраснение (от 30 до 60 минут)
         function checkStayTime() {
-            // Если мы перешли с другой страницы, sessionStorage очищен,
-            // значит таймер начинается заново.
             let startTime = sessionStorage.getItem('siteStartTime');
-            
             if (!startTime) {
                 sessionStorage.setItem('siteStartTime', Date.now());
             } else {
-                // Считаем сколько секунд прошло
-                const elapsedSeconds = (Date.now() - parseInt(startTime)) / 1000;
-                const elapsedMinutes = elapsedSeconds / 60;
+                const elapsedMinutes = (Date.now() - parseInt(startTime)) / 1000 / 60;
                 
-                // 1 час = 60 минут.
-                // Мы хотим, чтобы после 60 минут он начал краснеть,
-                // и полностью покраснел к 90 минутам (через полчаса).
-                // Формула: интенсивность от 0 до 1
+                // Плавное покраснение с 30-й по 60-ю минуту
                 let intensity = 0;
-                
-                if (elapsedMinutes > 60) {
-                    // Если прошло больше часа, начинаем плавный переход
-                    // 30 минут (от 60 до 90) = 1.0 интенсивности
-                    intensity = (elapsedMinutes - 60) / 30;
+                if (elapsedMinutes > 30) {
+                    intensity = (elapsedMinutes - 30) / 30; // От 0 до 1
                 }
-
-                // Ограничиваем максимумом 1
                 if (intensity > 1) intensity = 1;
 
-                // Применяем CSS переменную
                 document.documentElement.style.setProperty('--red-intensity', intensity);
 
-                // Если интенсивность достигла пика, включаем логику "месяца"
+                // Включаем "месяц" на максимуме
                 if (intensity >= 1) {
                     document.body.classList.add('red-mode');
                 }
             }
         }
 
-        // Запуск проверок
         checkNightTime();
         checkStayTime();
 
-        // Проверка каждые 10 секунд для плавности
         setInterval(() => {
             checkNightTime();
             checkStayTime();
-        }, 10000);
-
-        // ВАЖНО: При переходе на любую другую страницу sessionStorage автоматически
-        // очищается (так как это новая сессия), и таймер сбрасывается.
+        }, 5000); // Проверка каждые 5 секунд
     </script>
 </body>
 </html>
