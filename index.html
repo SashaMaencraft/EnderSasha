@@ -614,21 +614,34 @@
             }
         }
 
-        // --- ИСПРАВЛЕННАЯ ЛОГИКА КРАСНОГО РЕЖИМА ---
-        let pageStartTime = Date.now(); 
+        // --- ЛОГИКА ТАЙМЕРА С ОБХОДОМ ПЕРЕЗАГРУЗКИ ---
+        
+        // Проверяем, было ли это перезагрузкой (F5) или новым входом
+        const navEntries = performance.getEntriesByType("navigation");
+        const isReload = navEntries.length > 0 && navEntries[0].type === "reload";
+
+        // Если это НЕ перезагрузка (а переход с другой страницы или первый вход),
+        // то сбрасываем время старта в sessionStorage.
+        if (!isReload) {
+            sessionStorage.setItem('siteStartTime', Date.now());
+        } else {
+            // Если это перезагрузка, но время старта почему-то нет, ставим сейчас
+            if (!sessionStorage.getItem('siteStartTime')) {
+                sessionStorage.setItem('siteStartTime', Date.now());
+            }
+        }
 
         function checkStayTime() {
-            const elapsedSeconds = (Date.now() - pageStartTime) / 1000;
+            let startTime = parseInt(sessionStorage.getItem('siteStartTime'));
+            const elapsedSeconds = (Date.now() - startTime) / 1000;
             
             // Начинаем краснеть с 0-й секунды и становимся полностью красными к 30-й секунде
             let intensity = elapsedSeconds / 30; 
             
-            // Ограничиваем максимумом 1
             if (intensity > 1) intensity = 1;
 
             document.documentElement.style.setProperty('--red-intensity', intensity);
 
-            // Если достигли пика (прошло 30 секунд)
             if (intensity >= 1) {
                 document.body.classList.add('red-mode');
             }
@@ -637,7 +650,6 @@
         checkNightTime();
         checkStayTime();
 
-        // Проверяем каждые 100 миллисекунд, чтобы плавно менять цвет
         setInterval(() => {
             checkNightTime();
             checkStayTime();
