@@ -17,9 +17,159 @@
             min-height: 100vh;
             overflow-x: hidden;
             color: #fff;
+            transition: background 1s ease, color 1s ease;
             -webkit-tap-highlight-color: transparent;
         }
 
+        /* --- СТИЛИ ДЛЯ РЕЖИМА "КРАСНЫЙ" --- */
+        body.red-mode {
+            background: #1a0000;
+        }
+        body.red-mode .dark-overlay {
+            background: rgba(50, 0, 0, 0.6);
+        }
+        body.red-mode .orb1 {
+            background: radial-gradient(circle, #ff2a2a 0%, #4a0000 70%);
+        }
+        body.red-mode .orb2 {
+            background: radial-gradient(circle, #cc0000 0%, #2a0000 70%);
+        }
+        body.red-mode .orb3 {
+            background: radial-gradient(circle, #ff5555 0%, #000 70%);
+        }
+        body.red-mode .logo,
+        body.red-mode .hero h1 {
+            background: linear-gradient(180deg, #ffcccc 0%, #ff0000 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        body.red-mode .hero p {
+            color: rgba(255, 150, 150, 0.7);
+        }
+        body.red-mode .nav-links a,
+        body.red-mode .nav-menu a {
+            color: rgba(255, 150, 150, 0.8);
+        }
+        body.red-mode .nav-links a:hover,
+        body.red-mode .nav-menu a:hover {
+            color: #ff0000;
+        }
+        body.red-mode .nav-links a::after {
+            background: #ff0000;
+        }
+        body.red-mode .burger {
+            background: rgba(50, 0, 0, 0.7);
+            border-color: rgba(255, 50, 50, 0.3);
+        }
+        body.red-mode .burger:hover {
+            background: rgba(100, 0, 0, 0.9);
+            border-color: rgba(255, 50, 50, 0.5);
+        }
+        body.red-mode .nav-menu {
+            background: rgba(20, 0, 0, 0.95);
+            border-color: rgba(255, 50, 50, 0.2);
+        }
+        body.red-mode .nav-menu a:hover {
+            background: rgba(255, 50, 50, 0.15);
+        }
+        body.red-mode .hero .cta {
+            background: linear-gradient(135deg, #4a0000, #1a0000);
+            border-color: rgba(255, 50, 50, 0.3);
+            color: #ff9999;
+        }
+        body.red-mode .hero .cta:hover {
+            border-color: rgba(255, 50, 50, 0.8);
+            box-shadow: 0 10px 40px rgba(255, 0, 0, 0.3);
+        }
+        body.red-mode .eye-white {
+            background: #ffe6e6;
+            box-shadow: 0 0 60px rgba(255, 0, 0, 0.3);
+        }
+        /* Главный глаз превращается в месяц */
+        body.red-mode .iris {
+            width: 110px;
+            height: 110px;
+            background: transparent;
+            box-shadow: -15px 10px 0 0 #000;
+            border-radius: 50%;
+            transform: translate(-50%, -50%) rotate(-20deg) !important;
+            transition: all 0.5s ease;
+        }
+        body.red-mode .highlight {
+            display: none;
+        }
+        
+        /* --- СТИЛИ ДЛЯ ГЛАЗИКОВ --- */
+        .eye-replacement {
+            font-size: 1.2em;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+        /* Анимация легкого покачивания для глазиков */
+        .glazik-move {
+            animation: moveGlazik 3s infinite alternate ease-in-out;
+        }
+        @keyframes moveGlazik {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(2px, -1px); }
+            50% { transform: translate(-1px, 2px); }
+            75% { transform: translate(1px, 1px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        /* --- ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ --- */
+        .toast-notification {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: rgba(180, 0, 0, 0.95);
+            color: #fff;
+            padding: 20px 24px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(255, 0, 0, 0.4);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transform: translateX(150%);
+            opacity: 0;
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55), opacity 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 380px;
+            backdrop-filter: blur(10px);
+        }
+        .toast-notification.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        .toast-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffcccc;
+        }
+        .toast-title i {
+            font-size: 1.3rem;
+        }
+        .toast-body {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        .toast-hint {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 10px;
+            margin-top: 4px;
+        }
+
+        /* Базовые стили */
         .dark-overlay {
             position: fixed;
             top: 0; left: 0;
@@ -27,6 +177,7 @@
             background: rgba(0, 0, 0, 0.4);
             pointer-events: none;
             z-index: 0;
+            transition: background 1s ease;
         }
 
         .gradient-orb {
@@ -35,6 +186,7 @@
             filter: blur(100px);
             pointer-events: none;
             z-index: 0;
+            transition: background 1s ease;
         }
         .orb1 {
             width: 500px; height: 500px;
@@ -83,6 +235,7 @@
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
+            transition: all 1s ease;
         }
 
         .nav-desktop {
@@ -118,7 +271,7 @@
             width: 0;
             height: 1px;
             background: #fff;
-            transition: width 0.3s;
+            transition: width 0.3s, background 1s ease;
         }
         .nav-links a:hover::after { width: 100%; }
 
@@ -227,6 +380,7 @@
             overflow: hidden;
             box-shadow: 0 0 60px rgba(255, 255, 255, 0.1);
             clip-path: ellipse(50% 50% at 50% 50%);
+            transition: all 1s ease;
         }
 
         .iris {
@@ -238,7 +392,7 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            transition: transform 0.1s ease-out;
+            transition: transform 0.1s ease-out, box-shadow 0.5s ease, background 0.5s ease;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -252,6 +406,7 @@
             position: absolute;
             top: 15%;
             left: 15%;
+            transition: opacity 0.5s ease;
         }
 
         @keyframes blink {
@@ -313,6 +468,19 @@
             .eye-container { width: 240px; height: 135px; }
             .iris { width: 80px; height: 80px; }
             .highlight { width: 32px; height: 32px; }
+            
+            /* Уведомление на мобильных */
+            .toast-notification {
+                top: auto;
+                bottom: 20px;
+                right: 20px;
+                left: 20px;
+                max-width: none;
+                transform: translateY(150%);
+            }
+            .toast-notification.show {
+                transform: translateY(0);
+            }
         }
     </style>
 </head>
@@ -354,6 +522,19 @@
         <a href="max.html">MAX</a>
     </nav>
 
+    <!-- Всплывающее уведомление -->
+    <div class="toast-notification" id="toastNotification">
+        <div class="toast-title">
+            <i>⚠️</i> Внимание!
+        </div>
+        <div class="toast-body">
+            Вы на сайте больше 3 часов! Пожалуйста, перейдите на любую другую страницу, чтобы вернуть обычный вид.
+        </div>
+        <div class="toast-hint">
+            <i>💡</i> Нажмите на любую ссылку в меню, чтобы сбросить время.
+        </div>
+    </div>
+
     <section class="hero">
         <div class="eye-container" id="eye">
             <div class="eye-white">
@@ -365,11 +546,11 @@
         
         <h1>Смотри в будущее</h1>
         <p>Глаз следит за курсором на ПК и реагирует на касания на телефоне.</p>
-        <a href="about.html" class="cta">Начать</a>
+        <a href="about.html" class="cta" id="mainCta">Начать</a>
     </section>
 
     <script>
-        // Бургер-меню
+        // --- 1. БУРГЕР-МЕНЮ ---
         const burger = document.getElementById('burger');
         const navMenu = document.getElementById('navMenu');
 
@@ -388,7 +569,7 @@
             });
         }
 
-        // Глаз
+        // --- 2. АНИМАЦИЯ ГЛАЗА ---
         const eye = document.getElementById('eye');
         const iris = document.getElementById('iris');
         
@@ -433,13 +614,83 @@
                 posX += (targetX - posX) * 0.18;
                 posY += (targetY - posY) * 0.18;
 
-                iris.style.transform = `translate(calc(-50% + ${posX}px), calc(-50% + ${posY}px))`;
+                // В красном режиме глаз становится месяцем и не двигается
+                if (!document.body.classList.contains('red-mode')) {
+                    iris.style.transform = `translate(calc(-50% + ${posX}px), calc(-50% + ${posY}px))`;
+                }
 
                 requestAnimationFrame(animateEye);
             }
 
             animateEye();
         }
+
+        // --- 3. ПАСХАЛКИ (АВТОМАТИЧЕСКИЕ) ---
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const navMenuLinks = document.querySelectorAll('.nav-menu a');
+        const mainCta = document.getElementById('mainCta');
+        const logo = document.querySelector('.logo');
+        const toast = document.getElementById('toastNotification');
+
+        // Сохраняем изначальные тексты
+        const originalTexts = {
+            logo: logo.innerHTML,
+            navLinks: Array.from(navLinks).map(el => el.innerHTML),
+            navMenuLinks: Array.from(navMenuLinks).map(el => el.innerHTML),
+            mainCta: mainCta.innerHTML
+        };
+
+        // Функция включения режима "Глазики"
+        function enableNightMode() {
+            logo.innerHTML = '<span class="eye-replacement glazik-move">👁️</span>';
+            navLinks.forEach(el => el.innerHTML = '<span class="eye-replacement glazik-move" style="animation-delay: '+Math.random()+'s;">👁️</span>');
+            navMenuLinks.forEach(el => el.innerHTML = '<span class="eye-replacement glazik-move" style="animation-delay: '+Math.random()+'s;">👁️</span>');
+            mainCta.innerHTML = '<span class="eye-replacement glazik-move">👁️</span>';
+        }
+
+        // Проверка 1: Ночной режим (с 3:00 до 3:59 по МСК)
+        function checkNightTime() {
+            const now = new Date();
+            // Получаем часы по Москве (UTC+3)
+            const mskHours = (now.getUTCHours() + 3) % 24;
+            
+            if (mskHours === 3) {
+                enableNightMode();
+            }
+        }
+
+        // Проверка 2: Красный режим (нахождение на сайте > 3 часов)
+        function checkStayTime() {
+            let startTime = localStorage.getItem('siteStartTime');
+            
+            // Если время старта нет, значит пользователь только зашел
+            if (!startTime) {
+                localStorage.setItem('siteStartTime', Date.now());
+            } else {
+                const elapsedHours = (Date.now() - parseInt(startTime)) / 1000 / 60 / 60;
+                
+                // Если прошло больше 3 часов
+                if (elapsedHours >= 3) {
+                    if (!document.body.classList.contains('red-mode')) {
+                        document.body.classList.add('red-mode');
+                        // Глаз принудительно поворачиваем в месяц
+                        iris.style.transform = 'translate(-50%, -50%) rotate(-20deg)';
+                        // Показываем плашку
+                        toast.classList.add('show');
+                    }
+                }
+            }
+        }
+
+        // Запускаем проверки при загрузке
+        checkNightTime();
+        checkStayTime();
+
+        // И проверяем каждую минуту, чтобы отслеживать время
+        setInterval(() => {
+            checkNightTime();
+            checkStayTime();
+        }, 60000);
     </script>
 </body>
 </html>
