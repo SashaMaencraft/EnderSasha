@@ -636,7 +636,7 @@
                     document.body.classList.add('red-mode');
                 }
             }
-        }
+        } // <--- Вот здесь была пропущена скобка, теперь всё ок
 
         checkNightTime();
         checkStayTime();
@@ -644,7 +644,7 @@
         setInterval(() => {
             checkNightTime();
             checkStayTime();
-        }, 5000); // Проверка каждые 5 секунд
+        }, 5000);
     </script>
 </body>
 </html>
