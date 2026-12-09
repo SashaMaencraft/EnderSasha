@@ -92,6 +92,7 @@
             background-clip: text;
             -webkit-text-fill-color: transparent;
             transition: all 1s ease;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.8));
         }
 
         .nav-desktop {
@@ -116,6 +117,7 @@
             text-transform: uppercase;
             transition: all 0.3s;
             position: relative;
+            text-shadow: 1px 2px 4px rgba(0,0,0,0.9);
         }
 
         .nav-links a:hover { color: #fff; }
@@ -198,6 +200,7 @@
             border-radius: 8px;
             transition: all 0.3s;
             display: block;
+            text-shadow: 1px 2px 4px rgba(0,0,0,0.9);
         }
         .nav-menu a:hover {
             background: rgba(255,255,255,0.08);
@@ -226,6 +229,7 @@
             align-items: center;
             margin-bottom: 50px;
             animation: blink 5s infinite;
+            transition: all 1s ease;
         }
 
         .eye-white {
@@ -237,6 +241,17 @@
             box-shadow: 0 0 60px rgba(255, 255, 255, 0.1);
             clip-path: ellipse(50% 50% at 50% 50%);
             transition: all 1s ease;
+        }
+
+        /* СТИЛИ ДЛЯ ЗЛОГО ГЛАЗА В КРАСНОМ РЕЖИМЕ */
+        body.red-mode .eye-container {
+            animation: angryBlink 4s infinite; 
+        }
+        body.red-mode .eye-white {
+            background: #200000;
+            box-shadow: inset 0 0 20px rgba(255,0,0,0.5), 0 0 60px rgba(255, 0, 0, 0.3);
+            clip-path: polygon(0 20%, 100% 20%, 100% 80%, 0 80%); /* Прищур */
+            transform: rotate(-5deg) scaleY(0.8); /* Наклон и сужение */
         }
 
         .iris {
@@ -254,6 +269,13 @@
             align-items: center;
         }
 
+        body.red-mode .iris {
+            background: radial-gradient(circle, #ff0000, #500000);
+            box-shadow: 0 0 30px #ff0000;
+            width: 80px; /* Зрачок сужается */
+            height: 80px;
+        }
+
         .highlight {
             width: 45px;
             height: 45px;
@@ -265,9 +287,18 @@
             transition: opacity 1s ease;
         }
 
+        body.red-mode .highlight {
+            opacity: 0.2;
+        }
+
         @keyframes blink {
             0%, 92%, 100% { transform: scaleY(1); }
             95% { transform: scaleY(0.05); }
+        }
+        
+        @keyframes angryBlink {
+            0%, 90%, 100% { transform: scaleY(0.8); }
+            95% { transform: scaleY(0.1); }
         }
 
         .hero h1 {
@@ -280,6 +311,7 @@
             margin-bottom: 20px;
             letter-spacing: -1px;
             animation: fadeUp 1s ease-out;
+            filter: drop-shadow(3px 6px 12px rgba(0, 0, 0, 0.9));
         }
         .hero p {
             font-size: clamp(1rem, 2vw, 1.2rem);
@@ -288,6 +320,7 @@
             line-height: 1.6;
             animation: fadeUp 1s ease-out 0.2s both;
             font-weight: 300;
+            text-shadow: 1px 2px 6px rgba(0, 0, 0, 0.9);
         }
         .hero .cta {
             margin-top: 40px;
@@ -305,11 +338,42 @@
             text-transform: uppercase;
             text-decoration: none;
             display: inline-block;
+            text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), inset 0 2px 4px rgba(255, 255, 255, 0.1);
         }
         .hero .cta:hover {
             transform: translateY(-3px) scale(1.05);
             border-color: rgba(255,255,255,0.4);
-            box-shadow: 0 10px 40px rgba(255,255,255,0.1);
+            box-shadow: 0 10px 40px rgba(255,255,255,0.1), 0 12px 30px rgba(0,0,0,0.8);
+        }
+
+        /* --- ТОСТ УВЕДОМЛЕНИЕ СВЕРХУ --- */
+        .toast-notification {
+            position: fixed;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(180, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            padding: 16px 32px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.4);
+            border: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+            font-weight: 500;
+            z-index: 1000;
+            transition: top 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            white-space: nowrap;
+        }
+        .toast-notification.show {
+            top: 90px;
+        }
+        .toast-notification i {
+            font-size: 1.2rem;
         }
 
         /* --- СЕКРЕТНАЯ КНОПКА --- */
@@ -390,19 +454,6 @@
             100% { transform: translate(0, 0); }
         }
 
-        /* --- ФИНАЛЬНЫЙ КРАСНЫЙ РЕЖИМ (месяц) --- */
-        body.red-mode .iris {
-            width: 110px;
-            height: 110px;
-            background: transparent;
-            box-shadow: -15px 10px 0 0 #000;
-            border-radius: 50%;
-            transform: translate(-50%, -50%) rotate(-20deg) !important;
-        }
-        body.red-mode .highlight {
-            opacity: 0;
-        }
-
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
@@ -426,6 +477,16 @@
                 bottom: 15px;
                 right: 15px;
             }
+            .toast-notification {
+                width: 90%;
+                white-space: normal;
+                text-align: center;
+                font-size: 0.9rem;
+                padding: 12px 20px;
+            }
+            .toast-notification.show {
+                top: 80px;
+            }
         }
     </style>
 </head>
@@ -434,6 +495,12 @@
     <div class="gradient-orb orb1"></div>
     <div class="gradient-orb orb2"></div>
     <div class="gradient-orb orb3"></div>
+
+    <!-- Плашка сверху -->
+    <div class="toast-notification" id="redModeToast">
+        <i>⚠️</i>
+        <span>Пожалуйста, перейдите на любую другую страницу, чтобы вернуть обычный вид.</span>
+    </div>
 
     <header class="topbar">
         <div class="logo">EYE</div>
@@ -476,7 +543,7 @@
         </div>
         <div class="secret-text">
             <strong>2. Красный режим</strong><br>
-            Если не уходить с главной страницы, сайт начнет медленно краснеть. Ровно через <strong>30 секунд</strong> он станет полностью багровым, а главный глаз превратится в месяц 🌙.
+            Если не уходить с главной страницы, сайт начнет медленно краснеть. Ровно через <strong>30 секунд</strong> он станет полностью багровым, а главный глаз превратится в злой месяц 🌙.
         </div>
         <div class="secret-text" style="margin-bottom: 0; font-size: 0.8rem; opacity: 0.5;">
             Чтобы вернуть всё обратно, просто перезагрузи страницу или перейди на другую.
@@ -578,6 +645,7 @@
         const navMenuLinks = document.querySelectorAll('.nav-menu a');
         const mainCta = document.getElementById('mainCta');
         const logo = document.querySelector('.logo');
+        const redModeToast = document.getElementById('redModeToast');
 
         // Открытие/закрытие секретной панели
         const secretToggle = document.getElementById('secretToggle');
@@ -615,17 +683,12 @@
         }
 
         // --- ЛОГИКА ТАЙМЕРА С ОБХОДОМ ПЕРЕЗАГРУЗКИ ---
-        
-        // Проверяем, было ли это перезагрузкой (F5) или новым входом
         const navEntries = performance.getEntriesByType("navigation");
         const isReload = navEntries.length > 0 && navEntries[0].type === "reload";
 
-        // Если это НЕ перезагрузка (а переход с другой страницы или первый вход),
-        // то сбрасываем время старта в sessionStorage.
         if (!isReload) {
             sessionStorage.setItem('siteStartTime', Date.now());
         } else {
-            // Если это перезагрузка, но время старта почему-то нет, ставим сейчас
             if (!sessionStorage.getItem('siteStartTime')) {
                 sessionStorage.setItem('siteStartTime', Date.now());
             }
@@ -635,15 +698,20 @@
             let startTime = parseInt(sessionStorage.getItem('siteStartTime'));
             const elapsedSeconds = (Date.now() - startTime) / 1000;
             
-            // Начинаем краснеть с 0-й секунды и становимся полностью красными к 30-й секунде
+            // 30 секунд до полного покраснения
             let intensity = elapsedSeconds / 30; 
             
             if (intensity > 1) intensity = 1;
 
             document.documentElement.style.setProperty('--red-intensity', intensity);
 
+            // Если достигли пика (прошло 30 секунд)
             if (intensity >= 1) {
-                document.body.classList.add('red-mode');
+                if (!document.body.classList.contains('red-mode')) {
+                    document.body.classList.add('red-mode');
+                    // Показываем плашку
+                    redModeToast.classList.add('show');
+                }
             }
         }
 
