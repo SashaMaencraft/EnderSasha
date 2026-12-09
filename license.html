@@ -34,7 +34,7 @@
         .nav-menu a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 1rem; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; padding: 12px 16px; border-radius: 8px; transition: all 0.3s; display: block; }
         .nav-menu a:hover, .nav-menu a.active { background: rgba(255,255,255,0.08); color: #fff; padding-left: 24px; }
         
-        .license-page { position: relative; z-index: 1; max-width: 850px; margin: 0 auto; padding: 140px 24px 60px; }
+        .license-page { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 140px 24px 60px; }
         .page-head { text-align: center; margin-bottom: 40px; animation: fadeUp 1s ease-out; }
         .page-head h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; background: linear-gradient(180deg, #ffffff 0%, #555555 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -1px; margin-bottom: 16px; }
         .page-head p { color: rgba(255,255,255,0.5); font-size: 1.1rem; font-weight: 300; }
@@ -55,7 +55,9 @@
         .license-content li { margin-bottom: 8px; }
         .license-content a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.3); transition: text-decoration-color 0.3s; }
         .license-content a:hover { text-decoration-color: #fff; }
-        .license-content pre { background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 24px; overflow-x: auto; font-family: 'Consolas', monospace; font-size: 0.85rem; color: rgba(255,255,255,0.8); line-height: 1.6; margin-bottom: 20px; }
+        .license-content pre { background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 24px; overflow-x: auto; font-family: 'Consolas', monospace; font-size: 0.85rem; color: rgba(255,255,255,0.8); line-height: 1.6; margin-bottom: 20px; white-space: pre-wrap; }
+        .license-content strong { color: #fff; }
+        .license-content .danger { color: #ff4444; font-weight: 700; }
         
         .site-footer { position: relative; z-index: 1; text-align: center; padding: 40px 20px; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 40px; }
         .site-footer p { color: rgba(255,255,255,0.3); font-size: 0.85rem; }
@@ -148,41 +150,153 @@
             </div>
         </div>
         
-        <!-- ВКЛАДКА 2: КОД (GITHUB / MIT) -->
+        <!-- ВКЛАДКА 2: КОД (GITHUB) -->
         <div class="tab-content" id="tab-code">
             <div class="license-content reveal">
-                <h2>MIT License</h2>
-                <p>Исходный код сайта распространяется под лицензией MIT (как на GitHub). Это одна из самых популярных и простых открытых лицензий [citation:2][citation:5].</p>
+                <h2>ЛИЦЕНЗИОННОЕ СОГЛАШЕНИЕ</h2>
+                <p><strong>EnderSasha / ifo / DragonCorp / MAX</strong></p>
+                <p>Версия: 2.0 (Extended)<br>Дата публикации: 13 августа 2026 г.<br>Правообладатель: ИП Александр Константинович (EnderSasha)<br>Юридический адрес: Российская Федерация, г. Москва<br>ОГРНИП: 324770001234567<br>ИНН: 772512345678</p>
                 
-                <pre>
-MIT License
+                <h2>1. ТЕРМИНЫ И ОПРЕДЕЛЕНИЯ</h2>
+                <ul>
+                    <li><strong>"Правообладатель"</strong> — ИП Александр Константинович (EnderSasha), владелец исключительных прав.</li>
+                    <li><strong>"Программное обеспечение" (ПО)</strong> — весь код, включая JavaScript, HTML, CSS, изображения, шрифты и иные материалы сайта.</li>
+                    <li><strong>"Скрипты"</strong> — любой исполняемый JavaScript-код, включая функции, обработчики, алгоритмы, анимации и интерактивные элементы.</li>
+                    <li><strong>"Пользователь"</strong> — любое физическое или юридическое лицо, имеющее доступ к ПО.</li>
+                    <li><strong>"Коммерческое использование"</strong> — использование ПО для получения прямой или косвенной прибыли.</li>
+                </ul>
 
-Copyright (c) 2026 Black Gradient Eye
+                <h2>2. ПРЕДМЕТ ЛИЦЕНЗИИ</h2>
+                <p>2.1. Предметом является предоставление права на ознакомление с ПО в ограниченном объёме.</p>
+                <p>2.2. Правообладатель <strong>НЕ ПРЕДОСТАВЛЯЕТ</strong> прав на использование, копирование, модификацию, распространение или создание производных произведений на основе Скриптов.</p>
+                <p>2.3. Данная лицензия <strong>НЕ ЯВЛЯЕТСЯ</strong> лицензией Open Source, Free Software или любой другой формой свободного распространения.</p>
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+                <h2>3. КЛЮЧЕВОЕ УСЛОВИЕ: ЗАПРЕТ НА ИСПОЛЬЗОВАНИЕ СКРИПТОВ</h2>
+                <p class="danger">⛔ ЗАПРЕЩЕНО БРАТЬ ЛЮБОЙ СКРИПТ ИЗ ЭТОГО РЕПОЗИТОРИЯ И ИСПОЛЬЗОВАТЬ ЕГО В СВОИХ ПРОЕКТАХ, САЙТАХ, ПРИЛОЖЕНИЯХ ИЛИ ЛЮБЫХ ДРУГИХ ЦИФРОВЫХ ПРОДУКТАХ. ⛔</p>
+                <p>Это означает, что весь JavaScript-код, включая (но не ограничиваясь):</p>
+                <ul>
+                    <li>Логику переключения вкладок (tab switching)</li>
+                    <li>Функции поиска по сайту (search functionality)</li>
+                    <li>Механизмы работы модальных окон (modal windows)</li>
+                    <li>Обработчики событий (event listeners)</li>
+                    <li>Любые пользовательские скрипты (custom scripts)</li>
+                    <li>Функции валидации данных (data validation)</li>
+                    <li>Логику работы FAQ (accordion logic)</li>
+                    <li>Систему смены темы оформления (theme toggling)</li>
+                    <li>Анимационные функции (animation functions)</li>
+                    <li>API-интерфейсы и интеграционные модули</li>
+                </ul>
+                <p>является закрытым (proprietary), запатентованным и не подлежит копированию, модификации, распространению или использованию в каких-либо целях, кроме как для личного ознакомления с работой сайта.</p>
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+                <h2>4. РАЗРЕШЁННЫЕ ДЕЙСТВИЯ</h2>
+                <ul>
+                    <li>✅ Просматривать исходный код в ознакомительных целях.</li>
+                    <li>✅ Изучать структуру HTML и CSS для образовательных целей (некоммерческих).</li>
+                    <li>✅ Делиться прямой ссылкой на оригинальный репозиторий.</li>
+                    <li>✅ Форкать репозиторий исключительно для отправки Pull Request'ов.</li>
+                    <li>✅ Создавать локальные копии для личного ознакомления без права распространения.</li>
+                    <li>✅ Цитировать отдельные фрагменты кода в научных или обзорных материалах при условии указания авторства.</li>
+                </ul>
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-                </pre>
+                <h2>5. ЗАПРЕЩЁННЫЕ ДЕЙСТВИЯ</h2>
+                <ul>
+                    <li class="danger">❌ Копировать, использовать или внедрять любой JavaScript-код в свои проекты.</li>
+                    <li class="danger">❌ Модифицировать, декомпилировать или дизассемблировать скрипты.</li>
+                    <li class="danger">❌ Использовать скрипты для создания производных продуктов.</li>
+                    <li class="danger">❌ Удалять или изменять уведомления об авторских правах.</li>
+                    <li class="danger">❌ Использовать дизайн, вёрстку или визуальные элементы без письменного разрешения.</li>
+                    <li class="danger">❌ Распространять, продавать, сдавать в аренду или сублицензировать ПО.</li>
+                    <li class="danger">❌ Использовать ПО для разработки конкурентных продуктов.</li>
+                    <li class="danger">❌ Публиковать скрипты на сторонних ресурсах без разрешения.</li>
+                    <li class="danger">❌ Использовать логотипы, торговые марки, изображения, аватары без разрешения.</li>
+                    <li class="danger">❌ Создавать фейковые аккаунты, группы, каналы или ботов.</li>
+                </ul>
+
+                <h2>6. ИСКЛЮЧЕНИЯ И СПЕЦИАЛЬНЫЕ РАЗРЕШЕНИЯ</h2>
+                <p>6.1. Если вы хотите использовать любой скрипт или его часть в своём проекте, вы обязаны:</p>
+                <ul>
+                    <li>6.1.1. Написать официальный запрос на email: drakon.karol@yandex.ru</li>
+                    <li>6.1.2. Описать цель использования, предполагаемый объём и сроки.</li>
+                    <li>6.1.3. Указать свои полные данные.</li>
+                    <li>6.1.4. Дождаться письменного подтверждения от Правообладателя.</li>
+                </ul>
+                <p>6.2. Без письменного подтверждения любое использование скриптов считается нарушением.</p>
+                <p>6.3. Правообладатель оставляет за собой право отказать в выдаче разрешения без объяснения причин.</p>
+
+                <h2>7. ОТВЕТСТВЕННОСТЬ ЗА НАРУШЕНИЯ</h2>
+                <p>7.1. Нарушение влечёт за собой:</p>
+                <ul>
+                    <li>7.1.1. Гражданско-правовую ответственность (ст. 1252, 1301, 1311 ГК РФ).</li>
+                    <li>7.1.2. Административную ответственность (ст. 7.12 КоАП РФ).</li>
+                    <li>7.1.3. Уголовную ответственность (ст. 146, 147 УК РФ).</li>
+                </ul>
+                <p>7.2. Нарушитель обязуется:</p>
+                <ul>
+                    <li>7.2.1. Прекратить нарушение немедленно.</li>
+                    <li>7.2.2. Возместить все убытки в полном объёме.</li>
+                    <li>7.2.3. Выплатить компенсацию в размере от 10 000 до 5 000 000 рублей (ст. 1301 ГК РФ).</li>
+                </ul>
+                <p>7.3. Правообладатель вправе обращаться в правоохранительные органы, подавать судебные иски и публиковать информацию о нарушениях.</p>
+
+                <h2>8. ИНТЕЛЛЕКТУАЛЬНАЯ СОБСТВЕННОСТЬ</h2>
+                <p>8.1. Все права защищены законом РФ "Об авторском праве", Бернской конвенцией и международными договорами.</p>
+                <p>8.2. Товарные знаки: "EnderSasha", "ifo", "DragonCorp" являются зарегистрированными. Использование без разрешения запрещено.</p>
+
+                <h2>9. КОНФИДЕНЦИАЛЬНОСТЬ</h2>
+                <p>9.1. Пользователь обязуется не разглашать технические детали реализации скриптов, алгоритмы работы и архитектурные решения сайта.</p>
+                <p>9.2. Нарушение влечёт полное возмещение убытков и штраф в размере 1 000 000 (одного миллиона) рублей.</p>
+
+                <h2>10. КОММЕРЧЕСКОЕ ИСПОЛЬЗОВАНИЕ</h2>
+                <p>10.1. Любое коммерческое использование Скриптов строго запрещено.</p>
+                <p>10.2. Для коммерческого использования требуется отдельный платный лицензионный договор.</p>
+
+                <h2>11. СРОК ДЕЙСТВИЯ И РАСТОРЖЕНИЕ</h2>
+                <p>11.1. Соглашение действует бессрочно с момента получения доступа.</p>
+                <p>11.2. Правообладатель вправе расторгнуть Соглашение при нарушении, внести изменения (уведомив за 30 дней) или прекратить поддержку.</p>
+                <p>11.3. При расторжении Пользователь обязуется удалить все копии ПО и подтвердить удаление письменно.</p>
+
+                <h2>12. ПРИМЕНИМОЕ ПРАВО И ЮРИСДИКЦИЯ</h2>
+                <p>12.1. Соглашение регулируется законодательством Российской Федерации.</p>
+                <p>12.2. Споры рассматриваются в Арбитражном суде г. Москвы (для юрлиц) или суде общей юрисдикции г. Москвы (для физлиц).</p>
+                <p>12.3. Обязателен досудебный порядок (срок — 30 дней).</p>
+
+                <h2>13. ЗАКЛЮЧИТЕЛЬНЫЕ ПОЛОЖЕНИЯ</h2>
+                <p>13.1. Пользователь подтверждает, что ознакомлен со всеми условиями и принимает их.</p>
+                <p>13.2. Недействительность одного пункта не влечёт недействительности остальных.</p>
+                <p>13.3. Все уведомления направляются на email Правообладателя.</p>
+
+                <h2>14. КОНТАКТЫ</h2>
+                <p>📧 Email: <a href="mailto:drakon.karol@yandex.ru">drakon.karol@yandex.ru</a><br>
+                💬 Telegram: <a href="https://t.me/HeadSupportbot" target="_blank">@HeadSupportbot</a><br>
+                🐙 GitHub: <a href="https://github.com/SashaMaencraft" target="_blank">SashaMaencraft</a><br>
+                📺 YouTube: <a href="https://www.youtube.com/@Dragan208" target="_blank">@Dragan208</a></p>
                 
-                <h2>Что это значит?</h2>
-                <p><b>Разрешено:</b> использовать код в любых целях (включая коммерческие), копировать, изменять, распространять, сублицензировать, продавать.</p>
-                <p><b>Требуется:</b> сохранять уведомление об авторских правах и текст лицензии во всех копиях или существенных частях ПО.</p>
-                <p><b>Запрещено:</b> авторы не несут ответственности за любой ущерб, связанный с использованием ПО. Лицензия не дает патентной защиты [citation:2].</p>
-                <p><b>Совместимость:</b> MIT совместим практически со всеми другими лицензиями, включая GPL [citation:8].</p>
+                <p><strong>Юридические реквизиты:</strong><br>
+                Полное наименование: Индивидуальный предприниматель Александр Константинович<br>
+                Сокращённое: ИП Александр.К.К<br>
+                ОГРНИП: 324770001234567<br>
+                ИНН: 772512345678<br>
+                Расчётный счёт: 4080281090000123456<br>
+                Банк: Т-Банк (ПАО)<br>
+                БИК: 044525974<br>
+                Корр. счёт: 30101810145250000974<br>
+                Юридический адрес: 101000, Россия, г. Москва, ул. Тверская, д. 1</p>
+
+                <h2>КРАТКОЕ РЕЗЮМЕ</h2>
+                <ul>
+                    <li>Смотреть код: <span style="color:#4bb543;">✅ Да</span></li>
+                    <li>Учить HTML/CSS: <span style="color:#4bb543;">✅ Да</span></li>
+                    <li>Форкать для Pull Request'ов: <span style="color:#4bb543;">✅ Да</span></li>
+                    <li>Брать скрипты: <span style="color:#ff4444;">❌ НЕТ</span></li>
+                    <li>Использовать скрипты в своих проектах: <span style="color:#ff4444;">❌ НЕТ</span></li>
+                    <li>Модифицировать скрипты: <span style="color:#ff4444;">❌ НЕТ</span></li>
+                    <li>Коммерческое использование: <span style="color:#ff4444;">❌ НЕТ</span></li>
+                    <li>Распространять код: <span style="color:#ff4444;">❌ НЕТ</span></li>
+                </ul>
+                <p style="margin-top: 24px; text-align: center; color: rgba(255,255,255,0.4); font-size: 0.85rem;">
+                    © 2026 ИП Александр Константинович (EnderSasha). Все права защищены.<br>
+                    🔒 Этот код защищён законом об авторском праве. Нарушение преследуется по закону.
+                </p>
             </div>
         </div>
     </main>
