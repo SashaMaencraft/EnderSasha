@@ -34,6 +34,16 @@
         .nav-menu.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
         .nav-menu a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 1rem; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; padding: 12px 16px; border-radius: 8px; transition: all 0.3s; display: block; }
         .nav-menu a:hover, .nav-menu a.active { background: rgba(255,255,255,0.08); color: #fff; padding-left: 24px; }
+        .nav-menu .anime-btn { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; padding: 14px 16px; border-radius: 12px; text-decoration: none; font-size: 1rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #fff; background: linear-gradient(135deg, #ff4f9a 0%, #a855f7 50%, #4f9bff 100%); background-size: 200% 200%; animation: animeGradient 4s ease infinite; border: 1px solid rgba(255,255,255,0.35); box-shadow: 0 0 14px rgba(255,79,154,0.55), 0 0 28px rgba(168,85,247,0.35); overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .nav-menu .anime-btn::before { content: ''; position: absolute; top: 0; left: -120%; width: 60%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255,255,255,0.7), transparent); transform: skewX(-25deg); animation: animeShine 3s infinite; }
+        .nav-menu .anime-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 0 22px rgba(255,79,154,0.9), 0 0 44px rgba(168,85,247,0.6); padding-left: 16px; }
+        .nav-menu .anime-btn .anime-icon { display: inline-block; font-size: 1.15rem; animation: animeBounce 1.6s ease-in-out infinite; }
+        .nav-menu .anime-btn .anime-heart { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 0.8rem; opacity: 0.85; animation: animePulse 1.2s ease-in-out infinite; }
+        @keyframes animeGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        @keyframes animeShine { 0% { left: -120%; } 60% { left: 160%; } 100% { left: 160%; } }
+        @keyframes animeBounce { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-4px) rotate(8deg); } }
+        @keyframes animePulse { 0%, 100% { transform: translateY(-50%) scale(1); opacity: 0.7; } 50% { transform: translateY(-50%) scale(1.35); opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) { .nav-menu .anime-btn, .nav-menu .anime-btn::before, .nav-menu .anime-btn .anime-icon, .nav-menu .anime-btn .anime-heart { animation: none; } }
         .donate-page { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; padding: 120px 20px 80px; display: flex; flex-direction: column; }
         .donate-header { background: rgba(13, 13, 13, 0.7); backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 32px; display: flex; align-items: center; gap: 24px; margin-bottom: 40px; }
         .donate-avatar { width: 72px; height: 72px; background: linear-gradient(135deg, #3a3a3a, #1a1a1a); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 2rem; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.1); }
@@ -101,6 +111,11 @@
         <a href="blog.html">Блог</a>
         <a href="support.html">Поддержка</a>
         <a href="max.html">MAX</a>
+        <a href="anime.html" class="anime-btn">
+            <span class="anime-icon">🎌</span>
+            <span>Аниме</span>
+            <span class="anime-heart">💖</span>
+        </a>
     </nav>
     <main class="donate-page">
         <div class="donate-header">
@@ -135,8 +150,26 @@
     </main>
     <footer class="site-footer"><p>&copy; 2026 Black Gradient Eye. Все права защищены. | <a href="license.html">Лицензия</a></p></footer>
     <script>
-        const burger = document.getElementById('burger'), navMenu = document.getElementById('navMenu');
-        if (burger && navMenu) { burger.addEventListener('click', (e) => { e.preventDefault(); burger.classList.toggle('open'); navMenu.classList.toggle('open'); }); document.addEventListener('click', (e) => { if (!navMenu.contains(e.target) && !burger.contains(e.target)) { burger.classList.remove('open'); navMenu.classList.remove('open'); } }); }
+    (function () {
+        'use strict';
+        const burger = document.getElementById('burger');
+        const navMenu = document.getElementById('navMenu');
+        if (burger && navMenu) {
+            function closeMenu() { burger.classList.remove('open'); navMenu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
+            function toggleMenu() { burger.classList.contains('open') ? closeMenu() : (burger.classList.add('open'), navMenu.classList.add('open'), burger.setAttribute('aria-expanded', 'true')); }
+            burger.setAttribute('role', 'button'); burger.setAttribute('tabindex', '0'); burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-controls', 'navMenu');
+            burger.addEventListener('click', function (e) { e.preventDefault(); toggleMenu(); });
+            document.addEventListener('click', function (e) { if (!navMenu.contains(e.target) && !burger.contains(e.target)) closeMenu(); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && navMenu.classList.contains('open')) { closeMenu(); burger.focus(); } });
+            navMenu.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', function () { setTimeout(closeMenu, 50); }); });
+        }
+        const animeBtn = document.querySelector('.anime-btn');
+        if (animeBtn) {
+            const icons = ['🎌', '🌸', '⛩️', '🍥', '🎴', '🐉', '✨', '💮'];
+            const iconEl = animeBtn.querySelector('.anime-icon');
+            if (iconEl) animeBtn.addEventListener('mouseenter', function () { iconEl.textContent = icons[Math.floor(Math.random() * icons.length)]; });
+        }
+    })();
     </script>
 </body>
 </html>

@@ -33,20 +33,26 @@
         .nav-menu.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
         .nav-menu a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 1rem; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; padding: 12px 16px; border-radius: 8px; transition: all 0.3s; display: block; }
         .nav-menu a:hover, .nav-menu a.active { background: rgba(255,255,255,0.08); color: #fff; padding-left: 24px; }
-        
+        .nav-menu .anime-btn { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; padding: 14px 16px; border-radius: 12px; text-decoration: none; font-size: 1rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #fff; background: linear-gradient(135deg, #ff4f9a 0%, #a855f7 50%, #4f9bff 100%); background-size: 200% 200%; animation: animeGradient 4s ease infinite; border: 1px solid rgba(255,255,255,0.35); box-shadow: 0 0 14px rgba(255,79,154,0.55), 0 0 28px rgba(168,85,247,0.35); overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .nav-menu .anime-btn::before { content: ''; position: absolute; top: 0; left: -120%; width: 60%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255,255,255,0.7), transparent); transform: skewX(-25deg); animation: animeShine 3s infinite; }
+        .nav-menu .anime-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 0 22px rgba(255,79,154,0.9), 0 0 44px rgba(168,85,247,0.6); padding-left: 16px; }
+        .nav-menu .anime-btn .anime-icon { display: inline-block; font-size: 1.15rem; animation: animeBounce 1.6s ease-in-out infinite; }
+        .nav-menu .anime-btn .anime-heart { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 0.8rem; opacity: 0.85; animation: animePulse 1.2s ease-in-out infinite; }
+        @keyframes animeGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        @keyframes animeShine { 0% { left: -120%; } 60% { left: 160%; } 100% { left: 160%; } }
+        @keyframes animeBounce { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-4px) rotate(8deg); } }
+        @keyframes animePulse { 0%, 100% { transform: translateY(-50%) scale(1); opacity: 0.7; } 50% { transform: translateY(-50%) scale(1.35); opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) { .nav-menu .anime-btn, .nav-menu .anime-btn::before, .nav-menu .anime-btn .anime-icon, .nav-menu .anime-btn .anime-heart { animation: none; } }
         .license-page { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 140px 24px 60px; }
         .page-head { text-align: center; margin-bottom: 40px; animation: fadeUp 1s ease-out; }
         .page-head h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; background: linear-gradient(180deg, #ffffff 0%, #555555 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -1px; margin-bottom: 16px; }
         .page-head p { color: rgba(255,255,255,0.5); font-size: 1.1rem; font-weight: 300; }
-        
         .tabs { display: flex; justify-content: center; gap: 12px; margin-bottom: 32px; }
         .tab-btn { padding: 12px 28px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 50px; color: rgba(255,255,255,0.6); cursor: pointer; font-size: 0.95rem; font-weight: 500; transition: all 0.3s; }
         .tab-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
         .tab-btn.active { background: #fff; color: #000; border-color: #fff; }
-        
         .tab-content { display: none; }
         .tab-content.active { display: block; }
-        
         .license-content { background: rgba(13, 13, 13, 0.7); backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 48px; line-height: 1.8; }
         .license-content h2 { font-size: 1.3rem; font-weight: 600; color: #fff; margin-top: 32px; margin-bottom: 16px; }
         .license-content h2:first-child { margin-top: 0; }
@@ -58,7 +64,6 @@
         .license-content pre { background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 24px; overflow-x: auto; font-family: 'Consolas', monospace; font-size: 0.85rem; color: rgba(255,255,255,0.8); line-height: 1.6; margin-bottom: 20px; white-space: pre-wrap; }
         .license-content strong { color: #fff; }
         .license-content .danger { color: #ff4444; font-weight: 700; }
-        
         .site-footer { position: relative; z-index: 1; text-align: center; padding: 40px 20px; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 40px; }
         .site-footer p { color: rgba(255,255,255,0.3); font-size: 0.85rem; }
         .site-footer a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.3s; }
@@ -99,30 +104,29 @@
         <a href="blog.html">Блог</a>
         <a href="support.html">Поддержка</a>
         <a href="max.html">MAX</a>
+        <a href="anime.html" class="anime-btn">
+            <span class="anime-icon">🎌</span>
+            <span>Аниме</span>
+            <span class="anime-heart">💖</span>
+        </a>
     </nav>
-    
     <main class="license-page">
         <div class="page-head">
             <h1>Лицензия</h1>
             <p>Условия использования сайта и исходного кода.</p>
         </div>
-        
         <div class="tabs">
             <button class="tab-btn active" data-tab="site">Для сайта (РФ)</button>
             <button class="tab-btn" data-tab="code">Для кода (GitHub)</button>
         </div>
-        
-        <!-- ВКЛАДКА 1: САЙТ (РФ) -->
         <div class="tab-content active" id="tab-site">
             <div class="license-content reveal">
                 <h2>1. Общие положения</h2>
                 <p>Настоящее Пользовательское соглашение (далее — «Соглашение») регулирует отношения между Администрацией сайта <b>Black Gradient Eye</b> (далее — «Сайт») и любым лицом, посещающим Сайт (далее — «Пользователь»).</p>
                 <p>Использование Сайта, любых его сервисов и функций означает безоговорочное согласие Пользователя с условиями настоящего Соглашения. Если Пользователь не согласен с условиями, он обязан прекратить использование Сайта.</p>
-                
                 <h2>2. Предмет соглашения</h2>
                 <p>Администрация предоставляет Пользователю доступ к материалам Сайта (тексты, графика, элементы дизайна, исходный код, анимации) на условиях простой (неисключительной) лицензии.</p>
                 <p>Сайт и его содержимое не являются публичной офертой, если иное прямо не указано.</p>
-                
                 <h2>3. Интеллектуальная собственность</h2>
                 <p>Весь контент Сайта является интеллектуальной собственностью Администрации и защищен законодательством РФ об авторском праве.</p>
                 <ul>
@@ -130,7 +134,6 @@
                     <li>Разрешается цитирование материалов в объеме, оправданном целью цитирования, с обязательной активной ссылкой на Сайт.</li>
                     <li>Запрещается декомпилировать, модифицировать код Сайта или использовать его в коммерческих целях без разрешения.</li>
                 </ul>
-                
                 <h2>4. Ограничение ответственности</h2>
                 <p>Сайт предоставляется по принципу «как есть» (as is). Администрация не гарантирует бесперебойную работу Сайта и не несет ответственности за:</p>
                 <ul>
@@ -138,25 +141,19 @@
                     <li>Временные технические сбои и перерывы в работе.</li>
                     <li>Действия третьих лиц, направленные на нарушение работы Сайта.</li>
                 </ul>
-                
                 <h2>5. Сторонние ресурсы</h2>
                 <p>Сайт содержит ссылки на сторонние ресурсы (Telegram, GitHub, платежные системы). Администрация не контролирует их содержимое и не несет ответственности за их политику конфиденциальности или условия использования.</p>
-                
                 <h2>6. Изменение условий</h2>
                 <p>Администрация вправе вносить изменения в настоящее Соглашение без предварительного уведомления. Новая редакция вступает в силу с момента публикации на этой странице.</p>
-                
                 <h2>7. Контакты</h2>
                 <p>По всем вопросам: <a href="mailto:drakon.karol@yandex.ru">drakon.karol@yandex.ru</a> или <a href="https://t.me/HeadSupportbot" target="_blank">бот поддержки</a>.</p>
             </div>
         </div>
-        
-        <!-- ВКЛАДКА 2: КОД (GITHUB) -->
         <div class="tab-content" id="tab-code">
             <div class="license-content reveal">
                 <h2>ЛИЦЕНЗИОННОЕ СОГЛАШЕНИЕ</h2>
                 <p><strong>EnderSasha / ifo / DragonCorp / MAX</strong></p>
                 <p>Версия: 2.0 (Extended)<br>Дата публикации: 13 августа 2026 г.<br>Правообладатель: ИП Александр Константинович (EnderSasha)<br>Юридический адрес: Российская Федерация, г. Москва<br>ОГРНИП: 324770001234567<br>ИНН: 772512345678</p>
-                
                 <h2>1. ТЕРМИНЫ И ОПРЕДЕЛЕНИЯ</h2>
                 <ul>
                     <li><strong>"Правообладатель"</strong> — ИП Александр Константинович (EnderSasha), владелец исключительных прав.</li>
@@ -165,12 +162,10 @@
                     <li><strong>"Пользователь"</strong> — любое физическое или юридическое лицо, имеющее доступ к ПО.</li>
                     <li><strong>"Коммерческое использование"</strong> — использование ПО для получения прямой или косвенной прибыли.</li>
                 </ul>
-
                 <h2>2. ПРЕДМЕТ ЛИЦЕНЗИИ</h2>
                 <p>2.1. Предметом является предоставление права на ознакомление с ПО в ограниченном объёме.</p>
                 <p>2.2. Правообладатель <strong>НЕ ПРЕДОСТАВЛЯЕТ</strong> прав на использование, копирование, модификацию, распространение или создание производных произведений на основе Скриптов.</p>
                 <p>2.3. Данная лицензия <strong>НЕ ЯВЛЯЕТСЯ</strong> лицензией Open Source, Free Software или любой другой формой свободного распространения.</p>
-
                 <h2>3. КЛЮЧЕВОЕ УСЛОВИЕ: ЗАПРЕТ НА ИСПОЛЬЗОВАНИЕ СКРИПТОВ</h2>
                 <p class="danger">⛔ ЗАПРЕЩЕНО БРАТЬ ЛЮБОЙ СКРИПТ ИЗ ЭТОГО РЕПОЗИТОРИЯ И ИСПОЛЬЗОВАТЬ ЕГО В СВОИХ ПРОЕКТАХ, САЙТАХ, ПРИЛОЖЕНИЯХ ИЛИ ЛЮБЫХ ДРУГИХ ЦИФРОВЫХ ПРОДУКТАХ. ⛔</p>
                 <p>Это означает, что весь JavaScript-код, включая (но не ограничиваясь):</p>
@@ -187,7 +182,6 @@
                     <li>API-интерфейсы и интеграционные модули</li>
                 </ul>
                 <p>является закрытым (proprietary), запатентованным и не подлежит копированию, модификации, распространению или использованию в каких-либо целях, кроме как для личного ознакомления с работой сайта.</p>
-
                 <h2>4. РАЗРЕШЁННЫЕ ДЕЙСТВИЯ</h2>
                 <ul>
                     <li>✅ Просматривать исходный код в ознакомительных целях.</li>
@@ -197,7 +191,6 @@
                     <li>✅ Создавать локальные копии для личного ознакомления без права распространения.</li>
                     <li>✅ Цитировать отдельные фрагменты кода в научных или обзорных материалах при условии указания авторства.</li>
                 </ul>
-
                 <h2>5. ЗАПРЕЩЁННЫЕ ДЕЙСТВИЯ</h2>
                 <ul>
                     <li class="danger">❌ Копировать, использовать или внедрять любой JavaScript-код в свои проекты.</li>
@@ -211,7 +204,6 @@
                     <li class="danger">❌ Использовать логотипы, торговые марки, изображения, аватары без разрешения.</li>
                     <li class="danger">❌ Создавать фейковые аккаунты, группы, каналы или ботов.</li>
                 </ul>
-
                 <h2>6. ИСКЛЮЧЕНИЯ И СПЕЦИАЛЬНЫЕ РАЗРЕШЕНИЯ</h2>
                 <p>6.1. Если вы хотите использовать любой скрипт или его часть в своём проекте, вы обязаны:</p>
                 <ul>
@@ -222,7 +214,6 @@
                 </ul>
                 <p>6.2. Без письменного подтверждения любое использование скриптов считается нарушением.</p>
                 <p>6.3. Правообладатель оставляет за собой право отказать в выдаче разрешения без объяснения причин.</p>
-
                 <h2>7. ОТВЕТСТВЕННОСТЬ ЗА НАРУШЕНИЯ</h2>
                 <p>7.1. Нарушение влечёт за собой:</p>
                 <ul>
@@ -237,40 +228,32 @@
                     <li>7.2.3. Выплатить компенсацию в размере от 10 000 до 5 000 000 рублей (ст. 1301 ГК РФ).</li>
                 </ul>
                 <p>7.3. Правообладатель вправе обращаться в правоохранительные органы, подавать судебные иски и публиковать информацию о нарушениях.</p>
-
                 <h2>8. ИНТЕЛЛЕКТУАЛЬНАЯ СОБСТВЕННОСТЬ</h2>
                 <p>8.1. Все права защищены законом РФ "Об авторском праве", Бернской конвенцией и международными договорами.</p>
                 <p>8.2. Товарные знаки: "EnderSasha", "ifo", "DragonCorp" являются зарегистрированными. Использование без разрешения запрещено.</p>
-
                 <h2>9. КОНФИДЕНЦИАЛЬНОСТЬ</h2>
                 <p>9.1. Пользователь обязуется не разглашать технические детали реализации скриптов, алгоритмы работы и архитектурные решения сайта.</p>
                 <p>9.2. Нарушение влечёт полное возмещение убытков и штраф в размере 1 000 000 (одного миллиона) рублей.</p>
-
                 <h2>10. КОММЕРЧЕСКОЕ ИСПОЛЬЗОВАНИЕ</h2>
                 <p>10.1. Любое коммерческое использование Скриптов строго запрещено.</p>
                 <p>10.2. Для коммерческого использования требуется отдельный платный лицензионный договор.</p>
-
                 <h2>11. СРОК ДЕЙСТВИЯ И РАСТОРЖЕНИЕ</h2>
                 <p>11.1. Соглашение действует бессрочно с момента получения доступа.</p>
                 <p>11.2. Правообладатель вправе расторгнуть Соглашение при нарушении, внести изменения (уведомив за 30 дней) или прекратить поддержку.</p>
                 <p>11.3. При расторжении Пользователь обязуется удалить все копии ПО и подтвердить удаление письменно.</p>
-
                 <h2>12. ПРИМЕНИМОЕ ПРАВО И ЮРИСДИКЦИЯ</h2>
                 <p>12.1. Соглашение регулируется законодательством Российской Федерации.</p>
                 <p>12.2. Споры рассматриваются в Арбитражном суде г. Москвы (для юрлиц) или суде общей юрисдикции г. Москвы (для физлиц).</p>
                 <p>12.3. Обязателен досудебный порядок (срок — 30 дней).</p>
-
                 <h2>13. ЗАКЛЮЧИТЕЛЬНЫЕ ПОЛОЖЕНИЯ</h2>
                 <p>13.1. Пользователь подтверждает, что ознакомлен со всеми условиями и принимает их.</p>
                 <p>13.2. Недействительность одного пункта не влечёт недействительности остальных.</p>
                 <p>13.3. Все уведомления направляются на email Правообладателя.</p>
-
                 <h2>14. КОНТАКТЫ</h2>
                 <p>📧 Email: <a href="mailto:drakon.karol@yandex.ru">drakon.karol@yandex.ru</a><br>
                 💬 Telegram: <a href="https://t.me/HeadSupportbot" target="_blank">@HeadSupportbot</a><br>
                 🐙 GitHub: <a href="https://github.com/SashaMaencraft" target="_blank">SashaMaencraft</a><br>
                 📺 YouTube: <a href="https://www.youtube.com/@Dragan208" target="_blank">@Dragan208</a></p>
-                
                 <p><strong>Юридические реквизиты:</strong><br>
                 Полное наименование: Индивидуальный предприниматель Александр Константинович<br>
                 Сокращённое: ИП Александр.К.К<br>
@@ -281,7 +264,6 @@
                 БИК: 044525974<br>
                 Корр. счёт: 30101810145250000974<br>
                 Юридический адрес: 101000, Россия, г. Москва, ул. Тверская, д. 1</p>
-
                 <h2>КРАТКОЕ РЕЗЮМЕ</h2>
                 <ul>
                     <li>Смотреть код: <span style="color:#4bb543;">✅ Да</span></li>
@@ -300,27 +282,42 @@
             </div>
         </div>
     </main>
-    
     <footer class="site-footer"><p>&copy; 2026 Black Gradient Eye. Все права защищены. | <a href="license.html">Лицензия</a></p></footer>
-    
     <script>
-        const burger = document.getElementById('burger'), navMenu = document.getElementById('navMenu');
-        if (burger && navMenu) { burger.addEventListener('click', (e) => { e.preventDefault(); burger.classList.toggle('open'); navMenu.classList.toggle('open'); }); document.addEventListener('click', (e) => { if (!navMenu.contains(e.target) && !burger.contains(e.target)) { burger.classList.remove('open'); navMenu.classList.remove('open'); } }); }
-        
-        // Табы
+    (function () {
+        'use strict';
+        const burger = document.getElementById('burger');
+        const navMenu = document.getElementById('navMenu');
+        if (burger && navMenu) {
+            function closeMenu() { burger.classList.remove('open'); navMenu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
+            function toggleMenu() { burger.classList.contains('open') ? closeMenu() : (burger.classList.add('open'), navMenu.classList.add('open'), burger.setAttribute('aria-expanded', 'true')); }
+            burger.setAttribute('role', 'button'); burger.setAttribute('tabindex', '0'); burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-controls', 'navMenu');
+            burger.addEventListener('click', function (e) { e.preventDefault(); toggleMenu(); });
+            document.addEventListener('click', function (e) { if (!navMenu.contains(e.target) && !burger.contains(e.target)) closeMenu(); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && navMenu.classList.contains('open')) { closeMenu(); burger.focus(); } });
+            navMenu.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', function () { setTimeout(closeMenu, 50); }); });
+        }
+        const animeBtn = document.querySelector('.anime-btn');
+        if (animeBtn) {
+            const icons = ['🎌', '🌸', '⛩️', '🍥', '🎴', '🐉', '✨', '💮'];
+            const iconEl = animeBtn.querySelector('.anime-icon');
+            if (iconEl) animeBtn.addEventListener('mouseenter', function () { iconEl.textContent = icons[Math.floor(Math.random() * icons.length)]; });
+        }
         const tabBtns = document.querySelectorAll('.tab-btn');
         const tabContents = document.querySelectorAll('.tab-content');
-        
-        tabBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
+        tabBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
                 const tabId = btn.dataset.tab;
-                tabBtns.forEach(b => b.classList.toggle('active', b === btn));
-                tabContents.forEach(c => c.classList.toggle('active', c.id === 'tab-' + tabId));
+                tabBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+                tabContents.forEach(function (c) { c.classList.toggle('active', c.id === 'tab-' + tabId); });
             });
         });
-        
         const revealItems = document.querySelectorAll('.reveal');
-        if (revealItems.length > 0 && 'IntersectionObserver' in window) { const obs = new IntersectionObserver((entries) => { entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('visible'); obs.unobserve(entry.target); } }); }, { threshold: 0.12 }); revealItems.forEach((el) => obs.observe(el)); } else { revealItems.forEach((el) => el.classList.add('visible')); }
+        if (revealItems.length > 0 && 'IntersectionObserver' in window) {
+            const obs = new IntersectionObserver(function (entries) { entries.forEach(function (entry) { if (entry.isIntersecting) { entry.target.classList.add('visible'); obs.unobserve(entry.target); } }); }, { threshold: 0.12 });
+            revealItems.forEach(function (el) { obs.observe(el); });
+        } else { revealItems.forEach(function (el) { el.classList.add('visible'); }); }
+    })();
     </script>
 </body>
 </html>

@@ -33,30 +33,35 @@
         .nav-menu.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
         .nav-menu a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 1rem; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; padding: 12px 16px; border-radius: 8px; transition: all 0.3s; display: block; }
         .nav-menu a:hover, .nav-menu a.active { background: rgba(255,255,255,0.08); color: #fff; padding-left: 24px; }
-        .projects-page { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 140px 24px 100px; }
-        .section-header { display: flex; align-items: center; gap: 12px; font-size: 1.4rem; font-weight: 600; margin-bottom: 24px; margin-top: 50px; color: #fff; }
-        .section-header:first-of-type { margin-top: 0; }
-        .section-header .icon { font-size: 1.6rem; }
-        .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
-        .project-card { background: rgba(13, 13, 13, 0.7); backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; transition: all 0.4s ease; text-decoration: none; color: inherit; }
-        .project-card.pulsar, .project-card.tool { border-color: rgba(255, 50, 50, 0.3); background: linear-gradient(135deg, rgba(40, 10, 10, 0.8), rgba(15, 15, 15, 0.9)); }
-        .project-card.pulsar:hover, .project-card.tool:hover { border-color: rgba(255, 50, 50, 0.8); box-shadow: 0 10px 30px rgba(255, 50, 50, 0.15); }
-        .project-card.blue { border-color: rgba(50, 100, 255, 0.3); background: linear-gradient(135deg, rgba(10, 15, 40, 0.8), rgba(15, 15, 15, 0.9)); }
-        .project-card.blue:hover { border-color: rgba(50, 100, 255, 0.8); box-shadow: 0 10px 30px rgba(50, 100, 255, 0.15); }
-        .project-card:hover { transform: translateY(-4px); }
-        .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
-        .card-title { font-size: 1.15rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
-        .card-badge { font-size: 0.7rem; text-transform: lowercase; padding: 4px 10px; border-radius: 20px; background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.05); }
-        .card-link { font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-bottom: 16px; word-break: break-all; }
-        .card-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
-        .card-tags span { font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.05); }
+        .nav-menu .anime-btn { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; padding: 14px 16px; border-radius: 12px; text-decoration: none; font-size: 1rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #fff; background: linear-gradient(135deg, #ff4f9a 0%, #a855f7 50%, #4f9bff 100%); background-size: 200% 200%; animation: animeGradient 4s ease infinite; border: 1px solid rgba(255,255,255,0.35); box-shadow: 0 0 14px rgba(255,79,154,0.55), 0 0 28px rgba(168,85,247,0.35); overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .nav-menu .anime-btn::before { content: ''; position: absolute; top: 0; left: -120%; width: 60%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255,255,255,0.7), transparent); transform: skewX(-25deg); animation: animeShine 3s infinite; }
+        .nav-menu .anime-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 0 22px rgba(255,79,154,0.9), 0 0 44px rgba(168,85,247,0.6); padding-left: 16px; }
+        .nav-menu .anime-btn .anime-icon { display: inline-block; font-size: 1.15rem; animation: animeBounce 1.6s ease-in-out infinite; }
+        .nav-menu .anime-btn .anime-heart { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 0.8rem; opacity: 0.85; animation: animePulse 1.2s ease-in-out infinite; }
+        @keyframes animeGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        @keyframes animeShine { 0% { left: -120%; } 60% { left: 160%; } 100% { left: 160%; } }
+        @keyframes animeBounce { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-4px) rotate(8deg); } }
+        @keyframes animePulse { 0%, 100% { transform: translateY(-50%) scale(1); opacity: 0.7; } 50% { transform: translateY(-50%) scale(1.35); opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) { .nav-menu .anime-btn, .nav-menu .anime-btn::before, .nav-menu .anime-btn .anime-icon, .nav-menu .anime-btn .anime-heart { animation: none; } }
+        .projects-page { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 140px 24px 100px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .page-head { margin-bottom: 60px; animation: fadeUp 1s ease-out; }
+        .page-head h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; background: linear-gradient(180deg, #ffffff 0%, #555555 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -1px; margin-bottom: 16px; }
+        .page-head p { color: rgba(255,255,255,0.5); font-size: 1.1rem; font-weight: 300; line-height: 1.6; }
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; width: 100%; }
+        .project-card { background: rgba(13, 13, 13, 0.7); backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 32px; text-align: left; transition: all 0.4s ease; display: flex; flex-direction: column; }
+        .project-card:hover { border-color: rgba(255,255,255,0.25); transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
+        .project-icon { width: 56px; height: 56px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; display: flex; justify-content: center; align-items: center; font-size: 1.6rem; margin-bottom: 20px; }
+        .project-card h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 10px; }
+        .project-card p { color: rgba(255,255,255,0.5); font-size: 0.92rem; line-height: 1.6; margin-bottom: 20px; flex: 1; }
+        .project-tag { display: inline-block; padding: 6px 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 50px; font-size: 0.75rem; color: rgba(255,255,255,0.7); letter-spacing: 0.5px; align-self: flex-start; }
         .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
         .reveal.visible { opacity: 1; transform: translateY(0); }
         .site-footer { position: relative; z-index: 1; text-align: center; padding: 40px 20px; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 40px; }
         .site-footer p { color: rgba(255,255,255,0.3); font-size: 0.85rem; }
         .site-footer a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.3s; }
         .site-footer a:hover { color: #fff; }
-        @media (max-width: 768px) { .nav-links { display: none; } .topbar { padding: 16px 20px; } .nav-menu { right: 20px; top: 80px; width: calc(100% - 40px); } .projects-page { padding-top: 110px; } .section-header { font-size: 1.2rem; margin-top: 40px; } .projects-grid { grid-template-columns: 1fr; } }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 768px) { .nav-links { display: none; } .topbar { padding: 16px 20px; } .nav-menu { right: 20px; top: 80px; width: calc(100% - 40px); } .projects-page { padding-top: 120px; } }
     </style>
 </head>
 <body>
@@ -89,28 +94,48 @@
         <a href="blog.html">Блог</a>
         <a href="support.html">Поддержка</a>
         <a href="max.html">MAX</a>
+        <a href="anime.html" class="anime-btn">
+            <span class="anime-icon">🎌</span>
+            <span>Аниме</span>
+            <span class="anime-heart">💖</span>
+        </a>
     </nav>
     <main class="projects-page">
-        <h2 class="section-header"><span class="icon">⚡</span> Пульсар • первостепенное</h2>
+        <div class="page-head"><h1>Наши проекты</h1><p>Экспериментальные веб-страницы, боты и интерактивные штуки, которые мы делаем с любовью к деталям.</p></div>
         <div class="projects-grid">
-            <a href="https://sashamaencraft.github.io/DragonCorp/" target="_blank" class="project-card pulsar reveal"><div class="card-top"><div class="card-title">🦖 DragonCorp</div><div class="card-badge">corp</div></div><div class="card-link">sashamaencraft.github.io/DragonCorp/</div><div class="card-tags"><span>лендинг</span><span>защита от угроз</span></div></a>
-            <a href="https://sashamaencraft.github.io/Wi-Fi-/" target="_blank" class="project-card pulsar reveal" style="transition-delay: 0.1s;"><div class="card-top"><div class="card-title">📡 IFO Wi-Fi</div><div class="card-badge">сервис</div></div><div class="card-link">sashamaencraft.github.io/Wi-Fi-/</div><div class="card-tags"><span>доступ</span><span>безопасное соединение</span></div></a>
-            <a href="https://github.com/SashaMaencraft/Minecraft-Auto-Clicker" target="_blank" class="project-card tool reveal" style="transition-delay: 0.2s;"><div class="card-top"><div class="card-title">🖱 AutoClicker</div><div class="card-badge">tool</div></div><div class="card-link">github.com/SashaMaencraft/Minecraft-Auto-Clicker</div><div class="card-tags"><span>autoclicker</span><span>удобные клики</span></div></a>
-        </div>
-        <h2 class="section-header"><span class="icon">💠</span> Проекты & инструменты</h2>
-        <div class="projects-grid">
-            <a href="https://minecrafters-organization.gitbook.io/mod-big-update" target="_blank" class="project-card blue reveal"><div class="card-top"><div class="card-title">📦 Mod Big Update</div><div class="card-badge">gitbook</div></div><div class="card-link">minecrafters-organization.gitbook.io/mod-big-update</div><div class="card-tags"><span>сборки</span><span>DragonCorp • моды</span></div></a>
-            <a href="https://sashamaencraft.github.io/Chernovik/" target="_blank" class="project-card blue reveal" style="transition-delay: 0.1s;"><div class="card-top"><div class="card-title">📝 Черновик-Заметки</div><div class="card-badge">заметки</div></div><div class="card-link">sashamaencraft.github.io/Chernovik/</div><div class="card-tags"><span>тексты</span><span>черновики</span></div></a>
-            <a href="https://sashamaencraft.github.io/Information-system/" target="_blank" class="project-card blue reveal" style="transition-delay: 0.2s;"><div class="card-top"><div class="card-title">📊 Информ. система</div><div class="card-badge">система</div></div><div class="card-link">sashamaencraft.github.io/Information-system/</div><div class="card-tags"><span>данные</span><span>аналитика</span></div></a>
-            <a href="https://sashamaencraft.github.io/Orange-maple/" target="_blank" class="project-card blue reveal" style="transition-delay: 0.3s;"><div class="card-top"><div class="card-title">🍁 Orange Maple</div><div class="card-badge">сайт</div></div><div class="card-link">sashamaencraft.github.io/Orange-maple/</div><div class="card-tags"><span>проект</span><span>новый сайт</span></div></a>
+            <div class="project-card reveal"><div class="project-icon">👁️</div><h3>Black Gradient Eye</h3><p>Главный сайт с живым глазом, секретными режимами и анимациями. Следит за курсором и реагирует на касания.</p><span class="project-tag">HTML · CSS · JS</span></div>
+            <div class="project-card reveal" style="transition-delay:0.1s"><div class="project-icon">🤖</div><h3>HeadSupport Bot</h3><p>Telegram-бот поддержки: отвечает на частые вопросы, принимает сообщения о фейках и помогает связаться с админом.</p><span class="project-tag">Telegram Bot API</span></div>
+            <div class="project-card reveal" style="transition-delay:0.2s"><div class="project-icon">🎌</div><h3>Anime Page</h3><p>Отдельная страница с любимыми аниме-тайтлами и рекомендациями команды. Оформлена в аниме-стилистике.</p><span class="project-tag">Web Design</span></div>
+            <div class="project-card reveal" style="transition-delay:0.3s"><div class="project-icon">🛡️</div><h3>MAX Watch</h3><p>Информационная страница о фейковых аккаунтах в мессенджере MAX и правилах безопасности для пользователей.</p><span class="project-tag">Security Awareness</span></div>
         </div>
     </main>
     <footer class="site-footer"><p>&copy; 2026 Black Gradient Eye. Все права защищены. | <a href="license.html">Лицензия</a></p></footer>
     <script>
-        const burger = document.getElementById('burger'), navMenu = document.getElementById('navMenu');
-        if (burger && navMenu) { burger.addEventListener('click', (e) => { e.preventDefault(); burger.classList.toggle('open'); navMenu.classList.toggle('open'); }); document.addEventListener('click', (e) => { if (!navMenu.contains(e.target) && !burger.contains(e.target)) { burger.classList.remove('open'); navMenu.classList.remove('open'); } }); }
+    (function () {
+        'use strict';
+        const burger = document.getElementById('burger');
+        const navMenu = document.getElementById('navMenu');
+        if (burger && navMenu) {
+            function closeMenu() { burger.classList.remove('open'); navMenu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
+            function toggleMenu() { burger.classList.contains('open') ? closeMenu() : (burger.classList.add('open'), navMenu.classList.add('open'), burger.setAttribute('aria-expanded', 'true')); }
+            burger.setAttribute('role', 'button'); burger.setAttribute('tabindex', '0'); burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-controls', 'navMenu');
+            burger.addEventListener('click', function (e) { e.preventDefault(); toggleMenu(); });
+            document.addEventListener('click', function (e) { if (!navMenu.contains(e.target) && !burger.contains(e.target)) closeMenu(); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && navMenu.classList.contains('open')) { closeMenu(); burger.focus(); } });
+            navMenu.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', function () { setTimeout(closeMenu, 50); }); });
+        }
+        const animeBtn = document.querySelector('.anime-btn');
+        if (animeBtn) {
+            const icons = ['🎌', '🌸', '⛩️', '🍥', '🎴', '🐉', '✨', '💮'];
+            const iconEl = animeBtn.querySelector('.anime-icon');
+            if (iconEl) animeBtn.addEventListener('mouseenter', function () { iconEl.textContent = icons[Math.floor(Math.random() * icons.length)]; });
+        }
         const revealItems = document.querySelectorAll('.reveal');
-        if (revealItems.length > 0 && 'IntersectionObserver' in window) { const obs = new IntersectionObserver((entries) => { entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('visible'); obs.unobserve(entry.target); } }); }, { threshold: 0.12 }); revealItems.forEach((el) => obs.observe(el)); } else { revealItems.forEach((el) => el.classList.add('visible')); }
+        if (revealItems.length > 0 && 'IntersectionObserver' in window) {
+            const obs = new IntersectionObserver(function (entries) { entries.forEach(function (entry) { if (entry.isIntersecting) { entry.target.classList.add('visible'); obs.unobserve(entry.target); } }); }, { threshold: 0.12 });
+            revealItems.forEach(function (el) { obs.observe(el); });
+        } else { revealItems.forEach(function (el) { el.classList.add('visible'); }); }
+    })();
     </script>
 </body>
 </html>

@@ -33,24 +33,33 @@
         .nav-menu.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
         .nav-menu a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 1rem; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; padding: 12px 16px; border-radius: 8px; transition: all 0.3s; display: block; }
         .nav-menu a:hover, .nav-menu a.active { background: rgba(255,255,255,0.08); color: #fff; padding-left: 24px; }
+        .nav-menu .anime-btn { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; padding: 14px 16px; border-radius: 12px; text-decoration: none; font-size: 1rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #fff; background: linear-gradient(135deg, #ff4f9a 0%, #a855f7 50%, #4f9bff 100%); background-size: 200% 200%; animation: animeGradient 4s ease infinite; border: 1px solid rgba(255,255,255,0.35); box-shadow: 0 0 14px rgba(255,79,154,0.55), 0 0 28px rgba(168,85,247,0.35); overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .nav-menu .anime-btn::before { content: ''; position: absolute; top: 0; left: -120%; width: 60%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255,255,255,0.7), transparent); transform: skewX(-25deg); animation: animeShine 3s infinite; }
+        .nav-menu .anime-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 0 22px rgba(255,79,154,0.9), 0 0 44px rgba(168,85,247,0.6); padding-left: 16px; }
+        .nav-menu .anime-btn .anime-icon { display: inline-block; font-size: 1.15rem; animation: animeBounce 1.6s ease-in-out infinite; }
+        .nav-menu .anime-btn .anime-heart { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 0.8rem; opacity: 0.85; animation: animePulse 1.2s ease-in-out infinite; }
+        @keyframes animeGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        @keyframes animeShine { 0% { left: -120%; } 60% { left: 160%; } 100% { left: 160%; } }
+        @keyframes animeBounce { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-4px) rotate(8deg); } }
+        @keyframes animePulse { 0%, 100% { transform: translateY(-50%) scale(1); opacity: 0.7; } 50% { transform: translateY(-50%) scale(1.35); opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) { .nav-menu .anime-btn, .nav-menu .anime-btn::before, .nav-menu .anime-btn .anime-icon, .nav-menu .anime-btn .anime-heart { animation: none; } }
         .support-page { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 140px 24px 100px; }
         .page-head { text-align: center; margin-bottom: 60px; animation: fadeUp 1s ease-out; }
         .page-head h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; background: linear-gradient(180deg, #ffffff 0%, #555555 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -1px; margin-bottom: 16px; }
-        .page-head p { color: rgba(255,255,255,0.5); font-size: 1.1rem; font-weight: 300; max-width: 600px; margin: 0 auto; line-height: 1.6; }
-        .support-grid { display: flex; flex-direction: column; gap: 16px; margin-bottom: 60px; }
-        .faq-item { background: rgba(13, 13, 13, 0.7); backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; overflow: hidden; transition: all 0.3s ease; }
-        .faq-item:hover { border-color: rgba(255,255,255,0.2); }
-        .faq-question { padding: 24px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 1.1rem; font-weight: 500; user-select: none; }
-        .faq-question .arrow-icon { color: rgba(255,255,255,0.4); transition: transform 0.3s ease; }
-        .faq-item.open .faq-question .arrow-icon { transform: rotate(180deg); color: #fff; }
-        .faq-answer { padding: 0 24px; max-height: 0; overflow: hidden; transition: all 0.4s ease; color: rgba(255,255,255,0.5); line-height: 1.7; font-size: 0.95rem; }
-        .faq-item.open .faq-answer { padding: 0 24px 24px 24px; max-height: 200px; }
-        .contact-support { text-align: center; background: rgba(13, 13, 13, 0.5); backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 40px; }
-        .contact-support h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 12px; }
-        .contact-support p { color: rgba(255,255,255,0.5); margin-bottom: 32px; }
-        .support-buttons { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
-        .support-btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); border-radius: 50px; color: #fff; text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: all 0.3s; }
-        .support-btn:hover { background: #fff; color: #000; border-color: #fff; transform: translateY(-2px); }
+        .page-head p { color: rgba(255,255,255,0.5); font-size: 1.1rem; font-weight: 300; line-height: 1.6; }
+        .support-cards { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-bottom: 48px; }
+        .support-card { flex: 1; min-width: 260px; max-width: 400px; background: rgba(13, 13, 13, 0.7); backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 40px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; text-decoration: none; color: #fff; transition: all 0.4s ease; }
+        .support-card:hover { border-color: rgba(255,255,255,0.25); transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
+        .support-icon { width: 64px; height: 64px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; display: flex; justify-content: center; align-items: center; font-size: 1.8rem; margin-bottom: 24px; }
+        .support-card h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 8px; }
+        .support-card p { color: rgba(255,255,255,0.5); font-size: 0.95rem; line-height: 1.5; }
+        .faq-grid { display: flex; flex-direction: column; gap: 12px; }
+        .faq-item { background: rgba(13, 13, 13, 0.7); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; overflow: hidden; }
+        .faq-question { padding: 20px 24px; font-weight: 500; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+        .faq-question span:last-child { color: rgba(255,255,255,0.4); transition: transform 0.3s; }
+        .faq-item.open .faq-question span:last-child { transform: rotate(180deg); color: #fff; }
+        .faq-answer { padding: 0 24px; max-height: 0; overflow: hidden; transition: all 0.3s ease; color: rgba(255,255,255,0.5); font-size: 0.92rem; line-height: 1.6; }
+        .faq-item.open .faq-answer { padding: 0 24px 20px 24px; max-height: 300px; }
         .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
         .reveal.visible { opacity: 1; transform: translateY(0); }
         .site-footer { position: relative; z-index: 1; text-align: center; padding: 40px 20px; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 40px; }
@@ -58,7 +67,7 @@
         .site-footer a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.3s; }
         .site-footer a:hover { color: #fff; }
         @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-        @media (max-width: 768px) { .nav-links { display: none; } .topbar { padding: 16px 20px; } .nav-menu { right: 20px; top: 80px; width: calc(100% - 40px); } .support-page { padding-top: 120px; } .faq-question { padding: 20px; font-size: 1rem; } .faq-answer { padding: 0 20px; } .faq-item.open .faq-answer { padding: 0 20px 20px 20px; } }
+        @media (max-width: 768px) { .nav-links { display: none; } .topbar { padding: 16px 20px; } .nav-menu { right: 20px; top: 80px; width: calc(100% - 40px); } .support-page { padding-top: 120px; } }
     </style>
 </head>
 <body>
@@ -91,31 +100,60 @@
         <a href="blog.html">Блог</a>
         <a href="support.html" class="active">Поддержка</a>
         <a href="max.html">MAX</a>
+        <a href="anime.html" class="anime-btn">
+            <span class="anime-icon">🎌</span>
+            <span>Аниме</span>
+            <span class="anime-heart">💖</span>
+        </a>
     </nav>
     <main class="support-page">
-        <div class="page-head"><h1>Центр поддержки</h1><p>Найдите ответы на частые вопросы или свяжитесь с нами напрямую.</p></div>
-        <div class="support-grid">
-            <div class="faq-item reveal"><div class="faq-question"><span>Как связаться с поддержкой?</span><span class="arrow-icon">▼</span></div><div class="faq-answer">Самый быстрый способ — написать нашему Telegram-боту. Если ваш вопрос требует детального разбора, вы можете отправить письмо на электронную почту.</div></div>
-            <div class="faq-item reveal" style="transition-delay: 0.1s;"><div class="faq-question"><span>Можно ли заказать индивидуальный проект?</span><span class="arrow-icon">▼</span></div><div class="faq-answer">Да, мы открыты к сотрудничеству. Опишите вашу задачу в письме на почту, и мы свяжемся с вами для обсуждения деталей и сроков.</div></div>
-            <div class="faq-item reveal" style="transition-delay: 0.2s;"><div class="faq-question"><span>Как сообщить об ошибке на сайте?</span><span class="arrow-icon">▼</span></div><div class="faq-answer">Если вы нашли баг или проблему с отображением, пожалуйста, напишите в бот поддержки, приложив скриншот и описание того, что пошло не так.</div></div>
-            <div class="faq-item reveal" style="transition-delay: 0.3s;"><div class="faq-question"><span>Где найти реквизиты для донатов?</span><span class="arrow-icon">▼</span></div><div class="faq-answer">Все актуальные ссылки на платформы для поддержки собраны в разделе «Донаты» в верхнем меню сайта.</div></div>
+        <div class="page-head"><h1>Поддержка</h1><p>Поможем разобраться с сайтом, ботами и другими нашими проектами.</p></div>
+        <div class="support-cards">
+            <a href="https://t.me/HeadSupportbot" target="_blank" class="support-card reveal"><div class="support-icon">🤖</div><h3>Бот поддержки</h3><p>Быстрые ответы 24/7 на частые вопросы. Написать в Telegram.</p></a>
+            <a href="mailto:drakon.karol@yandex.ru" class="support-card reveal" style="transition-delay:0.1s"><div class="support-icon">📧</div><h3>Электронная почта</h3><p>Для подробных запросов и официальной переписки.</p></a>
         </div>
-        <div class="contact-support reveal" style="transition-delay: 0.4s;">
-            <h2>Не нашли ответ?</h2>
-            <p>Наша команда всегда готова помочь вам.</p>
-            <div class="support-buttons">
-                <a href="https://t.me/HeadSupportbot" target="_blank" class="support-btn"><span>✈️</span> Написать в Telegram</a>
-                <a href="mailto:drakon.karol@yandex.ru" class="support-btn"><span>📧</span> Отправить на почту</a>
-            </div>
+        <div class="faq-grid">
+            <div class="faq-item reveal"><div class="faq-question"><span>Как работает живой глаз на главной?</span><span>▾</span></div><div class="faq-answer">Глаз следит за курсором на ПК и реагирует на касания на телефоне. Это реализовано на чистом JavaScript с плавной интерполяцией позиции.</div></div>
+            <div class="faq-item reveal" style="transition-delay:0.1s"><div class="faq-question"><span>Что за секретные режимы?</span><span>▾</span></div><div class="faq-answer">На главной есть два секрета: ночной режим (с 3:00 до 3:59 по МСК) и красный режим (если остаться на странице 30 секунд). Подробности — в панели с глазиком внизу справа.</div></div>
+            <div class="faq-item reveal" style="transition-delay:0.2s"><div class="faq-question"><span>Почему вас нет в MAX?</span><span>▾</span></div><div class="faq-answer">Мы принципиально не используем этот мессенджер из-за высокого риска мошенничества. Все аккаунты от нашего имени в MAX — фейковые. Подробности на странице MAX.</div></div>
+            <div class="faq-item reveal" style="transition-delay:0.3s"><div class="faq-question"><span>Как поддержать проект?</span><span>▾</span></div><div class="faq-answer">На странице «Донаты» собраны все актуальные способы поддержки: tips.tips, Donation Alerts, Cloudtips, Т-Банк и ВТБ.</div></div>
         </div>
     </main>
     <footer class="site-footer"><p>&copy; 2026 Black Gradient Eye. Все права защищены. | <a href="license.html">Лицензия</a></p></footer>
     <script>
-        const burger = document.getElementById('burger'), navMenu = document.getElementById('navMenu');
-        if (burger && navMenu) { burger.addEventListener('click', (e) => { e.preventDefault(); burger.classList.toggle('open'); navMenu.classList.toggle('open'); }); document.addEventListener('click', (e) => { if (!navMenu.contains(e.target) && !burger.contains(e.target)) { burger.classList.remove('open'); navMenu.classList.remove('open'); } }); }
-        const faqItems = document.querySelectorAll('.faq-item'); faqItems.forEach(item => { const question = item.querySelector('.faq-question'); question.addEventListener('click', () => { faqItems.forEach(otherItem => { if (otherItem !== item && otherItem.classList.contains('open')) otherItem.classList.remove('open'); }); item.classList.toggle('open'); }); });
+    (function () {
+        'use strict';
+        const burger = document.getElementById('burger');
+        const navMenu = document.getElementById('navMenu');
+        if (burger && navMenu) {
+            function closeMenu() { burger.classList.remove('open'); navMenu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
+            function toggleMenu() { burger.classList.contains('open') ? closeMenu() : (burger.classList.add('open'), navMenu.classList.add('open'), burger.setAttribute('aria-expanded', 'true')); }
+            burger.setAttribute('role', 'button'); burger.setAttribute('tabindex', '0'); burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-controls', 'navMenu');
+            burger.addEventListener('click', function (e) { e.preventDefault(); toggleMenu(); });
+            document.addEventListener('click', function (e) { if (!navMenu.contains(e.target) && !burger.contains(e.target)) closeMenu(); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && navMenu.classList.contains('open')) { closeMenu(); burger.focus(); } });
+            navMenu.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', function () { setTimeout(closeMenu, 50); }); });
+        }
+        const animeBtn = document.querySelector('.anime-btn');
+        if (animeBtn) {
+            const icons = ['🎌', '🌸', '⛩️', '🍥', '🎴', '🐉', '✨', '💮'];
+            const iconEl = animeBtn.querySelector('.anime-icon');
+            if (iconEl) animeBtn.addEventListener('mouseenter', function () { iconEl.textContent = icons[Math.floor(Math.random() * icons.length)]; });
+        }
+        document.querySelectorAll('.faq-question').forEach(function (q) {
+            q.addEventListener('click', function () {
+                var item = q.parentElement;
+                var isOpen = item.classList.contains('open');
+                document.querySelectorAll('.faq-item').forEach(function (i) { i.classList.remove('open'); });
+                if (!isOpen) item.classList.add('open');
+            });
+        });
         const revealItems = document.querySelectorAll('.reveal');
-        if (revealItems.length > 0 && 'IntersectionObserver' in window) { const obs = new IntersectionObserver((entries) => { entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('visible'); obs.unobserve(entry.target); } }); }, { threshold: 0.12 }); revealItems.forEach((el) => obs.observe(el)); } else { revealItems.forEach((el) => el.classList.add('visible')); }
+        if (revealItems.length > 0 && 'IntersectionObserver' in window) {
+            const obs = new IntersectionObserver(function (entries) { entries.forEach(function (entry) { if (entry.isIntersecting) { entry.target.classList.add('visible'); obs.unobserve(entry.target); } }); }, { threshold: 0.12 });
+            revealItems.forEach(function (el) { obs.observe(el); });
+        } else { revealItems.forEach(function (el) { el.classList.add('visible'); }); }
+    })();
     </script>
 </body>
 </html>
