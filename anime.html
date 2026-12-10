@@ -3,10 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
     <title>Мои любимые аниме (Beta) — Black Gradient Eye</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #000; min-height: 100vh; overflow-x: hidden; color: #fff; -webkit-tap-highlight-color: transparent; }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #000; min-height: 100vh; overflow-x: hidden; color: #fff;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ============ ФОН (ПК) ============ */
         .dark-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); pointer-events: none; z-index: 0; }
         .gradient-orb { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0; }
         .orb1 { width: 500px; height: 500px; background: radial-gradient(circle, #2a2a2a 0%, #0a0a0a 70%); top: -150px; left: -150px; animation: float1 18s infinite alternate; opacity: 0.9; }
@@ -15,6 +24,8 @@
         @keyframes float1 { to { transform: translate(120px, 100px) scale(1.2); } }
         @keyframes float2 { to { transform: translate(-100px, -80px) scale(1.3); } }
         @keyframes float3 { to { transform: translate(-140px, 120px) scale(0.9); } }
+
+        /* ============ ШАПКА ============ */
         .topbar { position: fixed; top: 0; left: 0; width: 100%; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%); }
         .logo { font-size: 1.3rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; background: linear-gradient(135deg, #fff 0%, #888 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
         .nav-desktop { display: flex; align-items: center; gap: 30px; }
@@ -23,13 +34,13 @@
         .nav-links a:hover, .nav-links a.active { color: #fff; }
         .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 1px; background: #fff; transition: width 0.3s; }
         .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
-        .burger { width: 48px; height: 48px; background: rgba(20, 20, 20, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; transition: all 0.3s ease; }
+        .burger { width: 48px; height: 48px; background: rgba(20, 20, 20, 0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; transition: all 0.3s ease; }
         .burger:hover { background: rgba(40, 40, 40, 0.9); transform: scale(1.05); border-color: rgba(255,255,255,0.25); }
         .burger span { width: 22px; height: 2px; background: #fff; border-radius: 2px; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); }
         .burger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
         .burger.open span:nth-child(2) { opacity: 0; transform: translateX(20px); }
         .burger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
-        .nav-menu { position: fixed; top: 90px; right: 40px; width: 280px; background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; display: flex; flex-direction: column; padding: 20px; gap: 10px; transform: translateY(-20px); opacity: 0; pointer-events: none; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); z-index: 99; box-shadow: 0 20px 60px rgba(0,0,0,0.8); }
+        .nav-menu { position: fixed; top: 90px; right: 40px; width: 280px; background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; display: flex; flex-direction: column; padding: 20px; gap: 10px; transform: translateY(-20px); opacity: 0; pointer-events: none; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); z-index: 99; box-shadow: 0 20px 60px rgba(0,0,0,0.8); }
         .nav-menu.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
         .nav-menu a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 1rem; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; padding: 12px 16px; border-radius: 8px; transition: all 0.3s; display: block; }
         .nav-menu a:hover, .nav-menu a.active { background: rgba(255,255,255,0.08); color: #fff; padding-left: 24px; }
@@ -44,6 +55,7 @@
         @keyframes animePulse { 0%, 100% { transform: translateY(-50%) scale(1); opacity: 0.7; } 50% { transform: translateY(-50%) scale(1.35); opacity: 1; } }
         @media (prefers-reduced-motion: reduce) { .nav-menu .anime-btn, .nav-menu .anime-btn::before, .nav-menu .anime-btn .anime-icon, .nav-menu .anime-btn .anime-heart { animation: none; } }
 
+        /* ============ КОНТЕНТ ============ */
         .anime-page { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 140px 24px 100px; }
         .page-head { text-align: center; margin-bottom: 60px; animation: fadeUp 1s ease-out; }
         .page-head h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; background: linear-gradient(180deg, #fff 0%, #555 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -1px; margin-bottom: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
@@ -67,7 +79,7 @@
 
         .anime-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 30px; }
 
-        /* ================= КАРТОЧКА ================= */
+        /* ============ КАРТОЧКА (ПК) ============ */
         .anime-card {
             position: relative;
             background: linear-gradient(180deg, rgba(20,20,20,0.95) 0%, rgba(10,10,10,0.95) 100%);
@@ -79,117 +91,28 @@
             isolation: isolate;
             transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s ease, border-color 0.45s ease;
         }
-        /* градиентная рамка (всегда тонкая, при hover — ярче) */
         .anime-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 24px;
-            padding: 1.5px;
+            content: ''; position: absolute; inset: 0; border-radius: 24px; padding: 1.5px;
             background: linear-gradient(135deg, rgba(255,79,154,0.35), rgba(168,85,247,0.25), rgba(79,155,255,0.35));
             -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
+            -webkit-mask-composite: xor; mask-composite: exclude;
             transition: opacity 0.45s ease, background 0.45s ease;
-            pointer-events: none;
-            z-index: 3;
-            opacity: 0.7;
+            pointer-events: none; z-index: 3; opacity: 0.7;
         }
-        .anime-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 30px 70px rgba(255,79,154,0.22), 0 16px 40px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.05);
-            border-color: rgba(255,255,255,0.14);
-        }
-        .anime-card:hover::before {
-            opacity: 1;
-            background: linear-gradient(135deg, #ff4f9a, #a855f7, #4f9bff);
-        }
-        /* пробегающий блик при hover */
-        .anime-card::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -150%;
-            width: 60%;
-            height: 100%;
-            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.08), transparent);
-            transform: skewX(-20deg);
-            transition: left 0.8s ease;
-            pointer-events: none;
-            z-index: 2;
-        }
+        .anime-card:hover { transform: translateY(-10px); box-shadow: 0 30px 70px rgba(255,79,154,0.22), 0 16px 40px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.14); }
+        .anime-card:hover::before { opacity: 1; background: linear-gradient(135deg, #ff4f9a, #a855f7, #4f9bff); }
+        .anime-card::after { content: ''; position: absolute; top: 0; left: -150%; width: 60%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255,255,255,0.08), transparent); transform: skewX(-20deg); transition: left 0.8s ease; pointer-events: none; z-index: 2; }
         .anime-card:hover::after { left: 150%; }
 
-        /* ---------- Постер ---------- */
-        .anime-poster {
-            position: relative;
-            height: 200px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
-        }
-        /* мягкое свечение за эмодзи */
-        .anime-poster .glow {
-            position: absolute;
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            filter: blur(40px);
-            opacity: 0.55;
-            transition: opacity 0.5s ease, transform 0.5s ease;
-        }
+        .anime-poster { position: relative; height: 200px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%); }
+        .anime-poster .glow { position: absolute; width: 140px; height: 140px; border-radius: 50%; filter: blur(40px); opacity: 0.55; transition: opacity 0.5s ease, transform 0.5s ease; }
         .anime-card:hover .anime-poster .glow { opacity: 0.9; transform: scale(1.2); }
-
-        .anime-poster::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, transparent 45%, rgba(10,10,10,0.98) 100%);
-            z-index: 1;
-        }
-        .anime-poster .emoji {
-            position: relative;
-            z-index: 2;
-            font-size: 5rem;
-            line-height: 1;
-            filter: drop-shadow(0 8px 24px rgba(0,0,0,0.7));
-            transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
-        }
+        .anime-poster::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(10,10,10,0.98) 100%); z-index: 1; }
+        .anime-poster .emoji { position: relative; z-index: 2; font-size: 5rem; line-height: 1; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.7)); transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
         .anime-card:hover .anime-poster .emoji { transform: scale(1.18) rotate(-6deg); }
 
-        .anime-poster .rank-badge {
-            position: absolute;
-            top: 14px;
-            left: 14px;
-            z-index: 3;
-            font-size: 0.7rem;
-            font-weight: 900;
-            letter-spacing: 1.5px;
-            padding: 6px 14px;
-            border-radius: 50px;
-            background: rgba(0,0,0,0.75);
-            border: 1px solid rgba(255,255,255,0.18);
-            backdrop-filter: blur(12px);
-            box-shadow: 0 4px 14px rgba(0,0,0,0.4);
-        }
-        .anime-poster .stars {
-            position: absolute;
-            top: 14px;
-            right: 14px;
-            z-index: 3;
-            font-size: 0.75rem;
-            letter-spacing: 1px;
-            padding: 6px 11px;
-            border-radius: 50px;
-            background: rgba(0,0,0,0.75);
-            border: 1px solid rgba(255,255,255,0.18);
-            backdrop-filter: blur(12px);
-            color: #ffd166;
-            text-shadow: 0 0 8px rgba(255,209,102,0.6);
-            box-shadow: 0 4px 14px rgba(0,0,0,0.4);
-        }
+        .anime-poster .rank-badge { position: absolute; top: 14px; left: 14px; z-index: 3; font-size: 0.7rem; font-weight: 900; letter-spacing: 1.5px; padding: 6px 14px; border-radius: 50px; background: rgba(0,0,0,0.75); border: 1px solid rgba(255,255,255,0.18); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 4px 14px rgba(0,0,0,0.4); }
+        .anime-poster .stars { position: absolute; top: 14px; right: 14px; z-index: 3; font-size: 0.75rem; letter-spacing: 1px; padding: 6px 11px; border-radius: 50px; background: rgba(0,0,0,0.75); border: 1px solid rgba(255,255,255,0.18); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #ffd166; text-shadow: 0 0 8px rgba(255,209,102,0.6); box-shadow: 0 4px 14px rgba(0,0,0,0.4); }
 
         .poster-pink { background: linear-gradient(135deg, #4a1030 0%, #1a0710 100%); }
         .poster-pink .glow { background: #ff4f9a; }
@@ -206,80 +129,20 @@
         .poster-green { background: linear-gradient(135deg, #104a1c 0%, #071a0a 100%); }
         .poster-green .glow { background: #4ade80; }
 
-        /* ---------- Тело карточки ---------- */
-        .anime-body {
-            padding: 20px 22px 22px;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            position: relative;
-            z-index: 2;
-        }
-        .anime-card h3 {
-            font-size: 1.05rem;
-            font-weight: 700;
-            line-height: 1.45;
-            margin-bottom: 14px;
-            color: #fff;
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            letter-spacing: -0.2px;
-        }
+        .anime-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; position: relative; z-index: 2; }
+        .anime-card h3 { font-size: 1.05rem; font-weight: 700; line-height: 1.45; margin-bottom: 14px; color: #fff; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; letter-spacing: -0.2px; }
         .anime-card h3 .muted { color: rgba(255,255,255,0.4); font-weight: 400; font-size: 0.9em; }
 
         .anime-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
-        .anime-tags span {
-            font-size: 0.68rem;
-            font-weight: 600;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
-            padding: 4px 10px;
-            border-radius: 50px;
-            background: rgba(255,255,255,0.055);
-            color: rgba(255,255,255,0.6);
-            border: 1px solid rgba(255,255,255,0.07);
-            transition: all 0.3s ease;
-        }
-        .anime-card:hover .anime-tags span {
-            background: rgba(255,255,255,0.09);
-            color: rgba(255,255,255,0.85);
-            border-color: rgba(255,255,255,0.14);
-        }
+        .anime-tags span { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; padding: 4px 10px; border-radius: 50px; background: rgba(255,255,255,0.055); color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.07); transition: all 0.3s ease; }
+        .anime-card:hover .anime-tags span { background: rgba(255,255,255,0.09); color: rgba(255,255,255,0.85); border-color: rgba(255,255,255,0.14); }
 
-        /* ---------- Кнопки ---------- */
         .anime-card .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
-        .btn-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            padding: 10px 16px;
-            border-radius: 50px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.3px;
-            text-decoration: none;
-            border: 1px solid;
-            transition: all 0.3s ease;
-            flex: 1 1 auto;
-            min-width: 0;
-            position: relative;
-            overflow: hidden;
-        }
+        .btn-link { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 16px; border-radius: 50px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.3px; text-decoration: none; border: 1px solid; transition: all 0.3s ease; flex: 1 1 auto; min-width: 0; position: relative; overflow: hidden; }
         .btn-link svg { width: 13px; height: 13px; flex-shrink: 0; transition: transform 0.3s ease; }
         .btn-link:hover svg { transform: translateX(2px); }
-        .btn-link::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: rgba(255,255,255,0.15);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
+        .btn-link::before { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,0.15); opacity: 0; transition: opacity 0.3s ease; }
         .btn-link:hover::before { opacity: 1; }
-
         .btn-kp { color: #ff8a52; border-color: rgba(255,122,61,0.45); background: rgba(255,122,61,0.1); }
         .btn-kp:hover { background: #ff7a3d; color: #000; border-color: #ff7a3d; transform: translateY(-2px); box-shadow: 0 8px 22px rgba(255,122,61,0.4); }
         .btn-al { color: #6bb5ff; border-color: rgba(90,169,255,0.45); background: rgba(90,169,255,0.1); }
@@ -299,15 +162,134 @@
         .site-footer a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.3s; }
         .site-footer a:hover { color: #fff; }
         @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* =====================================================================
+           ============ ОПТИМИЗАЦИЯ ДЛЯ ANDROID / МОБИЛЬНЫХ ============
+           ===================================================================== */
         @media (max-width: 768px) {
+            /* --- ФОН: убираем тяжёлые blur-шары и анимации --- */
+            .gradient-orb { display: none; }
+            .dark-overlay { background: rgba(0, 0, 0, 0.6); }
+
+            /* --- ШАПКА --- */
             .nav-links { display: none; }
-            .topbar { padding: 16px 20px; }
-            .nav-menu { right: 20px; top: 80px; width: calc(100% - 40px); }
-            .anime-page { padding-top: 120px; }
-            .anime-grid { grid-template-columns: 1fr; gap: 22px; }
-            .anime-poster { height: 170px; }
-            .page-head h1 { gap: 8px; }
-            .beta-badge { font-size: 0.6rem; padding: 6px 12px; top: 0; }
+            .topbar { padding: 14px 16px; }
+            .burger { width: 44px; height: 44px; backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(20, 20, 20, 0.9); }
+            .nav-menu {
+                right: 12px; top: 72px; width: calc(100% - 24px);
+                background: #0a0a0a; /* плотный фон вместо blur */
+                backdrop-filter: none; -webkit-backdrop-filter: none;
+                box-shadow: 0 12px 40px rgba(0,0,0,0.9);
+                padding: 16px;
+            }
+            .nav-menu a { padding: 14px 16px; font-size: 0.95rem; }
+            .nav-menu .anime-btn { padding: 14px 16px; animation: none; box-shadow: 0 0 10px rgba(255,79,154,0.4); }
+            .nav-menu .anime-btn::before { animation: none; display: none; }
+            .nav-menu .anime-btn .anime-icon,
+            .nav-menu .anime-btn .anime-heart { animation: none; }
+
+            /* --- ОТСТУПЫ --- */
+            .anime-page { padding: 100px 14px 60px; }
+            .page-head { margin-bottom: 36px; }
+            .page-head h1 { font-size: 1.8rem; gap: 8px; line-height: 1.25; }
+            .page-head p { font-size: 0.92rem; }
+            .beta-badge { font-size: 0.58rem; padding: 5px 10px; top: 0; animation: none; box-shadow: 0 0 8px rgba(255,159,67,0.4); }
+            .beta-badge::before { animation: none; opacity: 1; }
+            .beta-notice { font-size: 0.82rem; padding: 12px 14px; margin-top: 18px; }
+
+            /* --- ЗАГОЛОВКИ СЕКЦИЙ --- */
+            .section-title { font-size: 1.2rem; margin: 32px 0 18px; padding-bottom: 10px; gap: 8px; }
+            .section-title .badge { font-size: 0.65rem; padding: 4px 10px; letter-spacing: 1px; }
+            .sub-title { font-size: 1rem; margin: 24px 0 14px; }
+            .sub-title::before { height: 16px; }
+
+            /* --- СЕТКА --- */
+            .anime-grid { grid-template-columns: 1fr; gap: 16px; }
+
+            /* --- КАРТОЧКА: убираем blur, блики, тяжёлые тени --- */
+            .anime-card {
+                border-radius: 18px;
+                background: #0d0d0d;
+                border: 1px solid rgba(255,255,255,0.09);
+                transition: transform 0.2s ease, border-color 0.2s ease;
+                will-change: auto;
+            }
+            .anime-card::before { display: none; } /* убираем градиентную рамку-маску */
+            .anime-card::after { display: none; }  /* убираем пробегающий блик */
+            .anime-card:hover,
+            .anime-card:active {
+                transform: none;
+                box-shadow: none;
+                border-color: rgba(255,255,255,0.16);
+            }
+            .anime-card:hover .anime-poster .emoji,
+            .anime-card:hover .anime-poster .glow,
+            .anime-card:hover .anime-tags span { transform: none; opacity: 0.7; }
+
+            /* --- ПОСТЕР: ниже, без blur-свечения --- */
+            .anime-poster { height: 150px; }
+            .anime-poster .glow { display: none; } /* blur(40px) — тяжело для слабых GPU */
+            .anime-poster .emoji { font-size: 3.6rem; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.6)); transition: none; }
+            .anime-poster .rank-badge,
+            .anime-poster .stars {
+                backdrop-filter: none; -webkit-backdrop-filter: none;
+                background: rgba(0,0,0,0.85);
+                box-shadow: none;
+                font-size: 0.62rem;
+                padding: 5px 10px;
+            }
+            .anime-poster .stars { text-shadow: none; }
+
+            /* --- ТЕЛО --- */
+            .anime-body { padding: 14px 16px 16px; }
+            .anime-card h3 { font-size: 0.92rem; line-height: 1.4; margin-bottom: 10px; -webkit-line-clamp: 4; }
+            .anime-tags { gap: 5px; margin-bottom: 12px; }
+            .anime-tags span { font-size: 0.6rem; padding: 3px 8px; transition: none; }
+
+            /* --- КНОПКИ: крупнее для пальца, без тяжёлых теней --- */
+            .anime-card .buttons { gap: 8px; }
+            .btn-link {
+                padding: 12px 14px;
+                font-size: 0.78rem;
+                border-radius: 12px;
+                flex: 1 1 100%;
+                transition: background 0.15s ease, color 0.15s ease;
+            }
+            .btn-link svg { width: 12px; height: 12px; }
+            .btn-link::before { display: none; }
+            .btn-link:hover,
+            .btn-link:active { transform: none; box-shadow: none; }
+            .btn-link:hover svg { transform: none; }
+            /* активное нажатие — только фон */
+            .btn-kp:active { background: #ff7a3d; color: #000; }
+            .btn-al:active { background: #5aa9ff; color: #000; }
+            .btn-pv:active { background: #ff5fa8; color: #000; }
+            .btn-vk:active { background: #6b8fc4; color: #000; }
+
+            /* --- Анимации появления: без transform для слабых устройств --- */
+            .reveal { transition: opacity 0.35s ease; transform: none; }
+            .reveal:not(.visible) { opacity: 0; }
+            .reveal.visible { opacity: 1; }
+
+            .site-footer { padding: 28px 16px; margin-top: 24px; }
+            .site-footer p { font-size: 0.78rem; }
+        }
+
+        /* --- Очень узкие экраны (≤360px) --- */
+        @media (max-width: 360px) {
+            .anime-page { padding-left: 10px; padding-right: 10px; }
+            .page-head h1 { font-size: 1.55rem; }
+            .anime-poster { height: 130px; }
+            .anime-poster .emoji { font-size: 3.2rem; }
+        }
+
+        /* --- Уважение "уменьшить движение" --- */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
@@ -375,8 +357,8 @@
                     <h3>Непринуждённая жизнь в другом мире экс-кандидата в герои, оказавшегося читером со второго уровня</h3>
                     <div class="anime-tags"><span>Isekai</span><span>Фэнтези</span><span>Комедия</span></div>
                     <div class="buttons">
-                        <a href="https://www.aniliberty.top/anime/releases/lv2-kara-cheat-datta-motoyuusha-kouho-no-mattari-isekai-life" target="_blank" class="btn-link btn-al">Анилибрия <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                        <a href="https://www.kinopoisk.ru/series/7006077/?socialAlias=MTQ3MTg0ODU5" target="_blank" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.aniliberty.top/anime/releases/lv2-kara-cheat-datta-motoyuusha-kouho-no-mattari-isekai-life" target="_blank" rel="noopener" class="btn-link btn-al">Анилибрия <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.kinopoisk.ru/series/7006077/?socialAlias=MTQ3MTg0ODU5" target="_blank" rel="noopener" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </div>
                 </div>
             </div>
@@ -392,8 +374,8 @@
                     <h3>Укротитель зверей, изгнанный из команды героя, встретил девочку-кошку</h3>
                     <div class="anime-tags"><span>Isekai</span><span>Фэнтези</span><span>Романтика</span></div>
                     <div class="buttons">
-                        <a href="https://www.kinopoisk.ru/series/5147688/?socialAlias=MTQ3MTg0ODU5" target="_blank" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                        <a href="https://www.aniliberty.top/anime/releases/yuusha-party-wo-tsuihou-sareta-beast-tamer-saikyoushu-no-nekomimi-shoujo-to-deau" target="_blank" class="btn-link btn-al">Анилибрия <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.kinopoisk.ru/series/5147688/?socialAlias=MTQ3MTg0ODU5" target="_blank" rel="noopener" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.aniliberty.top/anime/releases/yuusha-party-wo-tsuihou-sareta-beast-tamer-saikyoushu-no-nekomimi-shoujo-to-deau" target="_blank" rel="noopener" class="btn-link btn-al">Анилибрия <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </div>
                 </div>
             </div>
@@ -409,7 +391,7 @@
                     <h3>Начало после конца</h3>
                     <div class="anime-tags"><span>Фэнтези</span><span>Приключения</span><span>Драма</span></div>
                     <div class="buttons">
-                        <a href="https://www.kinopoisk.ru/series/8490197/?socialAlias=MTQ3MTg0ODU5" target="_blank" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.kinopoisk.ru/series/8490197/?socialAlias=MTQ3MTg0ODU5" target="_blank" rel="noopener" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </div>
                 </div>
             </div>
@@ -425,8 +407,8 @@
                     <h3>Гордость убийцы</h3>
                     <div class="anime-tags"><span>Экшен</span><span>Фэнтези</span><span>Драма</span></div>
                     <div class="buttons">
-                        <a href="https://www.aniliberty.top/anime/releases/assassins-pride" target="_blank" class="btn-link btn-al">Анилибрия <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                        <a href="https://www.kinopoisk.ru/series/1303579/?socialAlias=MTQ3MTg0ODU5" target="_blank" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.aniliberty.top/anime/releases/assassins-pride" target="_blank" rel="noopener" class="btn-link btn-al">Анилибрия <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.kinopoisk.ru/series/1303579/?socialAlias=MTQ3MTg0ODU5" target="_blank" rel="noopener" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </div>
                 </div>
             </div>
@@ -442,7 +424,7 @@
                     <h3>Худшая работа «оценщика» оказалась самой сильной</h3>
                     <div class="anime-tags"><span>Фэнтези</span><span>Приключения</span></div>
                     <div class="buttons">
-                        <a href="https://www.kinopoisk.ru/series/7109670/?socialAlias=MTQ3MTg0ODU5" target="_blank" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.kinopoisk.ru/series/7109670/?socialAlias=MTQ3MTg0ODU5" target="_blank" rel="noopener" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </div>
                 </div>
             </div>
@@ -458,7 +440,7 @@
                     <h3>Кошачий чай</h3>
                     <div class="anime-tags"><span>Слайс-оф-лайф</span><span>Комедия</span><span>Романтика</span></div>
                     <div class="buttons">
-                        <a href="https://www.kinopoisk.ru/series/9080894/?ysclid=mxhx8wi1e9210018519&socialAlias=MTQ3MTg0ODU5" target="_blank" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.kinopoisk.ru/series/9080894/?ysclid=mxhx8wi1e9210018519&socialAlias=MTQ3MTg0ODU5" target="_blank" rel="noopener" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </div>
                 </div>
             </div>
@@ -474,8 +456,8 @@
                     <h3>О моём перерождении в меч</h3>
                     <div class="anime-tags"><span>Isekai</span><span>Фэнтези</span><span>Приключения</span></div>
                     <div class="buttons">
-                        <a href="https://www.aniliberty.top/anime/releases/tensei-shitara-ken-deshita-2nd-season" target="_blank" class="btn-link btn-al">Анилибрия <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                        <a href="https://www.kinopoisk.ru/series/4903753/?socialAlias=MTQ3MTg0ODU5" target="_blank" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.aniliberty.top/anime/releases/tensei-shitara-ken-deshita-2nd-season" target="_blank" rel="noopener" class="btn-link btn-al">Анилибрия <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.kinopoisk.ru/series/4903753/?socialAlias=MTQ3MTg0ODU5" target="_blank" rel="noopener" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </div>
                 </div>
             </div>
@@ -497,8 +479,8 @@
                     <h3>Персиковый мальчик с другого берега</h3>
                     <div class="anime-tags"><span>Романтика</span><span>Драма</span></div>
                     <div class="buttons">
-                        <a href="https://www.aniliberty.top/anime/releases/peach-boy-riverside-original-timeline" target="_blank" class="btn-link btn-al">Анилибрия <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                        <a href="https://www.kinopoisk.ru/series/4438302/?utm_referrer=yandex.ru&socialAlias=MTQ3MTg0ODU5" target="_blank" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.aniliberty.top/anime/releases/peach-boy-riverside-original-timeline" target="_blank" rel="noopener" class="btn-link btn-al">Анилибрия <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.kinopoisk.ru/series/4438302/?utm_referrer=yandex.ru&socialAlias=MTQ3MTg0ODU5" target="_blank" rel="noopener" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </div>
                 </div>
             </div>
@@ -514,8 +496,8 @@
                     <h3>Приключения в другом мире: Воспитывать детей будучи авантюристом</h3>
                     <div class="anime-tags"><span>Isekai</span><span>Фэнтези</span><span>Семья</span></div>
                     <div class="buttons">
-                        <a href="https://www.kinopoisk.ru/series/7445641/?socialAlias=MTQ3MTg0ODU5" target="_blank" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                        <a href="https://vkvideo.ru/video-185087421_456247083?pl=1086913767_36" target="_blank" class="btn-link btn-vk">ВК Видео <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.kinopoisk.ru/series/7445641/?socialAlias=MTQ3MTg0ODU5" target="_blank" rel="noopener" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://vkvideo.ru/video-185087421_456247083?pl=1086913767_36" target="_blank" rel="noopener" class="btn-link btn-vk">ВК Видео <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </div>
                 </div>
             </div>
@@ -531,7 +513,7 @@
                     <h3>Мой отец — герой, моя мать — дух, а я переродилась их дочерью</h3>
                     <div class="anime-tags"><span>Isekai</span><span>Фэнтези</span><span>Семья</span></div>
                     <div class="buttons">
-                        <a href="https://www.kinopoisk.ru/series/9271160/?socialAlias=MTQ3MTg0ODU5" target="_blank" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.kinopoisk.ru/series/9271160/?socialAlias=MTQ3MTg0ODU5" target="_blank" rel="noopener" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </div>
                 </div>
             </div>
@@ -547,7 +529,7 @@
                     <h3>О моём перерождении в слизь</h3>
                     <div class="anime-tags"><span>Isekai</span><span>Фэнтези</span><span>Приключения</span></div>
                     <div class="buttons">
-                        <a href="https://www.kinopoisk.ru/series/1224030/?socialAlias=MTQ3MTg0ODU5" target="_blank" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.kinopoisk.ru/series/1224030/?socialAlias=MTQ3MTg0ODU5" target="_blank" rel="noopener" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </div>
                 </div>
             </div>
@@ -571,7 +553,7 @@
                     <h3>Невеста демона <span class="muted">(12 серия • фильм)</span></h3>
                     <div class="anime-tags"><span>Фэнтези</span><span>Романтика</span><span>Демоны</span></div>
                     <div class="buttons">
-                        <a href="https://pantsuvoice.club/nevesta-demona.html" target="_blank" class="btn-link btn-pv">PANTSU VOICE <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://pantsuvoice.club/nevesta-demona.html" target="_blank" rel="noopener" class="btn-link btn-pv">PANTSU VOICE <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </div>
                 </div>
             </div>
@@ -587,8 +569,8 @@
                     <h3>Ради своей дочери я смогу победить даже короля демонов</h3>
                     <div class="anime-tags"><span>Фэнтези</span><span>Семья</span><span>Экшен</span></div>
                     <div class="buttons">
-                        <a href="https://www.kinopoisk.ru/series/1273481/?socialAlias=MTQ3MTg0ODU5" target="_blank" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                        <a href="https://www.aniliberty.top/anime/releases/uchi-no-musume-no-tame-naraba-ore-wa-moshikashitara-maou-mo-taoseru-kamo-shirenai" target="_blank" class="btn-link btn-al">Анилибрия <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.kinopoisk.ru/series/1273481/?socialAlias=MTQ3MTg0ODU5" target="_blank" rel="noopener" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.aniliberty.top/anime/releases/uchi-no-musume-no-tame-naraba-ore-wa-moshikashitara-maou-mo-taoseru-kamo-shirenai" target="_blank" rel="noopener" class="btn-link btn-al">Анилибрия <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </div>
                 </div>
             </div>
@@ -604,7 +586,7 @@
                     <h3>Ханаори хочет драться даже после перерождения</h3>
                     <div class="anime-tags"><span>Isekai</span><span>Экшен</span><span>Боевые искусства</span></div>
                     <div class="buttons">
-                        <a href="https://vkvideo.ru/video-213978958_456249669?pl=1086913767_71" target="_blank" class="btn-link btn-vk">ВК Видео <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://vkvideo.ru/video-213978958_456249669?pl=1086913767_71" target="_blank" rel="noopener" class="btn-link btn-vk">ВК Видео <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </div>
                 </div>
             </div>
@@ -620,8 +602,8 @@
                     <h3>Сказ о парии</h3>
                     <div class="anime-tags"><span>Фэнтези</span><span>Экшен</span><span>Драма</span></div>
                     <div class="buttons">
-                        <a href="https://vkvideo.ru/video-189724571_456257412?pl=1086913767_53" target="_blank" class="btn-link btn-vk">ВК Видео <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                        <a href="https://www.kinopoisk.ru/series/5278142/?socialAlias=MTQ3MTg0ODU5&utm_referrer=yandex.ru" target="_blank" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://vkvideo.ru/video-189724571_456257412?pl=1086913767_53" target="_blank" rel="noopener" class="btn-link btn-vk">ВК Видео <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.kinopoisk.ru/series/5278142/?socialAlias=MTQ3MTg0ODU5&utm_referrer=yandex.ru" target="_blank" rel="noopener" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </div>
                 </div>
             </div>
@@ -637,7 +619,7 @@
                     <h3>Безжалостная леди Ния Листон</h3>
                     <div class="anime-tags"><span>Фэнтези</span><span>Драма</span><span>Аристократия</span></div>
                     <div class="buttons">
-                        <a href="https://www.kinopoisk.ru/series/14563654/?socialAlias=MTQ3MTg0ODU5" target="_blank" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.kinopoisk.ru/series/14563654/?socialAlias=MTQ3MTg0ODU5" target="_blank" rel="noopener" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </div>
                 </div>
             </div>
@@ -653,8 +635,8 @@
                     <h3>Арифурэта: Сильнейший ремесленник в мире</h3>
                     <div class="anime-tags"><span>Isekai</span><span>Фэнтези</span><span>Экшен</span></div>
                     <div class="buttons">
-                        <a href="https://www.kinopoisk.ru/series/1272446/?socialAlias=MTQ3MTg0ODU5" target="_blank" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                        <a href="https://www.aniliberty.top/anime/releases/arifureta" target="_blank" class="btn-link btn-al">Анилибрия <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.kinopoisk.ru/series/1272446/?socialAlias=MTQ3MTg0ODU5" target="_blank" rel="noopener" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.aniliberty.top/anime/releases/arifureta" target="_blank" rel="noopener" class="btn-link btn-al">Анилибрия <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </div>
                 </div>
             </div>
@@ -670,7 +652,7 @@
                     <h3>Весёлая защита владений беспечного лорда</h3>
                     <div class="anime-tags"><span>Фэнтези</span><span>Комедия</span><span>Приключения</span></div>
                     <div class="buttons">
-                        <a href="https://www.kinopoisk.ru/series/10556496/?socialAlias=MTQ3MTg0ODU5" target="_blank" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.kinopoisk.ru/series/10556496/?socialAlias=MTQ3MTg0ODU5" target="_blank" rel="noopener" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </div>
                 </div>
             </div>
@@ -691,7 +673,7 @@
                     <h3>Разгневанная леди поклялась отомстить: Я разрушу свою страну с помощью силы гримуара!</h3>
                     <div class="anime-tags"><span>Фэнтези</span><span>Месть</span><span>Магия</span></div>
                     <div class="buttons">
-                        <a href="https://www.kinopoisk.ru/series/13016458/?socialAlias=MTQ3MTg0ODU5" target="_blank" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.kinopoisk.ru/series/13016458/?socialAlias=MTQ3MTg0ODU5" target="_blank" rel="noopener" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </div>
                 </div>
             </div>
@@ -707,8 +689,8 @@
                     <h3>Другой мир не может противостоять силе мгновенной смерти</h3>
                     <div class="anime-tags"><span>Isekai</span><span>Фэнтези</span><span>Экшен</span></div>
                     <div class="buttons">
-                        <a href="https://www.aniliberty.top/anime/releases/sokushi-cheat-ga-saikyou-sugite-isekai-no-yatsura-ga-marude-aite-ni-naranai-n-desu-ga" target="_blank" class="btn-link btn-al">Анилибрия <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                        <a href="https://www.kinopoisk.ru/series/5504472/?socialAlias=MTQ3MTg0ODU5" target="_blank" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.aniliberty.top/anime/releases/sokushi-cheat-ga-saikyou-sugite-isekai-no-yatsura-ga-marude-aite-ni-naranai-n-desu-ga" target="_blank" rel="noopener" class="btn-link btn-al">Анилибрия <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.kinopoisk.ru/series/5504472/?socialAlias=MTQ3MTg0ODU5" target="_blank" rel="noopener" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </div>
                 </div>
             </div>
@@ -724,7 +706,7 @@
                     <h3>Я был предан товарищами в глубине подземелья, но благодаря навыку «Бесконечная гача» обрёл союзников 9999 уровня</h3>
                     <div class="anime-tags"><span>Isekai</span><span>Фэнтези</span><span>Месть</span></div>
                     <div class="buttons">
-                        <a href="https://hd.kinopoisk.ru/film/b50f963c766347dab2be10af3b05a720" target="_blank" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://hd.kinopoisk.ru/film/b50f963c766347dab2be10af3b05a720" target="_blank" rel="noopener" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </div>
                 </div>
             </div>
@@ -745,8 +727,8 @@
                     <h3>Злодейка девяносто девятого уровня: «Я босс, но не король демонов»</h3>
                     <div class="anime-tags"><span>Фэнтези</span><span>Комедия</span><span>Магия</span></div>
                     <div class="buttons">
-                        <a href="https://www.aniliberty.top/anime/releases/akuyaku-reijou-level-99-watashi-wa-ura-boss-desu-ga-maou-dewa-arimasen" target="_blank" class="btn-link btn-al">Анилибрия <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                        <a href="https://www.kinopoisk.ru/series/5462026/?socialAlias=MTQ3MTg0ODU5" target="_blank" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.aniliberty.top/anime/releases/akuyaku-reijou-level-99-watashi-wa-ura-boss-desu-ga-maou-dewa-arimasen" target="_blank" rel="noopener" class="btn-link btn-al">Анилибрия <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.kinopoisk.ru/series/5462026/?socialAlias=MTQ3MTg0ODU5" target="_blank" rel="noopener" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </div>
                 </div>
             </div>
@@ -762,7 +744,7 @@
                     <h3>Герой-рационал перестраивает королевство</h3>
                     <div class="anime-tags"><span>Фэнтези</span><span>Стратегия</span><span>Комедия</span></div>
                     <div class="buttons">
-                        <a href="https://www.kinopoisk.ru/series/1448450/?socialAlias=MTQ3MTg0ODU5" target="_blank" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a href="https://www.kinopoisk.ru/series/1448450/?socialAlias=MTQ3MTg0ODU5" target="_blank" rel="noopener" class="btn-link btn-kp">Кинопоиск <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </div>
                 </div>
             </div>
