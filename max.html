@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -9,58 +9,68 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Segoe UI', system-ui, sans-serif; background: #000; min-height: 100vh; overflow-x: hidden; color: #fff; -webkit-tap-highlight-color: transparent; }
         .dark-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); pointer-events: none; z-index: 0; }
-        .gradient-orb { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0; }
-        .orb1 { width: 500px; height: 500px; background: radial-gradient(circle, #2a2a2a 0%, #0a0a0a 70%); top: -150px; left: -150px; animation: float1 18s infinite alternate; opacity: 0.9; }
-        .orb2 { width: 450px; height: 450px; background: radial-gradient(circle, #3a3a3a 0%, #0d0d0d 70%); bottom: -150px; right: -100px; animation: float2 22s infinite alternate; opacity: 0.8; }
-        .orb3 { width: 400px; height: 400px; background: radial-gradient(circle, #1f1f1f 0%, #000 70%); top: 40%; left: 60%; animation: float3 20s infinite alternate; opacity: 0.7; }
-        @keyframes float1 { to { transform: translate(120px, 100px) scale(1.2); } }
-        @keyframes float2 { to { transform: translate(-100px, -80px) scale(1.3); } }
-        @keyframes float3 { to { transform: translate(-140px, 120px) scale(0.9); } }
+        
+        /* Убрано размытие для фоновых шаров (облегчено) */
+        .gradient-orb { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; opacity: 0.5; }
+        .orb1 { width: 400px; height: 400px; background: radial-gradient(circle, #2a2a2a 0%, #0a0a0a 70%); top: -150px; left: -150px; }
+        .orb2 { width: 350px; height: 350px; background: radial-gradient(circle, #3a3a3a 0%, #0d0d0d 70%); bottom: -150px; right: -100px; }
+        .orb3 { width: 300px; height: 300px; background: radial-gradient(circle, #1f1f1f 0%, #000 70%); top: 40%; left: 60%; }
+
         .topbar { position: fixed; top: 0; left: 0; width: 100%; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%); }
         .logo { font-size: 1.3rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; background: linear-gradient(135deg, #fff 0%, #888 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+        
         .nav-desktop { display: flex; align-items: center; gap: 30px; }
         .nav-links { display: flex; gap: 30px; list-style: none; }
         .nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.95rem; font-weight: 400; letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s; position: relative; }
         .nav-links a:hover, .nav-links a.active { color: #fff; }
         .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 1px; background: #fff; transition: width 0.3s; }
         .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
-        .burger { width: 48px; height: 48px; background: rgba(20, 20, 20, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; transition: all 0.3s ease; }
+
+        .burger { width: 48px; height: 48px; background: rgba(20, 20, 20, 0.7); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; transition: all 0.3s ease; }
         .burger:hover { background: rgba(40, 40, 40, 0.9); transform: scale(1.05); border-color: rgba(255,255,255,0.25); }
         .burger span { width: 22px; height: 2px; background: #fff; border-radius: 2px; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); }
         .burger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
         .burger.open span:nth-child(2) { opacity: 0; transform: translateX(20px); }
         .burger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
-        .nav-menu { position: fixed; top: 90px; right: 40px; width: 280px; background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; display: flex; flex-direction: column; padding: 20px; gap: 10px; transform: translateY(-20px); opacity: 0; pointer-events: none; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); z-index: 99; box-shadow: 0 20px 60px rgba(0,0,0,0.8); }
+
+        .nav-menu { position: fixed; top: 90px; right: 40px; width: 280px; background: rgba(10, 10, 10, 0.98); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; display: flex; flex-direction: column; padding: 20px; gap: 10px; transform: translateY(-20px); opacity: 0; pointer-events: none; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); z-index: 99; box-shadow: 0 20px 60px rgba(0,0,0,0.8); }
         .nav-menu.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
         .nav-menu a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 1rem; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; padding: 12px 16px; border-radius: 8px; transition: all 0.3s; display: block; }
         .nav-menu a:hover, .nav-menu a.active { background: rgba(255,255,255,0.08); color: #fff; padding-left: 24px; }
+
         .max-page { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; padding: 140px 24px 100px; }
-        .max-container { background: rgba(13, 13, 13, 0.7); backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 40px; width: 100%; }
+        .max-container { background: rgba(13, 13, 13, 0.85); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 40px; width: 100%; }
+        
         .header { display: flex; align-items: center; gap: 20px; margin-bottom: 24px; position: relative; }
         .header-icon { width: 64px; height: 64px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; display: flex; justify-content: center; align-items: center; font-size: 1.8rem; color: #f44242; }
         .header-text h1 { font-size: 1.8rem; font-weight: 800; background: linear-gradient(180deg, #ffffff 0%, #555555 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 4px; }
-        .badge { display: inline-flex; align-items: center; background: rgba(255, 50, 50, 0.15); border: 1px solid rgba(255, 50, 50, 0.3); color: #ff8a5c; font-size: 0.8rem; padding: 4px 10px; border-radius: 50px; font-weight: 500; }
+        .badge { display: inline-flex; align-items: center; background: rgba(255, 50, 50, 0.15); border: 1px solid rgba(255, 50, 50, 0.3); color: #ff8a5c; font-size: 0.8rem; padding: 4px 10px; border-radius: 50px; font-weight: 500; word-break: break-word; }
         .max-logo { margin-left: auto; text-align: right; display: flex; flex-direction: column; }
         .max-text { font-size: 1.2rem; font-weight: 900; letter-spacing: 2px; color: #fff; }
         .max-sub { font-size: 0.6rem; color: rgba(255,255,255,0.4); text-transform: uppercase; line-height: 1.1; }
         .last-updated { font-size: 0.85rem; color: rgba(255,255,255,0.4); margin-bottom: 32px; display: flex; align-items: center; gap: 8px; }
+        
         .max-container h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
-        .max-container h3 { font-size: 1.2rem; font-weight: 600; margin-top: 32px; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+        .max-container h3 { font-size: 1.2rem; font-weight: 600; margin-top: 32px; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
         .max-container p { color: rgba(255,255,255,0.6); line-height: 1.7; font-size: 0.95rem; margin-bottom: 16px; }
+        
         .max-warning-points { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
         .max-warning-card { background: rgba(20, 20, 20, 0.6); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 20px; }
         .max-warning-card i { font-size: 1.5rem; color: #f44242; margin-bottom: 12px; }
         .max-warning-card h4 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
         .max-warning-card p { font-size: 0.85rem; margin-bottom: 0; }
+        
         .exposure-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
-        .exposure-item { background: rgba(30, 15, 15, 0.6); border: 1px solid rgba(255, 50, 50, 0.2); border-radius: 12px; padding: 16px; display: flex; align-items: center; gap: 16px; }
+        .exposure-item { background: rgba(30, 15, 15, 0.6); border: 1px solid rgba(255, 50, 50, 0.2); border-radius: 12px; padding: 16px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
         .exposure-item i { color: #f44242; font-size: 1.2rem; }
-        .exposure-content { flex: 1; }
+        .exposure-content { flex: 1; min-width: 150px; }
         .exposure-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
         .exposure-desc { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
-        .exposure-link { font-size: 0.8rem; color: #ff8a5c; background: rgba(255, 50, 50, 0.1); padding: 4px 10px; border-radius: 50px; border: 1px solid rgba(255, 50, 50, 0.2); }
+        .exposure-link { font-size: 0.8rem; color: #ff8a5c; background: rgba(255, 50, 50, 0.1); padding: 4px 10px; border-radius: 50px; border: 1px solid rgba(255, 50, 50, 0.2); word-break: break-all; }
+
         .report-button { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 16px; background: rgba(255, 50, 50, 0.15); border: 1px solid rgba(255, 50, 50, 0.3); border-radius: 12px; color: #ff8a5c; font-weight: 600; text-decoration: none; transition: all 0.3s; margin-bottom: 32px; }
         .report-button:hover { background: rgba(255, 50, 50, 0.25); color: #fff; }
+        
         .channels-grid, .bots-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
         .channel-item, .bot-item { background: rgba(20, 20, 20, 0.6); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; align-items: center; text-align: center; text-decoration: none; color: #fff; transition: all 0.3s; }
         .channel-item:hover, .bot-item:hover { background: rgba(40, 40, 40, 0.8); border-color: rgba(255,255,255,0.2); }
@@ -72,11 +82,13 @@
         .channel-item small, .bot-info p { font-size: 0.75rem; color: rgba(255,255,255,0.4); }
         .bot-item { flex-direction: row; text-align: left; gap: 12px; }
         .bot-info h4 { margin-bottom: 2px; }
+        
         .new-points { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
         .point-card { background: rgba(20, 20, 20, 0.6); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 20px; }
         .point-card i { font-size: 1.2rem; color: #4bb543; margin-bottom: 12px; }
         .point-card h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; }
         .point-card p { font-size: 0.8rem; margin-bottom: 0; }
+        
         .faq-grid { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
         .faq-item { background: rgba(20, 20, 20, 0.6); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; overflow: hidden; }
         .faq-question { padding: 16px 20px; font-weight: 500; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
@@ -84,27 +96,34 @@
         .faq-item.open .faq-question i { transform: rotate(180deg); color: #fff; }
         .faq-answer { padding: 0 20px; max-height: 0; overflow: hidden; transition: all 0.3s ease; color: rgba(255,255,255,0.5); font-size: 0.9rem; line-height: 1.6; }
         .faq-item.open .faq-answer { padding: 0 20px 16px 20px; max-height: 200px; }
+        
         .alert-box { background: rgba(255, 150, 0, 0.1); border: 1px solid rgba(255, 150, 0, 0.3); border-radius: 12px; padding: 20px; margin-bottom: 32px; }
         .warning-title { font-weight: 700; color: #ffb347; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
         .alert-box ul { padding-left: 20px; color: rgba(255,255,255,0.7); font-size: 0.9rem; }
         .alert-box li { margin-bottom: 4px; }
+        
         .steps { list-style: none; padding: 0; margin-bottom: 32px; }
         .steps li { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 12px; }
-        .steps li i { color: #fff; background: rgba(255,255,255,0.1); width: 24px; height: 24px; display: flex; justify-content: center; align-items: center; border-radius: 50%; font-size: 0.8rem; }
+        .steps li i { color: #fff; background: rgba(255,255,255,0.1); width: 24px; height: 24px; display: flex; justify-content: center; align-items: center; border-radius: 50%; font-size: 0.8rem; flex-shrink: 0; }
+        
         .rkn-link { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 12px 16px; margin-bottom: 32px; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; }
         .rkn-link a { color: #fff; text-decoration: underline; }
+        
         .links-block { background: rgba(20, 20, 20, 0.6); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 24px; margin-bottom: 32px; }
         .links-title { font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
         .button-links { display: flex; flex-wrap: wrap; gap: 12px; }
         .button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 50px; color: #fff; text-decoration: none; font-size: 0.9rem; transition: all 0.3s; }
         .button:hover { background: rgba(255,255,255,0.15); }
-        .copyright-button, .policy-button { width: 100%; justify-content: center; margin-bottom: 16px; padding: 16px; background: rgba(20, 20, 20, 0.6); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; font-size: 1rem; cursor: pointer; font-weight: 500; }
+        
+        .copyright-button, .policy-button { width: 100%; justify-content: center; margin-bottom: 16px; padding: 16px; background: rgba(20, 20, 20, 0.6); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; font-size: 1rem; cursor: pointer; font-weight: 500; color: #fff; }
+        
         .footer-info { font-size: 0.8rem; color: rgba(255,255,255,0.4); border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px; margin-top: 32px; line-height: 1.6; }
         .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; font-size: 0.8rem; color: rgba(255,255,255,0.3); margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); }
         .footer-contacts { display: flex; gap: 16px; }
         .footer-contacts a { color: rgba(255,255,255,0.5); text-decoration: none; display: flex; align-items: center; gap: 6px; }
         .footer-contacts a:hover { color: #fff; }
-        .policy-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 1000; display: none; justify-content: center; align-items: center; padding: 20px; }
+        
+        .policy-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; display: none; justify-content: center; align-items: center; padding: 20px; }
         .policy-content { background: #0d0d0d; border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; width: 100%; max-width: 500px; max-height: 80vh; overflow-y: auto; }
         .policy-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid rgba(255,255,255,0.05); }
         .policy-header h3 { font-size: 1.2rem; margin: 0; }
@@ -113,11 +132,37 @@
         .policy-body { padding: 24px; font-size: 0.95rem; color: rgba(255,255,255,0.6); line-height: 1.7; }
         .policy-body h4 { color: #fff; margin-top: 16px; margin-bottom: 8px; }
         .policy-body a { color: #fff; }
+        
         .site-footer-global { position: relative; z-index: 1; text-align: center; padding: 40px 20px; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 40px; }
         .site-footer-global p { color: rgba(255,255,255,0.3); font-size: 0.85rem; }
         .site-footer-global a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.3s; }
         .site-footer-global a:hover { color: #fff; }
-        @media (max-width: 768px) { .nav-links { display: none; } .topbar { padding: 16px 20px; } .nav-menu { right: 20px; top: 80px; width: calc(100% - 40px); } .max-page { padding-top: 120px; } .max-container { padding: 24px; } .header { flex-wrap: wrap; } .max-logo { display: none; } .max-warning-points, .channels-grid, .bots-grid, .new-points { grid-template-columns: 1fr; } }
+
+        /* --- ОПТИМИЗАЦИЯ ДЛЯ ANDROID / МОБИЛЬНЫХ --- */
+        @media (max-width: 768px) {
+            .gradient-orb { display: none; } /* Убираем тяжелый фон */
+            .nav-links { display: none; }
+            .topbar { padding: 16px 20px; }
+            .nav-menu { right: 20px; top: 80px; width: calc(100% - 40px); background: rgba(10, 10, 10, 0.98); }
+            
+            .max-page { padding-top: 100px; padding-left: 16px; padding-right: 16px; }
+            .max-container { padding: 20px; border-radius: 16px; background: #0a0a0a; } /* Убран полупрозрачный фон для производительности */
+            
+            .header { flex-direction: column; text-align: center; gap: 10px; }
+            .max-logo { display: none; }
+            .header-text h1 { font-size: 1.5rem; }
+            .badge { font-size: 0.75rem; white-space: normal; text-align: center; display: inline-block; }
+            
+            .max-warning-points, .channels-grid, .bots-grid, .new-points { grid-template-columns: 1fr; }
+            .exposure-item { flex-direction: column; align-items: flex-start; }
+            .exposure-link { margin-top: 8px; word-break: break-all; }
+            
+            .button-links { flex-direction: column; }
+            .button { width: 100%; justify-content: center; }
+            
+            .site-footer { flex-direction: column; gap: 12px; text-align: center; }
+            .footer-contacts { flex-direction: column; gap: 8px; }
+        }
     </style>
 </head>
 <body>
@@ -125,6 +170,7 @@
     <div class="gradient-orb orb1"></div>
     <div class="gradient-orb orb2"></div>
     <div class="gradient-orb orb3"></div>
+    
     <header class="topbar">
         <a href="index.html" class="logo">EYE</a>
         <div class="nav-desktop">
@@ -141,6 +187,7 @@
             <div class="burger" id="burger"><span></span><span></span><span></span></div>
         </div>
     </header>
+    
     <nav class="nav-menu" id="navMenu">
         <a href="index.html">Главная</a>
         <a href="about.html">О нас</a>
@@ -151,6 +198,7 @@
         <a href="support.html">Поддержка</a>
         <a href="max.html" class="active">MAX</a>
     </nav>
+    
     <main class="max-page">
         <div class="max-container">
             <div class="header">
@@ -161,35 +209,43 @@
                 </div>
                 <div class="max-logo"><span class="max-text">MAX</span><span class="max-sub">российский<br>мессенджер</span></div>
             </div>
+            
             <div class="last-updated"><i class="far fa-calendar-alt"></i> Актуально на 24.02.2026</div>
+            
             <h2><i class="fas fa-gavel"></i> Официальное заявление</h2>
             <h3><i class="fas fa-ban" style="color: #f44242;"></i> Уведомление о статусе присутствия в приложении MAX</h3>
             <p>Настоящим информируем, что наша организация <strong>никогда не имела и не имеет</strong> в настоящее время каких-либо аккаунтов, групп или сообществ в приложении MAX.</p>
+            
             <div class="max-warning-points">
                 <div class="max-warning-card"><i class="fas fa-user-slash"></i><h4>Нет аккаунтов в MAX</h4><p>Мы официально заявляем: у нашей организации <strong>нет и никогда не было</strong> ни одного аккаунта в мессенджере MAX. Любые найденные профили — фейковые.</p></div>
                 <div class="max-warning-card"><i class="fas fa-users-slash"></i><h4>Нет групп и каналов</h4><p>В мессенджере MAX <strong>отсутствуют</strong> какие-либо официальные группы, каналы или чаты, принадлежащие нашей организации.</p></div>
                 <div class="max-warning-card"><i class="fas fa-bot"></i><h4>Нет ботов в MAX</h4><p>Мы <strong>не создавали</strong> и не поддерживаем никаких ботов в платформе MAX. Все боты от нашего имени там — мошеннические.</p></div>
                 <div class="max-warning-card"><i class="fas fa-envelope"></i><h4>Не ведитесь на обман</h4><p>Если вам пишут в MAX от имени нашей организации — это 100% мошенники. Не отвечайте, не переходите по ссылкам.</p></div>
             </div>
+            
             <h3><i class="fas fa-skull" style="color: #f97316;"></i> История нарушений (фейковые каналы в MAX)</h3>
             <div class="exposure-list">
                 <div class="exposure-item"><i class="fas fa-flag"></i><div class="exposure-content"><div class="exposure-title">Фейковый канал "MP: Life MAX"</div><div class="exposure-desc">Обнаружен 15.02.2026, копирует контент</div></div><span class="exposure-link">@visualvertex_max</span></div>
                 <div class="exposure-item"><i class="fas fa-flag"></i><div class="exposure-content"><div class="exposure-title">Мошеннический бот "HeadSupport MAX"</div><div class="exposure-desc">Собирает данные пользователей</div></div><span class="exposure-link">@HeadSupportMAX_bot</span></div>
                 <div class="exposure-item"><i class="fas fa-flag"></i><div class="exposure-content"><div class="exposure-title">Группа "DragonCorp в MAX"</div><div class="exposure-desc">Фейковое сообщество, просит донаты</div></div><span class="exposure-link">t.me/joinchat/XXXfakedragon</span></div>
             </div>
+            
             <a href="https://t.me/HeadSupportbot" target="_blank" class="report-button"><i class="fas fa-exclamation-triangle"></i> Сообщить о фейке в MAX <i class="fas fa-arrow-right"></i></a>
+            
             <h3><i class="fas fa-check-circle" style="color: #4bb543;"></i> Официальные каналы коммуникации</h3>
             <p>Единственными легитимными платформами для взаимодействия с нашей организацией являются:</p>
             <div class="channels-grid">
                 <a href="https://t.me/EnderSasha" target="_blank" class="channel-item"><i class="fab fa-telegram-plane tg"></i><span>Telegram</span><small>офиц. каналы и группы</small></a>
                 <a href="https://vk.ru/EnderSas0" target="_blank" class="channel-item"><i class="fab fa-vk vk"></i><span>ВКонтакте</span><small>верифицированные</small></a>
             </div>
+            
             <h3><i class="fas fa-robot" style="color: #2e96d8;"></i> Техническая поддержка (официальные боты)</h3>
             <p>Для оперативной помощи используйте наших официальных Telegram-ботов:</p>
             <div class="bots-grid">
                 <a href="https://t.me/EnderSashabot" target="_blank" class="bot-item"><div class="bot-icon"><i class="fas fa-robot"></i></div><div class="bot-info"><h4>@EnderSashabot</h4><p>Бот поддержки канала • 24/7</p></div></a>
                 <a href="https://t.me/HeadSupportbot" target="_blank" class="bot-item"><div class="bot-icon"><i class="fas fa-crown"></i></div><div class="bot-info"><h4>@HeadSupportbot</h4><p>Связь с владельцем • админ</p></div></a>
             </div>
+            
             <h3><i class="fas fa-plus-circle" style="color: #4bb543;"></i> Дополнительные официальные разъяснения</h3>
             <div class="new-points">
                 <div class="point-card"><i class="fas fa-shield-halved"></i><h4>Политика конфиденциальности</h4><p>Мы никогда не запрашиваем личные данные, пароли или финансовую информацию через личные сообщения. Остерегайтесь фишинга.</p></div>
@@ -197,17 +253,20 @@
                 <div class="point-card"><i class="fas fa-copyright"></i><h4>Авторские права</h4><p>Любое использование названия, логотипов и материалов без согласия правообладателя преследуется по закону.</p></div>
                 <div class="point-card"><i class="fas fa-bell"></i><h4>Оповещения о взломах</h4><p>В случае компрометации аккаунтов мы оповещаем только через официальный Telegram-канал. Не верьте слухам.</p></div>
             </div>
+            
             <h3><i class="fas fa-question-circle" style="color: #ffb347;"></i> Часто задаваемые вопросы</h3>
             <div class="faq-grid">
                 <div class="faq-item"><div class="faq-question">Почему меня нет в MAX? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Мы принципиально не используем данный мессенджер из-за отсутствия верификации и высокого риска мошенничества.</div></div>
                 <div class="faq-item"><div class="faq-question">Как отличить фейк от настоящего? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Все настоящие каналы перечислены на этом сайте. Если ссылка не совпадает — это фейк.</div></div>
                 <div class="faq-item"><div class="faq-question">Мне пишут из "вашей поддержки" в MAX. Что делать? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Это мошенники. Заблокируйте и сообщите нам через бота @HeadSupportbot.</div></div>
             </div>
+            
             <div class="alert-box">
                 <div class="warning-title"><i class="fas fa-exclamation-triangle"></i> ⚠️ ВАЖНОЕ ПРЕДУПРЕЖДЕНИЕ</div>
                 <p>Любые профили, группы или каналы, заявляющие о принадлежности к нашей организации в <strong>MAX</strong>:</p>
                 <ul><li><span style="color: #ff8a5c;">Являются фейковыми</span></li><li>Не имеют к нам никакого отношения</li><li>Могут представлять угрозу безопасности</li></ul>
             </div>
+            
             <h3><i class="fas fa-clipboard-list"></i> Порядок действий при обнаружении нарушений</h3>
             <p>При выявлении подозрительных аккаунтов рекомендуется:</p>
             <ul class="steps">
@@ -216,9 +275,12 @@
                 <li><i class="fas fa-gavel"></i> При наличии признаков мошенничества — обратиться в правоохранительные органы</li>
                 <li><i class="fas fa-users"></i> Предупредить других пользователей о возможной угрозе</li>
             </ul>
+            
             <h3><i class="fas fa-scale-balanced"></i> Ответственность</h3>
             <p>Использование названия нашей организации в мошеннических целях является уголовно наказуемым деянием. Виновные лица будут привлечены к ответственности в соответствии с законодательством РФ.</p>
+            
             <div class="rkn-link"><i class="fas fa-external-link-alt"></i> <a href="https://rkn.gov.ru/" target="_blank">Пожаловаться в Роскомнадзор</a> на фейковые каналы</div>
+            
             <div class="links-block">
                 <div class="links-title"><i class="fas fa-link"></i> Официальные источники / проверенные ссылки</div>
                 <div class="button-links">
@@ -230,9 +292,12 @@
                 </div>
                 <p style="margin-top: 1rem; font-size: clamp(0.75rem, 1.2vw, 0.85rem); color: #8da0b5;"><i class="far fa-shield-check"></i> Только эти каналы и боты являются подлинными. Не доверяйте другим.</p>
             </div>
+            
             <button id="copyrightButtonMax" class="button copyright-button"><i class="fas fa-copyright"></i> Связаться с правообладателем</button>
             <button id="policyButtonMax" class="button policy-button"><i class="fas fa-shield-alt"></i> Политика конфиденциальности и правовая информация</button>
+            
             <div class="footer-info"><i class="fas fa-circle-info" style="margin-right: 6px; color: #7aaae0;"></i> Для получения достоверной информации используйте только официальные каналы связи. Не доверяйте сообщениям от неизвестных источников и не предоставляйте конфиденциальные данные без верификации.</div>
+            
             <div class="site-footer">
                 <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 5px;">© 2026 Dragonwor2000 · Все права защищены</div>
                 <div class="footer-contacts">
@@ -240,15 +305,27 @@
                     <a href="https://t.me/HeadSupportbot" target="_blank"><i class="fab fa-telegram"></i> Юрист</a>
                 </div>
             </div>
+            
             <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.05); margin: 20px 0;">
             <div style="text-align: center; opacity: 0.5; font-size: clamp(0.7rem, 1.2vw, 0.9rem); letter-spacing: 1px;">㊙ ⸸קąﾓﾓ๏รッ ⸸👑 · <i class="fas fa-skull"></i> · Меня нет МАКСЕ</div>
         </div>
     </main>
+    
     <footer class="site-footer-global"><p>&copy; 2026 Black Gradient Eye. Все права защищены. | <a href="license.html">Лицензия</a></p></footer>
+    
     <script>
         const burger = document.getElementById('burger'), navMenu = document.getElementById('navMenu');
         if (burger && navMenu) { burger.addEventListener('click', (e) => { e.preventDefault(); burger.classList.toggle('open'); navMenu.classList.toggle('open'); }); document.addEventListener('click', (e) => { if (!navMenu.contains(e.target) && !burger.contains(e.target)) { burger.classList.remove('open'); navMenu.classList.remove('open'); } }); }
-        const faqItems = document.querySelectorAll('.faq-item'); faqItems.forEach(item => { const question = item.querySelector('.faq-question'); question.addEventListener('click', () => { faqItems.forEach(otherItem => { if (otherItem !== item && otherItem.classList.contains('open')) otherItem.classList.remove('open'); }); item.classList.toggle('open'); }); });
+        
+        const faqItems = document.querySelectorAll('.faq-item'); 
+        faqItems.forEach(item => { 
+            const question = item.querySelector('.faq-question'); 
+            question.addEventListener('click', () => { 
+                faqItems.forEach(otherItem => { if (otherItem !== item && otherItem.classList.contains('open')) otherItem.classList.remove('open'); }); 
+                item.classList.toggle('open'); 
+            }); 
+        });
+        
         const policyBtn = document.getElementById('policyButtonMax'), copyrightBtn = document.getElementById('copyrightButtonMax'), policyModal = document.getElementById('policyModalMax'), copyrightModal = document.getElementById('copyrightModalMax');
         if(policyBtn) policyBtn.addEventListener('click', () => policyModal.style.display = 'flex');
         if(copyrightBtn) copyrightBtn.addEventListener('click', () => copyrightModal.style.display = 'flex');
