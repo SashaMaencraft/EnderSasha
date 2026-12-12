@@ -83,7 +83,7 @@
         @media (prefers-reduced-motion: reduce) { .nav-menu .anime-btn, .nav-menu .anime-btn::before, .nav-menu .anime-btn .anime-icon, .nav-menu .anime-btn .anime-heart { animation: none; } }
 
         .profile-page { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 140px 24px 100px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-        .panel { background: rgba(13, 13, 13, 0.85); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 36px; position: relative; overflow: hidden; transition: border-color 0.3s ease; }
+        .panel { background: rgba(13, 13, 13, 0.85); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 36px; position: relative; overflow: visible; transition: border-color 0.3s ease; }
         .panel:hover { border-color: rgba(255,255,255,0.2); }
 
         .panel-header { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; font-size: 1.1rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.9); }
@@ -94,9 +94,86 @@
         .skill-tag { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 50px; font-size: 0.85rem; color: rgba(255,255,255,0.7); transition: all 0.3s; }
         .skill-tag:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #fff; }
         .skill-tag span { font-size: 1rem; }
+        
+        /* ===== ОБНОВЛЕННЫЕ БЕЙДЖИ С ПОДСКАЗКАМИ ===== */
         .badges-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .badge-item { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: rgba(20, 20, 20, 0.6); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; font-size: 0.85rem; color: rgba(255,255,255,0.8); }
+        .badge-item { 
+            position: relative; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            padding: 12px 16px; 
+            background: rgba(20, 20, 20, 0.6); 
+            border: 1px solid rgba(255,255,255,0.05); 
+            border-radius: 12px; 
+            font-size: 0.85rem; 
+            color: rgba(255,255,255,0.8); 
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .badge-item:hover {
+            background: rgba(30, 30, 30, 0.8);
+            border-color: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
         .badge-item span:first-child { font-size: 1.1rem; }
+
+        /* Стили для всплывающей подсказки (Tooltip) */
+        .badge-item::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: #222;
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            line-height: 1.4;
+            width: max-content;
+            max-width: 220px;
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            border: 1px solid rgba(255,79,154,0.3);
+            z-index: 10;
+        }
+        /* Хвостик подсказки */
+        .badge-item::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            border-width: 6px;
+            border-style: solid;
+            border-color: #222 transparent transparent transparent;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            z-index: 11;
+        }
+
+        /* Появление при наведении (ПК) */
+        @media (hover: hover) and (pointer: fine) {
+            .badge-item:hover::after,
+            .badge-item:hover::before {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        /* Появление при клике/касании (Мобилки) */
+        .badge-item.active-tooltip::after,
+        .badge-item.active-tooltip::before {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
         .timeline { display: flex; flex-direction: column; gap: 20px; margin-bottom: 40px; position: relative; padding-left: 10px; }
         .timeline::before { content: ''; position: absolute; left: 24px; top: 10px; bottom: 10px; width: 1px; background: rgba(255,255,255,0.1); }
         .timeline-item { display: flex; gap: 20px; position: relative; }
@@ -111,7 +188,7 @@
         .fact-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.4); margin-bottom: 2px; }
         .fact-value { font-size: 0.95rem; font-weight: 600; color: rgba(255,255,255,0.9); }
         
-        /* Обновленная сетка контактов для 7 кнопок */
+        /* Обновленная сетка контактов для 8 кнопок */
         .social-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
         .social-btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 50px; color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.85rem; transition: all 0.3s; }
         .social-btn:hover { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.2); }
@@ -190,10 +267,17 @@
                 <div class="skill-tag"><span>💻</span> Топ-50 игроков tube-based (RU)</div>
             </div>
             <div class="badges-grid">
-                <div class="badge-item"><span>🌐</span> Wildberries</div>
-                <div class="badge-item"><span>🛒</span> Ozon</div>
-                <div class="badge-item"><span>📦</span> Яндекс Маркет</div>
-                <div class="badge-item"><span>🎮</span> Steam</div>
+                <!-- Обновленные пункты с атрибутом data-tooltip -->
+                <div class="badge-item" data-tooltip="Худшая платформа, доставка задерживается, всё дорожает. Я перешел на Ozon">
+                    <span>🌐</span> Wildberries
+                </div>
+                <div class="badge-item" data-tooltip="Заказываю часто, лучшая платформа, в отличие от Wildberries">
+                    <span>🛒</span> Ozon
+                </div>
+                <div class="badge-item" data-tooltip="Заказываю не так часто, но лучше платформа, чем Wildberries">
+                    <span>📦</span> Яндекс Маркет
+                </div>
+                <!-- Steam удален -->
             </div>
         </section>
         <section class="panel reveal" style="transition-delay: 0.1s;">
@@ -254,6 +338,29 @@
             }, { threshold: 0.12 });
             revealItems.forEach(function (el) { obs.observe(el); });
         } else { revealItems.forEach(function (el) { el.classList.add('visible'); }); }
+
+        // --- СКРИПТ ДЛЯ ПОДСКАЗОК НА МОБИЛЬНЫХ ---
+        const badgeItems = document.querySelectorAll('.badge-item');
+        badgeItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                // Если это тач-устройство, показываем подсказку по клику
+                if (window.matchMedia("(hover: none)").matches) {
+                    // Закрываем все другие открытые подсказки
+                    badgeItems.forEach(b => {
+                        if (b !== this) b.classList.remove('active-tooltip');
+                    });
+                    // Переключаем текущую
+                    this.classList.toggle('active-tooltip');
+                }
+            });
+        });
+
+        // Закрываем подсказки при клике в любое другое место (для мобильных)
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.badge-item')) {
+                badgeItems.forEach(b => b.classList.remove('active-tooltip'));
+            }
+        });
     })();
     </script>
 </body>
