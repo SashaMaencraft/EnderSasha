@@ -543,12 +543,14 @@
                 <button class="filter-btn active" data-filter="all">Все</button>
                 <button class="filter-btn" data-filter="best">Лучшие</button>
                 <button class="filter-btn" data-filter="mid">Средние</button>
-                <button class="filter-btn" data-filter="tome">Том 1</button>
+                <button class="filter-btn" data-filter="tome1">Том 1</button>
+                <button class="filter-btn" data-filter="tome2">Том 2</button>
+                <button class="filter-btn" data-filter="tome3">Том 3</button>
             </div>
         </div>
 
         <!-- ===== РАЗДЕЛ 1: ЛУЧШИЕ ===== -->
-        <h2 class="section-title best" data-category="best"><span class="badge">Лучшие</span> 🏆</h2>
+        <h2 class="section-title best" data-section="best"><span class="badge">Лучшие</span> 🏆</h2>
         <div class="anime-grid" id="grid-best">
             <!-- Карточки Лучших -->
             <div class="anime-card reveal" data-category="best" data-title="Непринуждённая жизнь в другом мире экс-кандидата в герои, оказавшегося читером со второго уровня">
@@ -767,7 +769,7 @@
         </div>
 
         <!-- ===== РАЗДЕЛ 2: СРЕДНИЕ ===== -->
-        <h2 class="section-title mid" data-category="mid"><span class="badge">Средние</span> ⚖️</h2>
+        <h2 class="section-title mid" data-section="mid"><span class="badge">Средние</span> ⚖️</h2>
         <div class="anime-grid" id="grid-mid">
             <!-- Карточки Средних -->
             <div class="anime-card reveal" data-category="mid" data-title="Персиковый мальчик с другого берега">
@@ -894,9 +896,9 @@
         </div>
 
         <!-- ===== РАЗДЕЛ 3: ТОМ 1 ===== -->
-        <h2 class="section-title tome" data-category="tome"><span class="badge">Том 1</span> 📚</h2>
+        <h2 class="section-title tome" data-section="tome1"><span class="badge">Том 1</span> 📚</h2>
 
-        <!-- ТОП 1 -->
+        <!-- ТОП 1 (входит в Том 1) -->
         <div class="sub-title" data-sub="tome1">
             <div class="sub-title-text">Топ 1</div>
             <div class="local-search-wrapper">
@@ -905,7 +907,7 @@
             </div>
         </div>
         <div class="anime-grid" id="grid-tome1">
-            <div class="anime-card reveal" data-category="tome" data-title="Невеста демона">
+            <div class="anime-card reveal" data-category="tome1" data-title="Невеста демона">
                 <div class="anime-poster poster-pink">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#ff5fa8;">#1</span>
@@ -935,7 +937,7 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="tome" data-title="Ради своей дочери я смогу победить даже короля демонов">
+            <div class="anime-card reveal" data-category="tome1" data-title="Ради своей дочери я смогу победить даже короля демонов">
                 <div class="anime-poster poster-red">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#ff6b6b;">#1</span>
@@ -966,7 +968,7 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="tome" data-title="Ханаори хочет драться даже после перерождения">
+            <div class="anime-card reveal" data-category="tome1" data-title="Ханаори хочет драться даже после перерождения">
                 <div class="anime-poster poster-orange">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#ffb347;">#1</span>
@@ -996,7 +998,7 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="tome" data-title="Сказ о парии">
+            <div class="anime-card reveal" data-category="tome1" data-title="Сказ о парии">
                 <div class="anime-poster poster-blue">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#5aa9ff;">#1</span>
@@ -1027,7 +1029,7 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="tome" data-title="Безжалостная леди Ния Листон">
+            <div class="anime-card reveal" data-category="tome1" data-title="Безжалостная леди Ния Листон">
                 <div class="anime-poster poster-purple">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#a855f7;">#1</span>
@@ -1057,7 +1059,7 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="tome" data-title="Арифурэта: Сильнейший ремесленник в мире">
+            <div class="anime-card reveal" data-category="tome1" data-title="Арифурэта: Сильнейший ремесленник в мире">
                 <div class="anime-poster poster-teal">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#4ecdc4;">#1</span>
@@ -1088,7 +1090,7 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="tome" data-title="Весёлая защита владений беспечного лорда">
+            <div class="anime-card reveal" data-category="tome1" data-title="Весёлая защита владений беспечного лорда">
                 <div class="anime-poster poster-green">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#4ade80;">#1</span>
@@ -1119,7 +1121,8 @@
             </div>
         </div>
 
-        <!-- ТОП 2 -->
+        <!-- ТОП 2 (входит в Том 2) -->
+        <h2 class="section-title tome" data-section="tome2"><span class="badge">Том 2</span> 📘</h2>
         <div class="sub-title" data-sub="tome2">
             <div class="sub-title-text">Топ 2</div>
             <div class="local-search-wrapper">
@@ -1128,7 +1131,7 @@
             </div>
         </div>
         <div class="anime-grid" id="grid-tome2">
-            <div class="anime-card reveal" data-category="tome" data-title="Разгневанная леди поклялась отомстить: Я разрушу свою страну с помощью силы гримуара!">
+            <div class="anime-card reveal" data-category="tome2" data-title="Разгневанная леди поклялась отомстить: Я разрушу свою страну с помощью силы гримуара!">
                 <div class="anime-poster poster-red">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#ff6b6b;">#2</span>
@@ -1158,7 +1161,7 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="tome" data-title="Другой мир не может противостоять силе мгновенной смерти">
+            <div class="anime-card reveal" data-category="tome2" data-title="Другой мир не может противостоять силе мгновенной смерти">
                 <div class="anime-poster poster-purple">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#a855f7;">#2</span>
@@ -1189,7 +1192,7 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="tome" data-title="Я был предан товарищами в глубине подземелья, но благодаря навыку «Бесконечная гача» обрёл союзников 9999 уровня">
+            <div class="anime-card reveal" data-category="tome2" data-title="Я был предан товарищами в глубине подземелья, но благодаря навыку «Бесконечная гача» обрёл союзников 9999 уровня">
                 <div class="anime-poster poster-blue">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#5aa9ff;">#2</span>
@@ -1220,7 +1223,8 @@
             </div>
         </div>
 
-        <!-- ТОП 3 -->
+        <!-- ТОП 3 (входит в Том 3) -->
+        <h2 class="section-title tome" data-section="tome3"><span class="badge">Том 3</span> 📗</h2>
         <div class="sub-title" data-sub="tome3">
             <div class="sub-title-text">Топ 3</div>
             <div class="local-search-wrapper">
@@ -1229,7 +1233,7 @@
             </div>
         </div>
         <div class="anime-grid" id="grid-tome3">
-            <div class="anime-card reveal" data-category="tome" data-title="Злодейка девяносто девятого уровня: «Я босс, но не король демонов»">
+            <div class="anime-card reveal" data-category="tome3" data-title="Злодейка девяносто девятого уровня: «Я босс, но не король демонов»">
                 <div class="anime-poster poster-pink">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#ff5fa8;">#3</span>
@@ -1260,7 +1264,7 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="tome" data-title="Герой-рационал перестраивает королевство">
+            <div class="anime-card reveal" data-category="tome3" data-title="Герой-рационал перестраивает королевство">
                 <div class="anime-poster poster-green">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#4ade80;">#3</span>
@@ -1326,7 +1330,7 @@
             revealItems.forEach(function (el) { obs.observe(el); });
         } else { revealItems.forEach(function (el) { el.classList.add('visible'); }); }
 
-        // --- ГЛОБАЛЬНЫЙ ПОИСК И ФИЛЬТРАЦИЯ ---
+        // --- ПОЛНОЦЕННЫЙ СКРИПТ ПОИСКА И ФИЛЬТРАЦИИ ---
         const globalSearchInput = document.getElementById('globalSearchInput');
         const filterBtns = document.querySelectorAll('.filter-btn');
         const cards = document.querySelectorAll('.anime-card');
@@ -1381,21 +1385,23 @@
                 }
             });
 
+            // Показываем/скрываем заголовки разделов
             sectionTitles.forEach(title => {
-                const cat = title.getAttribute('data-category');
-                if (currentFilter === 'all' || cat === currentFilter) {
+                const sec = title.getAttribute('data-section');
+                if (currentFilter === 'all' || currentFilter === sec) {
                     title.style.display = 'flex';
                 } else {
                     title.style.display = 'none';
                 }
             });
 
+            // Показываем/скрываем подзаголовки (поиск)
             subTitles.forEach(sub => {
-                // Если выбрана не "Том 1", скрываем подзаголовки
-                if (currentFilter !== 'all' && currentFilter !== 'tome') {
-                    sub.style.display = 'none';
-                } else {
+                const subSec = sub.getAttribute('data-sub');
+                if (currentFilter === 'all' || currentFilter === subSec) {
                     sub.style.display = 'flex';
+                } else {
+                    sub.style.display = 'none';
                 }
             });
         }
@@ -1431,7 +1437,9 @@
                 const targetGrid = e.target.getAttribute('data-target');
                 const text = e.target.value;
                 if (targetGrid) {
-                    // Синхронизируем глобальный поиск с локальным (как ты и просил)
+                    // Сохраняем локальный текст
+                    localSearchTexts[targetGrid] = text.toLowerCase().trim();
+                    // Синхронизируем глобальный поиск с локальным
                     setGlobalSearch(text);
                     
                     // Если пользователь стер локальный поиск, сбрасываем и глобальный
@@ -1448,6 +1456,16 @@
                 filterBtns.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 currentFilter = btn.getAttribute('data-filter');
+                
+                // При смене категории сбрасываем локальные поиски
+                localSearchInputs.forEach(input => {
+                    input.value = '';
+                    const targetGrid = input.getAttribute('data-target');
+                    if (targetGrid) localSearchTexts[targetGrid] = '';
+                });
+                // Сбрасываем глобальный поиск
+                setGlobalSearch('');
+                
                 updateVisibility();
             });
         });
