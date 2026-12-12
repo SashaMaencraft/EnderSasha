@@ -7,7 +7,7 @@
     <title>Мои любимые аниме (Beta) — Black Gradient Eye</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { -webkit-text-size-adjust: 100%; }
+        html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
         body {
             font-family: 'Segoe UI', system-ui, sans-serif;
             background: #000; min-height: 100vh; overflow-x: hidden; color: #fff;
@@ -71,12 +71,12 @@
         .beta-notice strong { color: #ffd166; }
         .beta-notice a { color: #ffd166; text-decoration: underline; }
 
-        /* ============ ГЛОБАЛЬНЫЙ ПОИСК ============ */
-        .search-container {
+        /* ============ ПАНЕЛЬ УПРАВЛЕНИЯ (ПОИСК + СОРТИРОВКА) ============ */
+        .control-panel {
             display: flex;
             flex-direction: column;
             gap: 16px;
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto 48px;
             background: rgba(20, 20, 20, 0.6);
             padding: 20px;
@@ -85,9 +85,15 @@
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
         }
+        .search-row {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
         .search-input-wrapper {
             position: relative;
-            width: 100%;
+            flex: 1 1 250px;
         }
         .search-input {
             width: 100%;
@@ -118,6 +124,29 @@
         .search-input:focus + .search-icon, .search-input:not(:placeholder-shown) + .search-icon {
             color: #ff4f9a;
         }
+        .sort-select {
+            padding: 14px 40px 14px 20px;
+            background: rgba(0, 0, 0, 0.5) url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E") no-repeat right 16px top 50%;
+            background-size: 12px auto;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            transition: all 0.3s;
+        }
+        .sort-select:focus {
+            border-color: #ff4f9a;
+            box-shadow: 0 0 15px rgba(255, 79, 154, 0.3);
+        }
+        .sort-select option {
+            background: #111;
+            color: #fff;
+        }
+
         .search-filters {
             display: flex;
             flex-wrap: wrap;
@@ -125,6 +154,9 @@
             justify-content: center;
         }
         .filter-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             padding: 8px 18px;
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -144,6 +176,16 @@
             color: #000;
             border-color: #ff4f9a;
             box-shadow: 0 0 15px rgba(255, 79, 154, 0.4);
+        }
+        .filter-btn .fav-count {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+        }
+        .filter-btn.active .fav-count {
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
         }
 
         .section-title { font-size: 1.6rem; font-weight: 800; margin: 56px 0 28px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 12px; }
@@ -179,12 +221,11 @@
         .anime-card::after { content: ''; position: absolute; top: 0; left: -150%; width: 60%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255,255,255,0.08), transparent); transform: skewX(-20deg); transition: left 0.8s ease; pointer-events: none; z-index: 2; }
         .anime-card:hover::after { left: 150%; }
 
-        /* ИСПРАВЛЕННЫЙ ПОСТЕР (ПК): фиксированные пропорции 2/3 (как у реального постера), ничего не режется */
         .anime-poster { 
             position: relative; 
             width: 100%;
-            aspect-ratio: 2 / 3; /* стандартный вертикальный постер */
-            max-height: 400px; /* чтобы не был гигантским на широких экранах */
+            aspect-ratio: 2 / 3;
+            max-height: 400px;
             display: flex; 
             align-items: center; 
             justify-content: center; 
@@ -194,7 +235,7 @@
         .anime-poster img { 
             width: 100%; 
             height: 100%; 
-            object-fit: contain; /* вместо cover — картинка вписывается целиком, без обрезки */
+            object-fit: contain;
             object-position: center;
             position: relative; 
             z-index: 1; 
@@ -208,9 +249,48 @@
         .anime-poster .emoji { position: absolute; z-index: 1; font-size: 5rem; line-height: 1; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.7)); transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
         .anime-card:hover .anime-poster .emoji { transform: scale(1.18) rotate(-6deg); }
 
-        /* Бейджи поверх постера */
         .anime-poster .rank-badge { position: absolute; top: 14px; left: 14px; z-index: 4; font-size: 0.7rem; font-weight: 900; letter-spacing: 1.5px; padding: 6px 14px; border-radius: 50px; background: rgba(0,0,0,0.75); border: 1px solid rgba(255,255,255,0.18); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 4px 14px rgba(0,0,0,0.4); }
         .anime-poster .stars { position: absolute; top: 14px; right: 14px; z-index: 4; font-size: 0.75rem; letter-spacing: 1px; padding: 6px 11px; border-radius: 50px; background: rgba(0,0,0,0.75); border: 1px solid rgba(255,255,255,0.18); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #ffd166; text-shadow: 0 0 8px rgba(255,209,102,0.6); box-shadow: 0 4px 14px rgba(0,0,0,0.4); }
+
+        /* Кнопка "В избранное" на постере */
+        .favorite-btn {
+            position: absolute;
+            top: 14px;
+            right: 110px; /* Сдвигаем влево от звездочек */
+            z-index: 4;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.75);
+            border: 1px solid rgba(255,255,255,0.18);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            color: rgba(255,255,255,0.5);
+            overflow: hidden;
+        }
+        .favorite-btn:hover { background: rgba(255,255,255,0.15); color: #fff; }
+        .favorite-btn.active { color: #ff4f9a; text-shadow: 0 0 10px #ff4f9a; border-color: rgba(255,79,154,0.5); }
+        .favorite-btn.active svg { fill: #ff4f9a; stroke: #ff4f9a; }
+
+        /* Анимация вылетающих сердечек */
+        .heart-particle {
+            position: absolute;
+            pointer-events: none;
+            color: #ff4f9a;
+            font-size: 0.8rem;
+            z-index: 10;
+            animation: floatHeart 0.8s ease-out forwards;
+        }
+        @keyframes floatHeart {
+            0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.2); opacity: 0; }
+        }
 
         .poster-pink { background: linear-gradient(135deg, #4a1030 0%, #1a0710 100%); }
         .poster-pink .glow { background: #ff4f9a; }
@@ -366,6 +446,59 @@
         .site-footer a:hover { color: #fff; }
         @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
 
+        /* ============ КНОПКА "НАВЕРХ" ============ */
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ff4f9a, #a855f7);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 90;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(255, 79, 154, 0.4);
+        }
+        .scroll-top-btn.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+        .scroll-top-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 79, 154, 0.6);
+        }
+        .scroll-top-btn svg { width: 24px; height: 24px; }
+
+        /* ============ ВКЛАДКА ИЗБРАННОЕ ============ */
+        .favorites-only {
+            display: none;
+        }
+        .favorites-only.active {
+            display: block;
+        }
+        .category-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            background: rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
         /* =====================================================================
            ============ ОПТИМИЗАЦИЯ ДЛЯ ANDROID / МОБИЛЬНЫХ ============
            ===================================================================== */
@@ -389,16 +522,16 @@
             .beta-badge::before { animation: none; opacity: 1; }
             .beta-notice { font-size: 0.82rem; padding: 12px 14px; margin-top: 18px; }
 
-            /* Глобальный поиск на мобилках */
-            .search-container { padding: 14px; gap: 12px; margin-bottom: 24px; }
+            /* Панель управления на мобилках */
+            .control-panel { padding: 14px; gap: 12px; margin-bottom: 24px; }
             .search-input { padding: 12px 16px 12px 40px; font-size: 0.9rem; }
             .search-icon { left: 14px; font-size: 1rem; }
+            .sort-select { padding: 12px 40px 12px 16px; font-size: 0.9rem; flex: 1 1 100%; }
             .filter-btn { padding: 6px 14px; font-size: 0.75rem; }
 
             .section-title { font-size: 1.2rem; margin: 32px 0 18px; padding-bottom: 10px; gap: 8px; }
             .section-title .badge { font-size: 0.65rem; padding: 4px 10px; letter-spacing: 1px; }
             
-            /* Локальный поиск на мобилках */
             .sub-title { font-size: 1rem; margin: 24px 0 14px; flex-direction: column; align-items: flex-start; }
             .sub-title-text::before { height: 16px; }
             .local-search-wrapper { width: 100%; margin-top: 10px; }
@@ -417,20 +550,12 @@
             .anime-card::before, .anime-card::after { display: none; }
             .anime-card:hover, .anime-card:active { transform: none; box-shadow: none; border-color: rgba(255,255,255,0.16); }
             
-            /* ИСПРАВЛЕННЫЙ ПОСТЕР (МОБИЛКА): фиксированная высота, contain, чтобы всё влезло */
-            .anime-poster { 
-                aspect-ratio: auto; 
-                height: 240px; 
-                background: #111;
-            }
-            .anime-poster img { 
-                object-fit: contain; 
-                transition: none; 
-            }
+            .anime-poster { aspect-ratio: auto; height: 240px; background: #111; }
+            .anime-poster img { object-fit: contain; transition: none; }
             .anime-card:hover .anime-poster img { transform: none; }
             .anime-poster .glow { display: none; }
             .anime-poster .emoji { font-size: 4rem; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.6)); transition: none; }
-            .anime-poster .rank-badge, .anime-poster .stars {
+            .anime-poster .rank-badge, .anime-poster .stars, .favorite-btn {
                 backdrop-filter: none; -webkit-backdrop-filter: none;
                 background: rgba(0,0,0,0.85);
                 box-shadow: none;
@@ -438,13 +563,13 @@
                 padding: 5px 10px;
             }
             .anime-poster .stars { text-shadow: none; }
+            .favorite-btn { right: 100px; width: 30px; height: 30px; font-size: 0.9rem; padding: 0; }
 
             .anime-body { padding: 14px 16px 16px; }
             .anime-card h3 { font-size: 0.92rem; line-height: 1.4; margin-bottom: 10px; -webkit-line-clamp: 4; }
             .anime-tags { gap: 5px; margin-bottom: 12px; }
             .anime-tags span { font-size: 0.6rem; padding: 3px 8px; transition: none; }
 
-            /* Отзывы на мобилках */
             .anime-review { padding: 10px; margin-bottom: 14px; font-size: 0.75rem; }
             .review-avatar { width: 20px; height: 20px; font-size: 0.6rem; }
             .review-name { font-size: 0.8rem; }
@@ -466,6 +591,8 @@
 
             .site-footer { padding: 28px 16px; margin-top: 24px; }
             .site-footer p { font-size: 0.78rem; }
+
+            .scroll-top-btn { bottom: 20px; right: 20px; width: 44px; height: 44px; }
         }
 
         @media (max-width: 360px) {
@@ -533,11 +660,20 @@
             </div>
         </div>
 
-        <!-- ===== ГЛОБАЛЬНЫЙ ПОИСК ===== -->
-        <div class="search-container">
-            <div class="search-input-wrapper">
-                <input type="text" id="globalSearchInput" class="search-input" placeholder="Глобальный поиск по названию...">
-                <span class="search-icon">🔍</span>
+        <!-- ===== ПАНЕЛЬ УПРАВЛЕНИЯ (ПОИСК, СОРТИРОВКА, ФИЛЬТРЫ) ===== -->
+        <div class="control-panel">
+            <div class="search-row">
+                <div class="search-input-wrapper">
+                    <input type="text" id="globalSearchInput" class="search-input" placeholder="Глобальный поиск по названию...">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <select id="sortSelect" class="sort-select">
+                    <option value="default">По умолчанию</option>
+                    <option value="rating-desc">Рейтинг: по убыванию</option>
+                    <option value="rating-asc">Рейтинг: по возрастанию</option>
+                    <option value="title-asc">Название: А-Я</option>
+                    <option value="title-desc">Название: Я-А</option>
+                </select>
             </div>
             <div class="search-filters" id="globalFilters">
                 <button class="filter-btn active" data-filter="all">Все</button>
@@ -546,6 +682,18 @@
                 <button class="filter-btn" data-filter="tome1">Том 1</button>
                 <button class="filter-btn" data-filter="tome2">Том 2</button>
                 <button class="filter-btn" data-filter="tome3">Том 3</button>
+                <!-- НОВАЯ ВКЛАДКА: ИЗБРАННОЕ -->
+                <button class="filter-btn" data-filter="favorites" style="border-color: rgba(255,79,154,0.4); color: #ff4f9a;">
+                    ❤️ Избранное <span class="fav-count" id="favCount">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- КОНТЕЙНЕР ДЛЯ ИЗБРАННОГО (ОТДЕЛЬНЫЙ СПИСОК) -->
+        <div class="favorites-only" id="favoritesContainer">
+            <h2 class="section-title" style="color: #ff4f9a; border-bottom-color: rgba(255,79,154,0.3);">❤️ Ваше избранное</h2>
+            <div class="anime-grid" id="grid-favorites">
+                <!-- Сюда будут добавляться клоны карточек -->
             </div>
         </div>
 
@@ -553,10 +701,13 @@
         <h2 class="section-title best" data-section="best"><span class="badge">Лучшие</span> 🏆</h2>
         <div class="anime-grid" id="grid-best">
             <!-- Карточки Лучших -->
-            <div class="anime-card reveal" data-category="best" data-title="Непринуждённая жизнь в другом мире экс-кандидата в герои, оказавшегося читером со второго уровня">
+            <div class="anime-card reveal" data-category="best" data-rating="9.5" data-title="Непринуждённая жизнь в другом мире экс-кандидата в герои, оказавшегося читером со второго уровня">
                 <div class="anime-poster poster-pink">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#ff4f9a;">TOP</span>
+                    <button class="favorite-btn" title="В избранное">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </button>
                     <span class="stars">★★★★★</span>
                     <span class="emoji">⚔️</span>
                     <img src="1.png" alt="Непринуждённая жизнь в другом мире" onerror="this.style.display='none'">
@@ -584,10 +735,13 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="best" data-title="Укротитель зверей, изгнанный из команды героя, встретил девочку-кошку">
+            <div class="anime-card reveal" data-category="best" data-rating="8.5" data-title="Укротитель зверей, изгнанный из команды героя, встретил девочку-кошку">
                 <div class="anime-poster poster-orange">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#ffb347;">TOP</span>
+                    <button class="favorite-btn" title="В избранное">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </button>
                     <span class="stars">★★★★★</span>
                     <span class="emoji">🐱</span>
                     <img src="2.png" alt="Укротитель зверей" onerror="this.style.display='none'">
@@ -615,10 +769,13 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="best" data-title="Начало после конца">
+            <div class="anime-card reveal" data-category="best" data-rating="10" data-title="Начало после конца">
                 <div class="anime-poster poster-blue">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#5aa9ff;">TOP</span>
+                    <button class="favorite-btn" title="В избранное">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </button>
                     <span class="stars">★★★★★</span>
                     <span class="emoji">🌌</span>
                     <img src="3.png" alt="Начало после конца" onerror="this.style.display='none'">
@@ -645,10 +802,13 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="best" data-title="Гордость убийцы">
+            <div class="anime-card reveal" data-category="best" data-rating="9" data-title="Гордость убийцы">
                 <div class="anime-poster poster-purple">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#a855f7;">TOP</span>
+                    <button class="favorite-btn" title="В избранное">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </button>
                     <span class="stars">★★★★★</span>
                     <span class="emoji">🗡️</span>
                     <img src="4.png" alt="Гордость убийцы" onerror="this.style.display='none'">
@@ -676,10 +836,13 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="best" data-title="Худшая работа «оценщика» оказалась самой сильной">
+            <div class="anime-card reveal" data-category="best" data-rating="7" data-title="Худшая работа «оценщика» оказалась самой сильной">
                 <div class="anime-poster poster-teal">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#4ecdc4;">TOP</span>
+                    <button class="favorite-btn" title="В избранное">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </button>
                     <span class="stars">★★★★★</span>
                     <span class="emoji">📊</span>
                     <img src="5.png" alt="Худшая работа оценщика" onerror="this.style.display='none'">
@@ -706,10 +869,13 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="best" data-title="Кошачий чай">
+            <div class="anime-card reveal" data-category="best" data-rating="8" data-title="Кошачий чай">
                 <div class="anime-poster poster-green">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#4ade80;">TOP</span>
+                    <button class="favorite-btn" title="В избранное">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </button>
                     <span class="stars">★★★★★</span>
                     <span class="emoji">🍵</span>
                     <img src="6.png" alt="Кошачий чай" onerror="this.style.display='none'">
@@ -736,10 +902,13 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="best" data-title="О моём перерождении в меч">
+            <div class="anime-card reveal" data-category="best" data-rating="9" data-title="О моём перерождении в меч">
                 <div class="anime-poster poster-red">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#ff6b6b;">TOP</span>
+                    <button class="favorite-btn" title="В избранное">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </button>
                     <span class="stars">★★★★★</span>
                     <span class="emoji">🗡️</span>
                     <img src="7.png" alt="О моём перерождении в меч" onerror="this.style.display='none'">
@@ -772,10 +941,13 @@
         <h2 class="section-title mid" data-section="mid"><span class="badge">Средние</span> ⚖️</h2>
         <div class="anime-grid" id="grid-mid">
             <!-- Карточки Средних -->
-            <div class="anime-card reveal" data-category="mid" data-title="Персиковый мальчик с другого берега">
+            <div class="anime-card reveal" data-category="mid" data-rating="7" data-title="Персиковый мальчик с другого берега">
                 <div class="anime-poster poster-orange">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#ffb347;">MID</span>
+                    <button class="favorite-btn" title="В избранное">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </button>
                     <span class="stars">★★★☆☆</span>
                     <span class="emoji">🍑</span>
                     <img src="8.png" alt="Персиковый мальчик" onerror="this.style.display='none'">
@@ -803,10 +975,13 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="mid" data-title="Приключения в другом мире: Воспитывать детей будучи авантюристом">
+            <div class="anime-card reveal" data-category="mid" data-rating="6" data-title="Приключения в другом мире: Воспитывать детей будучи авантюристом">
                 <div class="anime-poster poster-blue">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#5aa9ff;">MID</span>
+                    <button class="favorite-btn" title="В избранное">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </button>
                     <span class="stars">★★★☆☆</span>
                     <span class="emoji">🧒</span>
                     <img src="9.png" alt="Воспитывать детей" onerror="this.style.display='none'">
@@ -834,10 +1009,13 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="mid" data-title="Мой отец — герой, моя мать — дух, а я переродилась их дочерью">
+            <div class="anime-card reveal" data-category="mid" data-rating="6" data-title="Мой отец — герой, моя мать — дух, а я переродилась их дочерью">
                 <div class="anime-poster poster-purple">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#a855f7;">MID</span>
+                    <button class="favorite-btn" title="В избранное">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </button>
                     <span class="stars">★★★☆☆</span>
                     <span class="emoji">👨‍👩‍👧</span>
                     <img src="10.png" alt="Мой отец герой" onerror="this.style.display='none'">
@@ -864,10 +1042,13 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="mid" data-title="О моём перерождении в слизь">
+            <div class="anime-card reveal" data-category="mid" data-rating="8" data-title="О моём перерождении в слизь">
                 <div class="anime-poster poster-teal">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#4ecdc4;">MID</span>
+                    <button class="favorite-btn" title="В избранное">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </button>
                     <span class="stars">★★★☆☆</span>
                     <span class="emoji">🟢</span>
                     <img src="11.png" alt="Перерождение в слизь" onerror="this.style.display='none'">
@@ -898,7 +1079,6 @@
         <!-- ===== РАЗДЕЛ 3: ТОМ 1 ===== -->
         <h2 class="section-title tome" data-section="tome1"><span class="badge">Том 1</span> 📚</h2>
 
-        <!-- ТОП 1 (входит в Том 1) -->
         <div class="sub-title" data-sub="tome1">
             <div class="sub-title-text">Топ 1</div>
             <div class="local-search-wrapper">
@@ -907,10 +1087,13 @@
             </div>
         </div>
         <div class="anime-grid" id="grid-tome1">
-            <div class="anime-card reveal" data-category="tome1" data-title="Невеста демона">
+            <div class="anime-card reveal" data-category="tome1" data-rating="10" data-title="Невеста демона">
                 <div class="anime-poster poster-pink">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#ff5fa8;">#1</span>
+                    <button class="favorite-btn" title="В избранное">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </button>
                     <span class="stars">★★★★★</span>
                     <span class="emoji">👰</span>
                     <img src="12.png" alt="Невеста демона" onerror="this.style.display='none'">
@@ -937,10 +1120,13 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="tome1" data-title="Ради своей дочери я смогу победить даже короля демонов">
+            <div class="anime-card reveal" data-category="tome1" data-rating="9" data-title="Ради своей дочери я смогу победить даже короля демонов">
                 <div class="anime-poster poster-red">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#ff6b6b;">#1</span>
+                    <button class="favorite-btn" title="В избранное">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </button>
                     <span class="stars">★★★★★</span>
                     <span class="emoji">👧</span>
                     <img src="13.png" alt="Ради своей дочери" onerror="this.style.display='none'">
@@ -968,10 +1154,13 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="tome1" data-title="Ханаори хочет драться даже после перерождения">
+            <div class="anime-card reveal" data-category="tome1" data-rating="8" data-title="Ханаори хочет драться даже после перерождения">
                 <div class="anime-poster poster-orange">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#ffb347;">#1</span>
+                    <button class="favorite-btn" title="В избранное">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </button>
                     <span class="stars">★★★★★</span>
                     <span class="emoji">🥊</span>
                     <img src="14.png" alt="Ханаори" onerror="this.style.display='none'">
@@ -998,10 +1187,13 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="tome1" data-title="Сказ о парии">
+            <div class="anime-card reveal" data-category="tome1" data-rating="9" data-title="Сказ о парии">
                 <div class="anime-poster poster-blue">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#5aa9ff;">#1</span>
+                    <button class="favorite-btn" title="В избранное">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </button>
                     <span class="stars">★★★★★</span>
                     <span class="emoji">🗡️</span>
                     <img src="15.png" alt="Сказ о парии" onerror="this.style.display='none'">
@@ -1029,10 +1221,13 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="tome1" data-title="Безжалостная леди Ния Листон">
+            <div class="anime-card reveal" data-category="tome1" data-rating="8" data-title="Безжалостная леди Ния Листон">
                 <div class="anime-poster poster-purple">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#a855f7;">#1</span>
+                    <button class="favorite-btn" title="В избранное">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </button>
                     <span class="stars">★★★★★</span>
                     <span class="emoji">👑</span>
                     <img src="16.png" alt="Леди Ния Листон" onerror="this.style.display='none'">
@@ -1059,10 +1254,13 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="tome1" data-title="Арифурэта: Сильнейший ремесленник в мире">
+            <div class="anime-card reveal" data-category="tome1" data-rating="9" data-title="Арифурэта: Сильнейший ремесленник в мире">
                 <div class="anime-poster poster-teal">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#4ecdc4;">#1</span>
+                    <button class="favorite-btn" title="В избранное">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </button>
                     <span class="stars">★★★★★</span>
                     <span class="emoji">🔨</span>
                     <img src="17.png" alt="Арифурэта" onerror="this.style.display='none'">
@@ -1090,10 +1288,13 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="tome1" data-title="Весёлая защита владений беспечного лорда">
+            <div class="anime-card reveal" data-category="tome1" data-rating="7" data-title="Весёлая защита владений беспечного лорда">
                 <div class="anime-poster poster-green">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#4ade80;">#1</span>
+                    <button class="favorite-btn" title="В избранное">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </button>
                     <span class="stars">★★★★★</span>
                     <span class="emoji">🏰</span>
                     <img src="18.png" alt="Беспечный лорд" onerror="this.style.display='none'">
@@ -1121,8 +1322,9 @@
             </div>
         </div>
 
-        <!-- ТОП 2 (входит в Том 2) -->
+        <!-- ===== РАЗДЕЛ 3: ТОМ 2 ===== -->
         <h2 class="section-title tome" data-section="tome2"><span class="badge">Том 2</span> 📘</h2>
+
         <div class="sub-title" data-sub="tome2">
             <div class="sub-title-text">Топ 2</div>
             <div class="local-search-wrapper">
@@ -1131,10 +1333,13 @@
             </div>
         </div>
         <div class="anime-grid" id="grid-tome2">
-            <div class="anime-card reveal" data-category="tome2" data-title="Разгневанная леди поклялась отомстить: Я разрушу свою страну с помощью силы гримуара!">
+            <div class="anime-card reveal" data-category="tome2" data-rating="8" data-title="Разгневанная леди поклялась отомстить: Я разрушу свою страну с помощью силы гримуара!">
                 <div class="anime-poster poster-red">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#ff6b6b;">#2</span>
+                    <button class="favorite-btn" title="В избранное">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </button>
                     <span class="stars">★★★★☆</span>
                     <span class="emoji">😤</span>
                     <img src="19.png" alt="Разгневанная леди" onerror="this.style.display='none'">
@@ -1161,10 +1366,13 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="tome2" data-title="Другой мир не может противостоять силе мгновенной смерти">
+            <div class="anime-card reveal" data-category="tome2" data-rating="7" data-title="Другой мир не может противостоять силе мгновенной смерти">
                 <div class="anime-poster poster-purple">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#a855f7;">#2</span>
+                    <button class="favorite-btn" title="В избранное">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </button>
                     <span class="stars">★★★★☆</span>
                     <span class="emoji">💀</span>
                     <img src="20.png" alt="Мгновенная смерть" onerror="this.style.display='none'">
@@ -1192,10 +1400,13 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="tome2" data-title="Я был предан товарищами в глубине подземелья, но благодаря навыку «Бесконечная гача» обрёл союзников 9999 уровня">
+            <div class="anime-card reveal" data-category="tome2" data-rating="6" data-title="Я был предан товарищами в глубине подземелья, но благодаря навыку «Бесконечная гача» обрёл союзников 9999 уровня">
                 <div class="anime-poster poster-blue">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#5aa9ff;">#2</span>
+                    <button class="favorite-btn" title="В избранное">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </button>
                     <span class="stars">★★★★☆</span>
                     <span class="emoji">🎰</span>
                     <img src="21.png" alt="Бесконечная гача" onerror="this.style.display='none'">
@@ -1223,8 +1434,9 @@
             </div>
         </div>
 
-        <!-- ТОП 3 (входит в Том 3) -->
+        <!-- ===== РАЗДЕЛ 3: ТОМ 3 ===== -->
         <h2 class="section-title tome" data-section="tome3"><span class="badge">Том 3</span> 📗</h2>
+
         <div class="sub-title" data-sub="tome3">
             <div class="sub-title-text">Топ 3</div>
             <div class="local-search-wrapper">
@@ -1233,10 +1445,13 @@
             </div>
         </div>
         <div class="anime-grid" id="grid-tome3">
-            <div class="anime-card reveal" data-category="tome3" data-title="Злодейка девяносто девятого уровня: «Я босс, но не король демонов»">
+            <div class="anime-card reveal" data-category="tome3" data-rating="9" data-title="Злодейка девяносто девятого уровня: «Я босс, но не король демонов»">
                 <div class="anime-poster poster-pink">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#ff5fa8;">#3</span>
+                    <button class="favorite-btn" title="В избранное">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </button>
                     <span class="stars">★★★★☆</span>
                     <span class="emoji">👸</span>
                     <img src="22.png" alt="Злодейка 99 уровня" onerror="this.style.display='none'">
@@ -1264,10 +1479,13 @@
                 </div>
             </div>
 
-            <div class="anime-card reveal" data-category="tome3" data-title="Герой-рационал перестраивает королевство">
+            <div class="anime-card reveal" data-category="tome3" data-rating="8" data-title="Герой-рационал перестраивает королевство">
                 <div class="anime-poster poster-green">
                     <div class="glow"></div>
                     <span class="rank-badge" style="color:#4ade80;">#3</span>
+                    <button class="favorite-btn" title="В избранное">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </button>
                     <span class="stars">★★★★☆</span>
                     <span class="emoji">🏗️</span>
                     <img src="23.png" alt="Герой-рационал" onerror="this.style.display='none'">
@@ -1297,6 +1515,11 @@
     </main>
 
     <footer class="site-footer"><p>&copy; 2026 Black Gradient Eye. Все права защищены. | <a href="license.html">Лицензия</a></p></footer>
+
+    <!-- Кнопка наверх -->
+    <button class="scroll-top-btn" id="scrollTopBtn" title="Наверх">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
 
     <script>
     (function () {
@@ -1330,17 +1553,30 @@
             revealItems.forEach(function (el) { obs.observe(el); });
         } else { revealItems.forEach(function (el) { el.classList.add('visible'); }); }
 
-        // --- ПОЛНОЦЕННЫЙ СКРИПТ ПОИСКА И ФИЛЬТРАЦИИ ---
+        // --- ПОЛНОЦЕННЫЙ СКРИПТ ПОИСКА, ФИЛЬТРАЦИИ И СОРТИРОВКИ ---
         const globalSearchInput = document.getElementById('globalSearchInput');
         const filterBtns = document.querySelectorAll('.filter-btn');
+        const sortSelect = document.getElementById('sortSelect');
         const cards = document.querySelectorAll('.anime-card');
         const sectionTitles = document.querySelectorAll('.section-title');
         const subTitles = document.querySelectorAll('.sub-title');
         const grids = document.querySelectorAll('.anime-grid');
         const localSearchInputs = document.querySelectorAll('.local-search');
-
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        
+        const favoritesContainer = document.getElementById('favoritesContainer');
+        const favoritesGrid = document.getElementById('grid-favorites');
+        
         let currentFilter = 'all';
         let globalSearchText = '';
+        let favorites = JSON.parse(localStorage.getItem('animeFavorites') || '[]');
+        const favCountSpan = document.getElementById('favCount');
+
+        // Обновить счетчик избранного
+        function updateFavCount() {
+            if (favCountSpan) favCountSpan.textContent = favorites.length;
+        }
+        updateFavCount();
 
         // Храним локальные запросы для каждого топа
         const localSearchTexts = {
@@ -1349,59 +1585,131 @@
             'grid-tome3': ''
         };
 
+        // Получить русское название категории для бейджа
+        function getCategoryName(cat) {
+            const map = {
+                'best': 'Лучшие',
+                'mid': 'Средние',
+                'tome1': 'Том 1',
+                'tome2': 'Том 2',
+                'tome3': 'Том 3'
+            };
+            return map[cat] || 'Аниме';
+        }
+
         function updateVisibility() {
-            cards.forEach(card => {
-                const title = card.getAttribute('data-title').toLowerCase();
-                const category = card.getAttribute('data-category');
+            // Сначала скрываем/показываем общий контейнер избранного
+            if (currentFilter === 'favorites') {
+                favoritesContainer.classList.add('active');
+                // Скрываем все основные разделы
+                sectionTitles.forEach(t => t.style.display = 'none');
+                subTitles.forEach(t => t.style.display = 'none');
+                document.querySelectorAll('.anime-grid:not(#grid-favorites)').forEach(g => g.style.display = 'none');
                 
-                // Проверка глобального фильтра
-                const matchesGlobalSearch = title.includes(globalSearchText);
-                const matchesCategory = currentFilter === 'all' || category === currentFilter;
+                // Перестраиваем избранное
+                buildFavoritesList();
+            } else {
+                favoritesContainer.classList.remove('active');
                 
-                // Проверка локального поиска (если карточка в одном из томов)
-                let matchesLocalSearch = true;
-                const parentGrid = card.closest('.anime-grid');
-                if (parentGrid && parentGrid.id in localSearchTexts) {
-                    const localText = localSearchTexts[parentGrid.id];
-                    if (localText) {
-                        matchesLocalSearch = title.includes(localText);
+                // Обычная логика фильтрации для остальных вкладок
+                cards.forEach(card => {
+                    const title = card.getAttribute('data-title').toLowerCase();
+                    const category = card.getAttribute('data-category');
+                    const cardTitle = card.getAttribute('data-title');
+                    
+                    const matchesGlobalSearch = title.includes(globalSearchText);
+                    const matchesCategory = currentFilter === 'all' || category === currentFilter;
+                    
+                    let matchesLocalSearch = true;
+                    const parentGrid = card.closest('.anime-grid');
+                    if (parentGrid && parentGrid.id in localSearchTexts) {
+                        const localText = localSearchTexts[parentGrid.id];
+                        if (localText) {
+                            matchesLocalSearch = title.includes(localText);
+                        }
                     }
-                }
-                
-                if (matchesGlobalSearch && matchesCategory && matchesLocalSearch) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
+                    
+                    if (matchesGlobalSearch && matchesCategory && matchesLocalSearch) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
 
-            // Скрываем пустые заголовки и сетки
-            grids.forEach(grid => {
-                const visibleCards = grid.querySelectorAll('.anime-card[style="display: flex;"]');
-                if (visibleCards.length === 0) {
-                    grid.style.display = 'none';
-                } else {
-                    grid.style.display = 'grid';
-                }
-            });
+                // Скрываем пустые заголовки и сетки
+                grids.forEach(grid => {
+                    if (grid.id === 'grid-favorites') return;
+                    const visibleCards = grid.querySelectorAll('.anime-card[style="display: flex;"]');
+                    if (visibleCards.length === 0) {
+                        grid.style.display = 'none';
+                    } else {
+                        grid.style.display = 'grid';
+                    }
+                });
 
-            // Показываем/скрываем заголовки разделов
-            sectionTitles.forEach(title => {
-                const sec = title.getAttribute('data-section');
-                if (currentFilter === 'all' || currentFilter === sec) {
-                    title.style.display = 'flex';
-                } else {
-                    title.style.display = 'none';
-                }
-            });
+                sectionTitles.forEach(title => {
+                    if (title.id === 'fav-section-title') return; // Пропускаем заголовок избранного
+                    const sec = title.getAttribute('data-section');
+                    if (currentFilter === 'all' || currentFilter === sec) {
+                        title.style.display = 'flex';
+                    } else {
+                        title.style.display = 'none';
+                    }
+                });
 
-            // Показываем/скрываем подзаголовки (поиск)
-            subTitles.forEach(sub => {
-                const subSec = sub.getAttribute('data-sub');
-                if (currentFilter === 'all' || currentFilter === subSec) {
-                    sub.style.display = 'flex';
-                } else {
-                    sub.style.display = 'none';
+                subTitles.forEach(sub => {
+                    const subSec = sub.getAttribute('data-sub');
+                    if (currentFilter === 'all' || currentFilter === subSec) {
+                        sub.style.display = 'flex';
+                    } else {
+                        sub.style.display = 'none';
+                    }
+                });
+            }
+        }
+
+        // Функция сборки списка избранного
+        function buildFavoritesList() {
+            favoritesGrid.innerHTML = ''; // Очищаем
+            
+            if (favorites.length === 0) {
+                favoritesGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: rgba(255,255,255,0.5); font-size: 1.1rem;">У вас пока нет избранных аниме. Нажмите ❤️ на карточке, чтобы добавить.</div>';
+                return;
+            }
+            
+            // Находим оригинальные карточки по названиям в порядке добавления
+            favorites.forEach(title => {
+                const originalCard = Array.from(cards).find(c => c.getAttribute('data-title') === title);
+                if (originalCard) {
+                    const clone = originalCard.cloneNode(true);
+                    clone.style.display = 'flex'; // Принудительно показываем
+                    clone.classList.add('visible'); // Убираем анимацию появления
+                    
+                    // Добавляем бейдж категории
+                    const category = originalCard.getAttribute('data-category');
+                    const badgeHtml = `<div class="category-badge">${getCategoryName(category)}</div>`;
+                    const body = clone.querySelector('.anime-body');
+                    body.insertAdjacentHTML('afterbegin', badgeHtml);
+                    
+                    // Перенастраиваем кнопку лайка для клона
+                    const favBtn = clone.querySelector('.favorite-btn');
+                    favBtn.classList.add('active'); // Он уже в избранном
+                    favBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        // Удаляем из избранного
+                        favorites = favorites.filter(f => f !== title);
+                        localStorage.setItem('animeFavorites', JSON.stringify(favorites));
+                        updateFavCount();
+                        
+                        // Обновляем оригинальную карточку
+                        const origBtn = originalCard.querySelector('.favorite-btn');
+                        if (origBtn) origBtn.classList.remove('active');
+                        
+                        updateVisibility(); // Перестраиваем список избранного
+                    });
+                    
+                    favoritesGrid.appendChild(clone);
                 }
             });
         }
@@ -1437,12 +1745,8 @@
                 const targetGrid = e.target.getAttribute('data-target');
                 const text = e.target.value;
                 if (targetGrid) {
-                    // Сохраняем локальный текст
                     localSearchTexts[targetGrid] = text.toLowerCase().trim();
-                    // Синхронизируем глобальный поиск с локальным
                     setGlobalSearch(text);
-                    
-                    // Если пользователь стер локальный поиск, сбрасываем и глобальный
                     if (text === '') {
                         setGlobalSearch('');
                     }
@@ -1469,6 +1773,110 @@
                 updateVisibility();
             });
         });
+
+        // --- СОРТИРОВКА ---
+        if (sortSelect) {
+            sortSelect.addEventListener('change', function() {
+                const val = this.value;
+                
+                // Сортируем оригинальные сетки
+                grids.forEach(grid => {
+                    if (grid.id === 'grid-favorites') return;
+                    const cardsInGrid = Array.from(grid.querySelectorAll('.anime-card'));
+                    cardsInGrid.sort((a, b) => {
+                        const ratingA = parseFloat(a.getAttribute('data-rating') || 0);
+                        const ratingB = parseFloat(b.getAttribute('data-rating') || 0);
+                        const titleA = a.getAttribute('data-title').toLowerCase();
+                        const titleB = b.getAttribute('data-title').toLowerCase();
+
+                        if (val === 'rating-desc') return ratingB - ratingA;
+                        if (val === 'rating-asc') return ratingA - ratingB;
+                        if (val === 'title-asc') return titleA.localeCompare(titleB);
+                        if (val === 'title-desc') return titleB.localeCompare(titleA);
+                        return 0;
+                    });
+
+                    cardsInGrid.forEach(card => grid.appendChild(card));
+                });
+                
+                // Если открыто избранное, пересобираем его с учетом сортировки
+                if (currentFilter === 'favorites') {
+                    // Для простоты просто пересоберем список (он будет в порядке добавления)
+                    // Можно усложнить и сортировать внутри избранного, если нужно
+                    buildFavoritesList();
+                }
+            });
+        }
+
+        // --- ИЗБРАННОЕ (LocalStorage) ---
+        const favoriteBtns = document.querySelectorAll('.anime-card:not(#favoritesGrid .anime-card) .favorite-btn');
+        
+        favoriteBtns.forEach(btn => {
+            const card = btn.closest('.anime-card');
+            const title = card.getAttribute('data-title');
+            
+            if (favorites.includes(title)) {
+                btn.classList.add('active');
+            }
+
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                this.classList.toggle('active');
+                
+                if (this.classList.contains('active')) {
+                    if (!favorites.includes(title)) favorites.push(title);
+                    createHearts(e);
+                } else {
+                    favorites = favorites.filter(f => f !== title);
+                }
+                localStorage.setItem('animeFavorites', JSON.stringify(favorites));
+                updateFavCount();
+                
+                // Если сейчас открыто "Избранное", обновляем список
+                if (currentFilter === 'favorites') {
+                    updateVisibility();
+                }
+            });
+        });
+
+        // Функция для создания вылетающих сердечек
+        function createHearts(e) {
+            const btnRect = e.currentTarget.getBoundingClientRect();
+            const centerX = btnRect.left + btnRect.width / 2;
+            const centerY = btnRect.top + btnRect.height / 2;
+            
+            for (let i = 0; i < 4; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-particle';
+                heart.textContent = '❤';
+                
+                const tx = (Math.random() - 0.5) * 60;
+                const ty = -Math.random() * 60 - 20;
+                
+                heart.style.setProperty('--tx', tx + 'px');
+                heart.style.setProperty('--ty', ty + 'px');
+                heart.style.left = centerX + 'px';
+                heart.style.top = centerY + 'px';
+                document.body.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 800);
+            }
+        }
+
+        // --- КНОПКА "НАВЕРХ" ---
+        if (scrollTopBtn) {
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 400) {
+                    scrollTopBtn.classList.add('show');
+                } else {
+                    scrollTopBtn.classList.remove('show');
+                }
+            });
+            scrollTopBtn.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
 
         // Инициализация
         updateVisibility();
