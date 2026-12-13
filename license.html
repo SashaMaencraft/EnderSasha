@@ -267,18 +267,13 @@
                 <h2>КРАТКОЕ РЕЗЮМЕ</h2>
                 <ul>
                     <li>Смотреть код: <span style="color:#4bb543;">✅ Да</span></li>
-                    <li>Учить HTML/CSS: <span style="color:#4bb543;">✅ Да</span></li>
-                    <li>Форкать для Pull Request'ов: <span style="color:#4bb543;">✅ Да</span></li>
-                    <li>Брать скрипты: <span style="color:#ff4444;">❌ НЕТ</span></li>
-                    <li>Использовать скрипты в своих проектах: <span style="color:#ff4444;">❌ НЕТ</span></li>
-                    <li>Модифицировать скрипты: <span style="color:#ff4444;">❌ НЕТ</span></li>
-                    <li>Коммерческое использование: <span style="color:#ff4444;">❌ НЕТ</span></li>
-                    <li>Распространять код: <span style="color:#ff4444;">❌ НЕТ</span></li>
+                    <li>Использовать скрипты в своих проектах: <span class="danger">❌ Нет</span></li>
+                    <li>Копировать дизайн: <span class="danger">❌ Нет</span></li>
+                    <li>Форкать для Pull Request: <span style="color:#4bb543;">✅ Да</span></li>
+                    <li>Цитировать с указанием автора: <span style="color:#4bb543;">✅ Да</span></li>
+                    <li>Коммерческое использование: <span class="danger">❌ Нет (только по договору)</span></li>
                 </ul>
-                <p style="margin-top: 24px; text-align: center; color: rgba(255,255,255,0.4); font-size: 0.85rem;">
-                    © 2026 ИП Александр Константинович (EnderSasha). Все права защищены.<br>
-                    🔒 Этот код защищён законом об авторском праве. Нарушение преследуется по закону.
-                </p>
+                <p>Дата последнего обновления: 13 августа 2026 г.</p>
             </div>
         </div>
     </main>
@@ -307,9 +302,12 @@
         const tabContents = document.querySelectorAll('.tab-content');
         tabBtns.forEach(function (btn) {
             btn.addEventListener('click', function () {
-                const tabId = btn.dataset.tab;
-                tabBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
-                tabContents.forEach(function (c) { c.classList.toggle('active', c.id === 'tab-' + tabId); });
+                const target = btn.getAttribute('data-tab');
+                tabBtns.forEach(function (b) { b.classList.remove('active'); });
+                tabContents.forEach(function (c) { c.classList.remove('active'); });
+                btn.classList.add('active');
+                const el = document.getElementById('tab-' + target);
+                if (el) el.classList.add('active');
             });
         });
         const revealItems = document.querySelectorAll('.reveal');
