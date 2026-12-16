@@ -85,6 +85,9 @@
         .coop-card ul li { font-size: 0.82rem; color: rgba(255,255,255,0.65); display: flex; align-items: flex-start; gap: 8px; }
         .coop-card ul li::before { content: '▹'; color: #ff4f9a; flex-shrink: 0; }
 
+        .coop-intro { font-size: 0.92rem; color: rgba(255,255,255,0.5); line-height: 1.6; max-width: 820px; margin: 0 0 24px; }
+        .coop-intro strong { color: #ffd166; }
+
         /* ============ ПАРТНЁРЫ / ОПУБЛИКОВАННЫЕ ============ */
         .partner-note { font-size: 0.88rem; color: rgba(255,255,255,0.45); line-height: 1.55; margin-bottom: 18px; max-width: 760px; }
         .partner-note strong { color: #ffd166; }
@@ -202,6 +205,7 @@
         <a href="donate.html">Донаты</a>
         <a href="blog.html">Блог</a>
         <a href="support.html">Поддержка</a>
+        <a href="max.html">MAX</a>
         <a href="cooperation.html" class="active">Сотрудничество</a>
         <a href="anime.html" class="anime-btn">
             <span class="anime-icon">🎌</span>
@@ -216,23 +220,26 @@
             <p>Мы открыты к партнёрству: реклама, интеграции, совместные проекты и медиа-поддержка. Расскажите о своей идее — обсудим условия.</p>
         </div>
 
-        <!-- ЧТО ПРЕДЛАГАЕМ -->
-        <h2 class="section-title"><span class="badge badge-pink">Форматы</span> Что мы предлагаем</h2>
+        <!-- ЧТО ПРЕДЛАГАЕМ ОТ САМОГО САЙТА -->
+        <h2 class="section-title"><span class="badge badge-pink">Форматы</span> Что мы предлагаем от Black Gradient Eye</h2>
+        <p class="coop-intro">
+            <strong>Black Gradient Eye</strong> — это сайт с собственной аудиторией и контентом. Мы сами размещаем рекламу, встраиваем интеграции, делаем совместные проекты и поддерживаем партнёров. Ниже — что именно предлагает наш сайт.
+        </p>
         <div class="coop-grid">
             <div class="coop-card reveal">
-                <div class="icon">📣</div>
-                <h3>Реклама на сайте</h3>
-                <p>Баннеры, нативные блоки и упоминания в статьях. Аудитория — любители аниме, игр и технологий.</p>
+                <div class="icon">🖼️</div>
+                <h3>Рекламные места на страницах</h3>
+                <p>Мы выделяем под рекламу конкретные страницы и блоки сайта — без ломки дизайна и с понятной статистикой.</p>
                 <ul>
                     <li>Баннеры 300×250 и 728×90</li>
-                    <li>Нативные интеграции</li>
+                    <li>Нативные блоки в статьях</li>
                     <li>Отчёт по показам и кликам</li>
                 </ul>
             </div>
             <div class="coop-card reveal">
-                <div class="icon">🔗</div>
-                <h3>Интеграции</h3>
-                <p>Встраивание вашего сервиса, API или виджета в наши страницы и проекты.</p>
+                <div class="icon">🧩</div>
+                <h3>Виджеты и сервисы на сайте</h3>
+                <p>Мы аккуратно встраиваем ваш сервис, API или виджет в наши страницы — в стиле сайта и без визуального шума.</p>
                 <ul>
                     <li>Виджеты и iframe</li>
                     <li>Партнёрские ссылки</li>
@@ -240,9 +247,9 @@
                 </ul>
             </div>
             <div class="coop-card reveal">
-                <div class="icon">🎬</div>
-                <h3>Совместные проекты</h3>
-                <p>Контент-коллаборации: обзоры, гайды, подборки, стримы и анонсы.</p>
+                <div class="icon">🎥</div>
+                <h3>Коллаборации в контенте</h3>
+                <p>Мы делаем обзоры, гайды и подборки вместе с партнёром — от идеи до публикации в блоге и соцсетях.</p>
                 <ul>
                     <li>Обзоры и рецензии</li>
                     <li>Тематические подборки</li>
@@ -250,9 +257,9 @@
                 </ul>
             </div>
             <div class="coop-card reveal">
-                <div class="icon">📰</div>
-                <h3>Медиа-партнёрство</h3>
-                <p>Информационная поддержка ваших релизов, событий и мероприятий.</p>
+                <div class="icon">📡</div>
+                <h3>Информационная поддержка</h3>
+                <p>Наш сайт рассказывает о ваших релизах, событиях и мероприятиях — в блоге, Telegram и VK.</p>
                 <ul>
                     <li>Публикации в блоге</li>
                     <li>Посты в Telegram/VK</li>
@@ -315,7 +322,6 @@
         (function() {
             'use strict';
 
-            // ---------- Бургер ----------
             var burger = document.getElementById('burger');
             var navMenu = document.getElementById('navMenu');
             if (burger && navMenu) {
@@ -331,7 +337,6 @@
                 });
             }
 
-            // ---------- Кнопка "наверх" ----------
             var scrollTopBtn = document.getElementById('scrollTopBtn');
             if (scrollTopBtn) {
                 window.addEventListener('scroll', function() {
@@ -343,7 +348,6 @@
                 });
             }
 
-            // ---------- Reveal ----------
             var revealEls = document.querySelectorAll('.reveal');
             if ('IntersectionObserver' in window) {
                 var io = new IntersectionObserver(function(entries) {
@@ -359,7 +363,6 @@
                 revealEls.forEach(function(el) { el.classList.add('visible'); });
             }
 
-            // ---------- Год ----------
             var yearEl = document.getElementById('year');
             if (yearEl) yearEl.textContent = new Date().getFullYear();
         })();
