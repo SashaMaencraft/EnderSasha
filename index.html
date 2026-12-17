@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#000000">
-<title>Black Gradient Eye</title>
-<link rel="icon" type="image/png" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>Black Gradient Eye</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root { --red-intensity: 0; }
@@ -25,9 +26,8 @@
         @keyframes float1 { to { transform: translate(120px, 100px) scale(1.2); } }
         @keyframes float2 { to { transform: translate(-100px, -80px) scale(1.3); } }
         @keyframes float3 { to { transform: translate(-140px, 120px) scale(0.9); } }
-        .topbar { position: fixed; top: 0; left: 0; width: 100%; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%); }
 
-        /* ===== ЛОГО С ГЕРБОМ ===== */
+        .topbar { position: fixed; top: 0; left: 0; width: 100%; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%); }
         .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
         .logo img { height: 42px; width: auto; display: block; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6)); transition: transform 0.3s ease; }
         .logo:hover img { transform: scale(1.06) rotate(-2deg); }
@@ -73,11 +73,105 @@
         @keyframes angryBlink { 0%, 90%, 100% { transform: scaleY(0.8); } 95% { transform: scaleY(0.1); } }
         .hero h1 { font-size: clamp(2rem, 6vw, 4.5rem); font-weight: 800; background: linear-gradient(180deg, #ffffff 0%, #555555 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px; letter-spacing: -1px; animation: fadeUp 1s ease-out; filter: drop-shadow(3px 6px 12px rgba(0, 0, 0, 0.9)); }
         .hero p { font-size: clamp(1rem, 2vw, 1.2rem); color: rgba(255,255,255,0.5); max-width: 600px; line-height: 1.6; animation: fadeUp 1s ease-out 0.2s both; font-weight: 300; text-shadow: 1px 2px 6px rgba(0, 0, 0, 0.9); }
-        .hero .cta { margin-top: 40px; padding: 16px 48px; background: linear-gradient(135deg, #2a2a2a, #0a0a0a); border: 1px solid rgba(255,255,255,0.15); border-radius: 50px; color: #fff; font-size: 1rem; font-weight: 600; letter-spacing: 2px; cursor: pointer; transition: all 0.3s; animation: fadeUp 1s ease-out 0.4s both; text-transform: uppercase; text-decoration: none; display: inline-block; text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.8); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), inset 0 2px 4px rgba(255, 255, 255, 0.1); }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 40px; }
+        .hero .cta { padding: 16px 48px; background: linear-gradient(135deg, #2a2a2a, #0a0a0a); border: 1px solid rgba(255,255,255,0.15); border-radius: 50px; color: #fff; font-size: 1rem; font-weight: 600; letter-spacing: 2px; cursor: pointer; transition: all 0.3s; animation: fadeUp 1s ease-out 0.4s both; text-transform: uppercase; text-decoration: none; display: inline-block; text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.8); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), inset 0 2px 4px rgba(255, 255, 255, 0.1); }
         .hero .cta:hover { transform: translateY(-3px) scale(1.05); border-color: rgba(255,255,255,0.4); box-shadow: 0 10px 40px rgba(255,255,255,0.1), 0 12px 30px rgba(0,0,0,0.8); }
+        .hero .cta.secondary { background: linear-gradient(135deg, #ff4f9a, #a855f7 55%, #4f9bff); border-color: rgba(255,255,255,0.35); box-shadow: 0 10px 30px rgba(255,79,154,0.35); }
+
+        .user-chip { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 8px 16px; border-radius: 50px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); font-size: 0.85rem; color: rgba(255,255,255,0.8); cursor: pointer; transition: all 0.25s; }
+        .user-chip:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.25); }
+        .user-chip b { color: #fff; }
+        .user-chip .demo-tag { font-size: 0.65rem; padding: 2px 6px; border-radius: 6px; background: rgba(255,179,71,0.15); border: 1px solid rgba(255,179,71,0.35); color: #ffb347; }
+
+        .auth-modal, .profile-modal { position: fixed; inset: 0; z-index: 1200; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+        .auth-modal.open, .profile-modal.open { display: flex; }
+        .auth-card, .profile-card { width: 100%; max-width: 400px; background: #000; border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 26px 24px 22px; box-shadow: 0 30px 80px rgba(0,0,0,0.95); position: relative; animation: cardIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+        .profile-card { max-width: 440px; max-height: 90vh; overflow-y: auto; }
+        @keyframes cardIn { from { opacity: 0; transform: translateY(20px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .auth-close { position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.12); background: rgba(20,20,20,0.8); color: #fff; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; }
+        .auth-close:hover { background: rgba(255,255,255,0.14); }
+
+        .auth-tabs { display: flex; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 4px; margin-bottom: 20px; }
+        .auth-tab { flex: 1; padding: 10px 12px; border-radius: 9px; border: none; background: transparent; color: rgba(255,255,255,0.55); font-family: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.25s; }
+        .auth-tab.active { background: rgba(255,255,255,0.12); color: #fff; }
+
+        .auth-title { text-align: center; font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; }
+        .auth-sub { text-align: center; font-size: 0.85rem; color: rgba(255,255,255,0.45); margin-bottom: 18px; }
+
+        .auth-form { display: flex; flex-direction: column; gap: 12px; }
+        .auth-field { position: relative; }
+        .auth-field input { width: 100%; padding: 13px 44px 13px 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; color: #fff; font-size: 0.95rem; font-family: inherit; outline: none; transition: all 0.25s; }
+        .auth-field input::placeholder { color: rgba(255,255,255,0.35); }
+        .auth-field input:focus { border-color: #ff4f9a; box-shadow: 0 0 0 3px rgba(255,79,154,0.18); background: rgba(255,255,255,0.06); }
+        .auth-eye { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: none; border: none; color: rgba(255,255,255,0.5); cursor: pointer; font-size: 1rem; border-radius: 8px; transition: all 0.25s; }
+        .auth-eye:hover { color: #fff; background: rgba(255,255,255,0.08); }
+        .auth-forgot { align-self: flex-end; font-size: 0.78rem; color: rgba(255,255,255,0.5); text-decoration: none; }
+        .auth-forgot:hover { color: #fff; text-decoration: underline; }
+
+        .auth-submit { width: 100%; padding: 14px; border: none; border-radius: 10px; background: linear-gradient(135deg, #ff4f9a, #a855f7 55%, #4f9bff); background-size: 200% 200%; animation: gradientMove 4s ease infinite; color: #fff; font-weight: 700; font-size: 0.98rem; font-family: inherit; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.3s ease; box-shadow: 0 10px 28px rgba(255,79,154,0.35); }
+        .auth-submit:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(255,79,154,0.5); }
+        .auth-submit:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+        @keyframes gradientMove { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        .auth-msg { min-height: 18px; font-size: 0.8rem; text-align: center; }
+        .auth-msg.ok { color: #4ade80; }
+        .auth-msg.err { color: #ff5f5f; }
+
+        .auth-divider { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.35); font-size: 0.75rem; margin: 16px 0 8px; }
+        .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.1); }
+
+        .auth-demo-note { text-align: center; font-size: 0.7rem; color: rgba(255,179,71,0.85); margin-bottom: 10px; }
+
+        .auth-socials { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+        .auth-social { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: #fff; text-decoration: none; font-size: 0.8rem; font-weight: 600; transition: all 0.25s; }
+        .auth-social:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.25); transform: translateY(-2px); }
+        .auth-social i { font-size: 1rem; }
+        .auth-social.google i { color: #ea4335; }
+        .auth-social.vk i { color: #4c75a3; }
+        .auth-social.tg i { color: #2e96d8; }
+        .auth-social .demo-badge { position: absolute; top: -7px; right: -4px; font-size: 0.55rem; font-weight: 800; letter-spacing: 0.5px; padding: 2px 5px; border-radius: 5px; background: #ffb347; color: #000; text-transform: uppercase; }
+
+        .auth-register-row { display: none; }
+        .auth-card[data-mode="register"] .auth-register-row { display: block; }
+        .auth-card[data-mode="register"] .auth-forgot { display: none; }
+
+        /* ===== ПРОФИЛЬ ===== */
+        .profile-header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 14px; }
+        .profile-avatar { position: relative; width: 84px; height: 84px; border-radius: 50%; background: linear-gradient(135deg, #ff4f9a, #a855f7 55%, #4f9bff); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; margin-bottom: 12px; box-shadow: 0 10px 30px rgba(255,79,154,0.35); overflow: hidden; }
+        .profile-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .avatar-edit { position: absolute; right: -4px; bottom: -4px; width: 30px; height: 30px; border-radius: 50%; border: 2px solid #000; background: #1c1c1c; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
+        .avatar-edit:hover { background: #333; }
+        .avatar-wrap { position: relative; }
+        .profile-name { font-size: 1.25rem; font-weight: 700; }
+        .profile-email { font-size: 0.85rem; color: rgba(255,255,255,0.45); margin-top: 2px; }
+        .profile-tabs { display: flex; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 4px; margin: 14px 0 16px; }
+        .profile-tab { flex: 1; padding: 9px 10px; border-radius: 9px; border: none; background: transparent; color: rgba(255,255,255,0.55); font-family: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.25s; }
+        .profile-tab.active { background: rgba(255,255,255,0.12); color: #fff; }
+        .profile-pane { display: none; }
+        .profile-pane.active { display: block; }
+        .profile-rows { display: flex; flex-direction: column; gap: 10px; }
+        .profile-row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; font-size: 0.85rem; }
+        .profile-row span:first-child { color: rgba(255,255,255,0.45); }
+        .profile-row span:last-child { color: #fff; font-weight: 600; text-align: right; }
+        .profile-row .demo-tag { font-size: 0.65rem; padding: 2px 6px; border-radius: 6px; background: rgba(255,179,71,0.15); border: 1px solid rgba(255,179,71,0.35); color: #ffb347; }
+
+        .profile-form { display: flex; flex-direction: column; gap: 10px; }
+        .profile-form label { font-size: 0.75rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.5px; }
+        .profile-form input { width: 100%; padding: 12px 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; color: #fff; font-size: 0.92rem; font-family: inherit; outline: none; transition: all 0.25s; }
+        .profile-form input:focus { border-color: #ff4f9a; box-shadow: 0 0 0 3px rgba(255,79,154,0.18); }
+        .profile-btn { width: 100%; padding: 12px; border: none; border-radius: 10px; background: linear-gradient(135deg, #ff4f9a, #a855f7 55%, #4f9bff); color: #fff; font-weight: 700; font-size: 0.9rem; font-family: inherit; cursor: pointer; transition: transform 0.2s, box-shadow 0.3s; box-shadow: 0 8px 22px rgba(255,79,154,0.3); }
+        .profile-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255,79,154,0.45); }
+        .profile-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        .profile-msg { min-height: 16px; font-size: 0.78rem; text-align: center; }
+        .profile-msg.ok { color: #4ade80; }
+        .profile-msg.err { color: #ff5f5f; }
+        .profile-logout { width: 100%; margin-top: 14px; padding: 13px; border: 1px solid rgba(255,95,95,0.4); border-radius: 10px; background: rgba(255,95,95,0.1); color: #ff8a8a; font-family: inherit; font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: all 0.25s; }
+        .profile-logout:hover { background: rgba(255,95,95,0.2); color: #fff; }
+
         .toast-notification { position: fixed; top: -100px; left: 50%; transform: translateX(-50%); background: rgba(180, 0, 0, 0.95); color: #fff; padding: 16px 32px; border-radius: 50px; box-shadow: 0 10px 30px rgba(255, 0, 0, 0.4); border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; gap: 12px; font-size: 1rem; font-weight: 500; z-index: 1000; transition: top 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55); white-space: nowrap; }
         .toast-notification.show { top: 90px; }
         .toast-notification i { font-size: 1.2rem; }
+
         .secret-toggle { position: absolute; bottom: 20px; right: 20px; font-size: 1.5rem; opacity: 0.1; cursor: pointer; transition: opacity 0.3s ease, transform 0.3s ease; user-select: none; z-index: 10; }
         .secret-toggle:hover { opacity: 0.6; transform: scale(1.1); }
         .secret-panel { position: fixed; bottom: 70px; right: 20px; width: 320px; background: rgba(13, 13, 13, 0.98); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; z-index: 10; opacity: 0; pointer-events: none; transform: translateY(10px); transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); box-shadow: 0 10px 40px rgba(0,0,0,0.8); }
@@ -95,6 +189,7 @@
         .site-footer a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.3s; }
         .site-footer a:hover { color: #fff; }
         @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
         @media (max-width: 768px) {
             .gradient-orb { display: none; }
             .dark-overlay { background: rgba(calc(50 * var(--red-intensity)), 0, 0, calc(0.6 + 0.2 * var(--red-intensity))); }
@@ -113,6 +208,9 @@
             .secret-toggle { bottom: 15px; right: 15px; }
             .toast-notification { width: 90%; white-space: normal; text-align: center; font-size: 0.9rem; padding: 12px 20px; }
             .toast-notification.show { top: 80px; }
+            .auth-card, .profile-card { padding: 20px 16px 18px; }
+            .auth-socials { grid-template-columns: 1fr 1fr 1fr; }
+            .auth-social { font-size: 0.72rem; padding: 10px 6px; }
         }
     </style>
 </head>
@@ -125,6 +223,7 @@
         <i>⚠️</i>
         <span>Пожалуйста, перейдите на любую другую страницу, чтобы вернуть обычный вид.</span>
     </div>
+
     <header class="topbar">
         <a href="index.html" class="logo" aria-label="Black Gradient Eye — на главную">
             <img src="logo.png" alt="Black Gradient Eye">
@@ -140,10 +239,12 @@
                 <li><a href="blog.html">Блог</a></li>
                 <li><a href="support.html">Поддержка</a></li>
                 <li><a href="max.html">MAX</a></li>
+                <li><a href="cooperation.html">Сотрудничество</a></li>
             </ul>
             <div class="burger" id="burger"><span></span><span></span><span></span></div>
         </div>
     </header>
+
     <nav class="nav-menu" id="navMenu">
         <a href="index.html">Главная</a>
         <a href="about.html">О нас</a>
@@ -160,6 +261,7 @@
             <span class="anime-heart">💖</span>
         </a>
     </nav>
+
     <div class="secret-panel" id="secretPanel">
         <div class="secret-title">👁️ Секреты этого сайта</div>
         <div class="secret-text"><strong>1. Ночной режим</strong><br>Если зайти на сайт с 3:00 до 3:59 по Москве, все кнопки в меню превратятся в забавные глазки, которые будут следить за тобой.</div>
@@ -167,20 +269,121 @@
         <div class="secret-text" style="margin-bottom: 0; font-size: 0.8rem; opacity: 0.8;"><a href="license.html" class="secret-link">📄 Лицензионное соглашение</a></div>
     </div>
     <div class="secret-toggle" id="secretToggle">👁️</div>
+
     <section class="hero">
         <div class="eye-container" id="eye">
             <div class="eye-white"><div class="iris" id="iris"><div class="highlight"></div></div></div>
         </div>
         <h1>Смотри в будущее</h1>
         <p>Глаз следит за курсором на ПК и реагирует на касания на телефоне.</p>
-        <a href="about.html" class="cta" id="mainCta">Начать</a>
+        <div class="hero-actions">
+            <a href="about.html" class="cta" id="mainCta">Начать</a>
+            <button type="button" class="cta secondary" id="openLogin">Войти</button>
+        </div>
+        <div class="user-chip" id="userChip" style="display:none;" title="Открыть профиль">
+            <span>👤 <b id="userChipName"></b></span>
+            <span class="demo-tag" id="userChipDemo" style="display:none;">Демо</span>
+        </div>
     </section>
+
+    <div class="auth-modal" id="authModal" aria-hidden="true">
+        <div class="auth-card" id="authCard" data-mode="login" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+            <button type="button" class="auth-close" id="closeAuth" aria-label="Закрыть">✕</button>
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" data-mode="login">Вход</button>
+                <button type="button" class="auth-tab" data-mode="register">Регистрация</button>
+            </div>
+            <h2 class="auth-title" id="authTitle">Вход в аккаунт</h2>
+            <p class="auth-sub" id="authSub">Войдите, чтобы продолжить</p>
+            <form class="auth-form" id="authForm" novalidate>
+                <div class="auth-field auth-register-row">
+                    <input type="text" id="authName" name="name" placeholder="Имя" autocomplete="name">
+                </div>
+                <div class="auth-field">
+                    <input type="email" id="authEmail" name="email" placeholder="Email" autocomplete="email">
+                </div>
+                <div class="auth-field">
+                    <input type="password" id="authPassword" name="password" placeholder="Пароль" autocomplete="current-password">
+                    <button type="button" class="auth-eye" id="togglePassword" aria-label="Показать пароль"><i class="fas fa-eye"></i></button>
+                </div>
+                <a href="#" class="auth-forgot" id="forgotPassword">Забыли пароль?</a>
+                <button type="submit" class="auth-submit" id="authSubmit">Войти</button>
+                <div class="auth-msg" id="authMsg"></div>
+            </form>
+            <div class="auth-divider">или</div>
+            <div class="auth-demo-note">Демо-вход через соцсети (без реальной авторизации)</div>
+            <div class="auth-socials">
+                <a href="#" class="auth-social google" data-provider="Google" title="Демо-вход Google"><i class="fab fa-google"></i> Google<span class="demo-badge">Демо</span></a>
+                <a href="#" class="auth-social vk" data-provider="VK" title="Демо-вход VK"><i class="fab fa-vk"></i> VK<span class="demo-badge">Демо</span></a>
+                <a href="#" class="auth-social tg" data-provider="Telegram" title="Демо-вход Telegram"><i class="fab fa-telegram"></i> TG<span class="demo-badge">Демо</span></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-modal" id="profileModal" aria-hidden="true">
+        <div class="profile-card" role="dialog" aria-modal="true" aria-labelledby="profileName">
+            <button type="button" class="auth-close" id="closeProfile" aria-label="Закрыть">✕</button>
+            <div class="profile-header">
+                <div class="avatar-wrap">
+                    <div class="profile-avatar" id="profileAvatar">?</div>
+                    <button type="button" class="avatar-edit" id="avatarEdit" title="Сменить аватар"><i class="fas fa-camera"></i></button>
+                    <input type="file" id="avatarInput" accept="image/*" style="display:none;">
+                </div>
+                <div class="profile-name" id="profileName">—</div>
+                <div class="profile-email" id="profileEmail">—</div>
+            </div>
+
+            <div class="profile-tabs">
+                <button type="button" class="profile-tab active" data-pane="info">Информация</button>
+                <button type="button" class="profile-tab" data-pane="edit">Редактировать</button>
+                <button type="button" class="profile-tab" data-pane="password">Пароль</button>
+            </div>
+
+            <div class="profile-pane active" id="pane-info">
+                <div class="profile-rows">
+                    <div class="profile-row"><span>Дата регистрации</span><span id="profileCreated">—</span></div>
+                    <div class="profile-row"><span>Тип входа</span><span id="profileProvider">Локальный</span></div>
+                    <div class="profile-row"><span>Входов выполнено</span><span id="profileLogins">0</span></div>
+                </div>
+            </div>
+
+            <div class="profile-pane" id="pane-edit">
+                <form class="profile-form" id="editForm" novalidate>
+                    <label for="editName">Имя</label>
+                    <input type="text" id="editName" placeholder="Ваше имя">
+                    <label for="editEmail">Email</label>
+                    <input type="email" id="editEmail" placeholder="Email">
+                    <button type="submit" class="profile-btn" id="editSubmit">Сохранить изменения</button>
+                    <div class="profile-msg" id="editMsg"></div>
+                </form>
+            </div>
+
+            <div class="profile-pane" id="pane-password">
+                <form class="profile-form" id="passForm" novalidate>
+                    <label for="oldPass">Текущий пароль</label>
+                    <input type="password" id="oldPass" placeholder="Текущий пароль" autocomplete="current-password">
+                    <label for="newPass">Новый пароль</label>
+                    <input type="password" id="newPass" placeholder="Минимум 4 символа" autocomplete="new-password">
+                    <label for="newPass2">Повторите новый пароль</label>
+                    <input type="password" id="newPass2" placeholder="Повторите пароль" autocomplete="new-password">
+                    <button type="submit" class="profile-btn" id="passSubmit">Сменить пароль</button>
+                    <div class="profile-msg" id="passMsg"></div>
+                </form>
+            </div>
+
+            <button type="button" class="profile-logout" id="profileLogout">Выйти из аккаунта</button>
+        </div>
+    </div>
+
     <footer class="site-footer">
         <p>&copy; 2026 Black Gradient Eye. Все права защищены. | <a href="license.html">Лицензия и условия использования</a></p>
     </footer>
+
     <script>
     (function () {
         'use strict';
+
+        // ---------- Бургер ----------
         const burger = document.getElementById('burger');
         const navMenu = document.getElementById('navMenu');
         if (burger && navMenu) {
@@ -192,12 +395,16 @@
             document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && navMenu.classList.contains('open')) { closeMenu(); burger.focus(); } });
             navMenu.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', function () { setTimeout(closeMenu, 50); }); });
         }
+
+        // ---------- Аниме-иконка ----------
         const animeBtn = document.querySelector('.anime-btn');
         if (animeBtn) {
             const icons = ['🎌', '🌸', '⛩️', '🍥', '🎴', '🐉', '✨', '💮'];
             const iconEl = animeBtn.querySelector('.anime-icon');
             if (iconEl) animeBtn.addEventListener('mouseenter', function () { iconEl.textContent = icons[Math.floor(Math.random() * icons.length)]; });
         }
+
+        // ---------- Глаз ----------
         const eye = document.getElementById('eye'), iris = document.getElementById('iris');
         if (eye && iris) {
             let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2, isTouching = false;
@@ -217,9 +424,17 @@
             }
             animateEye();
         }
-        const navLinks = document.querySelectorAll('.nav-links a'), navMenuLinks = document.querySelectorAll('.nav-menu a'), mainCta = document.getElementById('mainCta'), logo = document.querySelector('.logo'), redModeToast = document.getElementById('redModeToast');
-        const secretToggle = document.getElementById('secretToggle'), secretPanel = document.getElementById('secretPanel');
+
+        // ---------- Секреты / красный / ночной ----------
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const navMenuLinks = document.querySelectorAll('.nav-menu a');
+        const mainCta = document.getElementById('mainCta');
+        const logo = document.querySelector('.logo');
+        const redModeToast = document.getElementById('redModeToast');
+        const secretToggle = document.getElementById('secretToggle');
+        const secretPanel = document.getElementById('secretPanel');
         if (secretToggle && secretPanel) secretToggle.addEventListener('click', function () { secretPanel.classList.toggle('show'); });
+
         let isNightModeOn = false;
         function toggleNightMode() {
             isNightModeOn = !isNightModeOn;
@@ -227,28 +442,450 @@
                 logo.innerHTML = '<span class="eye-replacement glazik-move">👁️</span>';
                 navLinks.forEach(function (el) { el.innerHTML = '<span class="eye-replacement glazik-move" style="animation-delay: ' + Math.random() + 's;">👁️</span>'; });
                 navMenuLinks.forEach(function (el) { if (!el.classList.contains('anime-btn')) el.innerHTML = '<span class="eye-replacement glazik-move" style="animation-delay: ' + Math.random() + 's;">👁️</span>'; });
-                mainCta.innerHTML = '<span class="eye-replacement glazik-move">👁️</span>';
+                if (mainCta) mainCta.innerHTML = '<span class="eye-replacement glazik-move">👁️</span>';
             } else {
                 logo.innerHTML = '<img src="logo.png" alt="Black Gradient Eye"><span class="logo-text">EYE</span>';
-                const names = ["Главная", "О нас", "Проекты", "Контакты", "Донаты", "Блог", "Поддержка", "MAX"];
+                const names = ["Главная", "О нас", "Проекты", "Контакты", "Донаты", "Блог", "Поддержка", "MAX", "Сотрудничество"];
                 navLinks.forEach(function (el, i) { el.innerHTML = names[i]; });
                 let idx = 0;
                 navMenuLinks.forEach(function (el) { if (!el.classList.contains('anime-btn')) { el.innerHTML = names[idx] || ''; idx++; } });
-                mainCta.innerHTML = 'Начать';
+                if (mainCta) mainCta.innerHTML = 'Начать';
             }
         }
-        function checkNightTime() { const now = new Date(), mskHours = (now.getUTCHours() + 3) % 24; if (mskHours === 3 && !isNightModeOn) toggleNightMode(); }
-        const navEntries = performance.getEntriesByType("navigation"), isReload = navEntries.length > 0 && navEntries[0].type === "reload";
+        function checkNightTime() {
+            const now = new Date(), mskHours = (now.getUTCHours() + 3) % 24;
+            if (mskHours === 3 && !isNightModeOn) toggleNightMode();
+        }
+
+        const navEntries = performance.getEntriesByType("navigation");
+        const isReload = navEntries.length > 0 && navEntries[0].type === "reload";
         if (!isReload) sessionStorage.setItem('siteStartTime', Date.now());
         else if (!sessionStorage.getItem('siteStartTime')) sessionStorage.setItem('siteStartTime', Date.now());
+
         function checkStayTime() {
-            let startTime = parseInt(sessionStorage.getItem('siteStartTime')), elapsedSeconds = (Date.now() - startTime) / 1000;
+            let startTime = parseInt(sessionStorage.getItem('siteStartTime'));
+            let elapsedSeconds = (Date.now() - startTime) / 1000;
             let intensity = Math.min(1, elapsedSeconds / 30);
             document.documentElement.style.setProperty('--red-intensity', intensity);
-            if (intensity >= 1 && !document.body.classList.contains('red-mode')) { document.body.classList.add('red-mode'); redModeToast.classList.add('show'); }
+            if (intensity >= 1 && !document.body.classList.contains('red-mode')) {
+                document.body.classList.add('red-mode');
+                if (redModeToast) redModeToast.classList.add('show');
+            }
         }
         checkNightTime(); checkStayTime();
         setInterval(function () { checkNightTime(); checkStayTime(); }, 100);
+
+        // =========================================================
+        //  AUTH + PROFILE (localStorage)
+        // =========================================================
+        const USERS_KEY = 'bge_users_v1';
+        const SESSION_KEY = 'bge_session_v1';
+        const LOGINS_KEY = 'bge_logins_v1';
+
+        function loadUsers() {
+            try {
+                const raw = localStorage.getItem(USERS_KEY);
+                const arr = raw ? JSON.parse(raw) : [];
+                return Array.isArray(arr) ? arr : [];
+            } catch (e) { return []; }
+        }
+        function saveUsers(users) {
+            try { localStorage.setItem(USERS_KEY, JSON.stringify(users)); } catch (e) {}
+        }
+        function normEmail(e) { return (e || '').trim().toLowerCase(); }
+
+        async function hashPassword(password) {
+            try {
+                if (window.crypto && crypto.subtle && window.TextEncoder) {
+                    const data = new TextEncoder().encode('bge_salt_v1:' + password);
+                    const buf = await crypto.subtle.digest('SHA-256', data);
+                    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+                }
+            } catch (e) {}
+            let h = 0;
+            const s = 'bge_salt_v1:' + password;
+            for (let i = 0; i < s.length; i++) { h = ((h << 5) - h) + s.charCodeAt(i); h |= 0; }
+            return 'fallback_' + Math.abs(h).toString(16);
+        }
+
+        function getSession() {
+            try {
+                const raw = localStorage.getItem(SESSION_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) { return null; }
+        }
+        function setSession(session) {
+            try {
+                if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+                else localStorage.removeItem(SESSION_KEY);
+            } catch (e) {}
+        }
+
+        function bumpLoginCount(email) {
+            try {
+                const raw = localStorage.getItem(LOGINS_KEY);
+                const map = raw ? JSON.parse(raw) : {};
+                map[email] = (map[email] || 0) + 1;
+                localStorage.setItem(LOGINS_KEY, JSON.stringify(map));
+                return map[email];
+            } catch (e) { return 1; }
+        }
+        function getLoginCount(email) {
+            try {
+                const raw = localStorage.getItem(LOGINS_KEY);
+                const map = raw ? JSON.parse(raw) : {};
+                return map[email] || 0;
+            } catch (e) { return 0; }
+        }
+
+        // DOM
+        const authModal = document.getElementById('authModal');
+        const authCard = document.getElementById('authCard');
+        const authTitle = document.getElementById('authTitle');
+        const authSub = document.getElementById('authSub');
+        const authForm = document.getElementById('authForm');
+        const authName = document.getElementById('authName');
+        const authEmail = document.getElementById('authEmail');
+        const authPassword = document.getElementById('authPassword');
+        const authSubmit = document.getElementById('authSubmit');
+        const authMsg = document.getElementById('authMsg');
+        const togglePassword = document.getElementById('togglePassword');
+        const forgotPassword = document.getElementById('forgotPassword');
+        const openLogin = document.getElementById('openLogin');
+        const closeAuth = document.getElementById('closeAuth');
+        const authTabs = document.querySelectorAll('.auth-tab');
+        const socialBtns = document.querySelectorAll('.auth-social');
+
+        const userChip = document.getElementById('userChip');
+        const userChipName = document.getElementById('userChipName');
+        const userChipDemo = document.getElementById('userChipDemo');
+
+        const profileModal = document.getElementById('profileModal');
+        const closeProfile = document.getElementById('closeProfile');
+        const profileAvatar = document.getElementById('profileAvatar');
+        const profileName = document.getElementById('profileName');
+        const profileEmail = document.getElementById('profileEmail');
+        const profileCreated = document.getElementById('profileCreated');
+        const profileProvider = document.getElementById('profileProvider');
+        const profileLogins = document.getElementById('profileLogins');
+        const profileLogout = document.getElementById('profileLogout');
+
+        const profileTabs = document.querySelectorAll('.profile-tab');
+        const panes = {
+            info: document.getElementById('pane-info'),
+            edit: document.getElementById('pane-edit'),
+            password: document.getElementById('pane-password')
+        };
+
+        const editForm = document.getElementById('editForm');
+        const editName = document.getElementById('editName');
+        const editEmail = document.getElementById('editEmail');
+        const editMsg = document.getElementById('editMsg');
+        const passForm = document.getElementById('passForm');
+        const oldPass = document.getElementById('oldPass');
+        const newPass = document.getElementById('newPass');
+        const newPass2 = document.getElementById('newPass2');
+        const passMsg = document.getElementById('passMsg');
+
+        const avatarEdit = document.getElementById('avatarEdit');
+        const avatarInput = document.getElementById('avatarInput');
+
+        function setAuthMsg(text, type) {
+            authMsg.textContent = text || '';
+            authMsg.className = 'auth-msg' + (type ? ' ' + type : '');
+        }
+        function setEditMsg(text, type) {
+            editMsg.textContent = text || '';
+            editMsg.className = 'profile-msg' + (type ? ' ' + type : '');
+        }
+        function setPassMsg(text, type) {
+            passMsg.textContent = text || '';
+            passMsg.className = 'profile-msg' + (type ? ' ' + type : '');
+        }
+
+        function setAuthMode(mode) {
+            authCard.setAttribute('data-mode', mode);
+            authTabs.forEach(function (t) { t.classList.toggle('active', t.getAttribute('data-mode') === mode); });
+            if (mode === 'register') {
+                authTitle.textContent = 'Регистрация';
+                authSub.textContent = 'Создайте новый аккаунт';
+                authSubmit.textContent = 'Зарегистрироваться';
+                authPassword.setAttribute('autocomplete', 'new-password');
+            } else {
+                authTitle.textContent = 'Вход в аккаунт';
+                authSub.textContent = 'Войдите, чтобы продолжить';
+                authSubmit.textContent = 'Войти';
+                authPassword.setAttribute('autocomplete', 'current-password');
+            }
+            setAuthMsg('');
+        }
+
+        function openAuth(mode) {
+            authModal.classList.add('open');
+            authModal.setAttribute('aria-hidden', 'false');
+            setAuthMode(mode || 'login');
+            setTimeout(function () { if (authEmail) authEmail.focus(); }, 60);
+        }
+        function closeAuthModal() {
+            authModal.classList.remove('open');
+            authModal.setAttribute('aria-hidden', 'true');
+            setAuthMsg('');
+        }
+
+        function renderAvatar(session) {
+            profileAvatar.innerHTML = '';
+            if (session && session.avatar) {
+                const img = document.createElement('img');
+                img.src = session.avatar;
+                img.alt = 'Аватар';
+                profileAvatar.appendChild(img);
+            } else {
+                const name = (session && (session.name || session.email)) || '?';
+                profileAvatar.textContent = name.charAt(0).toUpperCase();
+            }
+        }
+
+        function applySessionToUI() {
+            const s = getSession();
+            if (s && (s.email || s.name)) {
+                userChip.style.display = 'inline-flex';
+                userChipName.textContent = s.name || s.email;
+                if (s.demo) userChipDemo.style.display = 'inline-block';
+                else userChipDemo.style.display = 'none';
+                if (openLogin) openLogin.style.display = 'none';
+            } else {
+                userChip.style.display = 'none';
+                if (openLogin) openLogin.style.display = '';
+            }
+        }
+
+        function openProfileModal() {
+            const s = getSession();
+            if (!s) return;
+            const name = s.name || s.email || 'Пользователь';
+            profileName.textContent = name;
+            profileEmail.textContent = s.email || '—';
+            profileCreated.textContent = s.createdAt ? new Date(s.createdAt).toLocaleString('ru-RU') : '—';
+            profileProvider.innerHTML = s.demo
+                ? (s.provider || 'Соцсеть') + ' <span class="demo-tag">Демо</span>'
+                : 'Локальный аккаунт';
+            profileLogins.textContent = getLoginCount(s.email || '');
+            renderAvatar(s);
+
+            editName.value = s.name || '';
+            editEmail.value = s.email || '';
+            setEditMsg(''); setPassMsg('');
+            oldPass.value = ''; newPass.value = ''; newPass2.value = '';
+
+            switchProfilePane('info');
+            profileModal.classList.add('open');
+            profileModal.setAttribute('aria-hidden', 'false');
+        }
+        function closeProfileModal() {
+            profileModal.classList.remove('open');
+            profileModal.setAttribute('aria-hidden', 'true');
+        }
+
+        function switchProfilePane(pane) {
+            profileTabs.forEach(function (t) { t.classList.toggle('active', t.getAttribute('data-pane') === pane); });
+            Object.keys(panes).forEach(function (k) { panes[k].classList.toggle('active', k === pane); });
+        }
+
+        if (openLogin) openLogin.addEventListener('click', function () { openAuth('login'); });
+        if (closeAuth) closeAuth.addEventListener('click', closeAuthModal);
+        if (authModal) authModal.addEventListener('click', function (e) { if (e.target === authModal) closeAuthModal(); });
+
+        if (userChip) userChip.addEventListener('click', openProfileModal);
+        if (closeProfile) closeProfile.addEventListener('click', closeProfileModal);
+        if (profileModal) profileModal.addEventListener('click', function (e) { if (e.target === profileModal) closeProfileModal(); });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                if (authModal && authModal.classList.contains('open')) closeAuthModal();
+                if (profileModal && profileModal.classList.contains('open')) closeProfileModal();
+            }
+        });
+
+        authTabs.forEach(function (tab) { tab.addEventListener('click', function () { setAuthMode(tab.getAttribute('data-mode')); }); });
+
+        profileTabs.forEach(function (tab) {
+            tab.addEventListener('click', function () { switchProfilePane(tab.getAttribute('data-pane')); });
+        });
+
+        if (togglePassword && authPassword) {
+            togglePassword.addEventListener('click', function () {
+                const isPass = authPassword.type === 'password';
+                authPassword.type = isPass ? 'text' : 'password';
+                togglePassword.innerHTML = isPass ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+            });
+        }
+
+        if (forgotPassword) {
+            forgotPassword.addEventListener('click', function (e) {
+                e.preventDefault();
+                setAuthMsg('Восстановление пароля в демо-режиме недоступно.', 'err');
+            });
+        }
+
+        socialBtns.forEach(function (btn) {
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                const provider = btn.getAttribute('data-provider') || 'Соцсеть';
+                const email = provider.toLowerCase() + '_demo@local.demo';
+                const name = provider + ' (демо)';
+                setSession({ name: name, email: email, provider: provider, demo: true, createdAt: Date.now() });
+                bumpLoginCount(email);
+                applySessionToUI();
+                closeAuthModal();
+            });
+        });
+
+        if (profileLogout) profileLogout.addEventListener('click', function () {
+            setSession(null);
+            applySessionToUI();
+            closeProfileModal();
+        });
+
+        // Аватар
+        if (avatarEdit && avatarInput) {
+            avatarEdit.addEventListener('click', function () { avatarInput.click(); });
+            avatarInput.addEventListener('change', function () {
+                const file = avatarInput.files && avatarInput.files[0];
+                if (!file) return;
+                if (file.size > 2 * 1024 * 1024) {
+                    alert('Файл слишком большой (макс. 2 МБ).');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function () {
+                    const s = getSession();
+                    if (!s) return;
+                    s.avatar = reader.result;
+                    setSession(s);
+                    // обновим в users (если локальный)
+                    const users = loadUsers();
+                    const u = users.find(x => x.email === normEmail(s.email));
+                    if (u) { u.avatar = reader.result; saveUsers(users); }
+                    renderAvatar(s);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Редактирование имени/email
+        if (editForm) {
+            editForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const s = getSession();
+                if (!s) return;
+                const newName = editName.value.trim();
+                const newEmail = normEmail(editEmail.value);
+                if (newName.length < 2) { setEditMsg('Имя минимум 2 символа.', 'err'); return; }
+                if (!newEmail || !newEmail.includes('@')) { setEditMsg('Введите корректный email.', 'err'); return; }
+
+                const users = loadUsers();
+                const oldEmail = normEmail(s.email);
+                if (newEmail !== oldEmail && users.some(u => u.email === newEmail)) {
+                    setEditMsg('Такой email уже занят.', 'err');
+                    return;
+                }
+                const u = users.find(x => x.email === oldEmail);
+                if (u) {
+                    u.name = newName;
+                    u.email = newEmail;
+                    saveUsers(users);
+                }
+                s.name = newName;
+                s.email = newEmail;
+                setSession(s);
+                profileName.textContent = newName;
+                profileEmail.textContent = newEmail;
+                userChipName.textContent = newName;
+                setEditMsg('Сохранено.', 'ok');
+            });
+        }
+
+        // Смена пароля
+        if (passForm) {
+            passForm.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                const s = getSession();
+                if (!s) return;
+                if (s.demo) { setPassMsg('Для демо-аккаунта пароль не используется.', 'err'); return; }
+
+                const oldVal = oldPass.value;
+                const newVal = newPass.value;
+                const newVal2 = newPass2.value;
+
+                if (newVal.length < 4) { setPassMsg('Новый пароль минимум 4 символа.', 'err'); return; }
+                if (newVal !== newVal2) { setPassMsg('Пароли не совпадают.', 'err'); return; }
+
+                const users = loadUsers();
+                const u = users.find(x => x.email === normEmail(s.email));
+                if (!u) { setPassMsg('Пользователь не найден.', 'err'); return; }
+
+                const oldHash = await hashPassword(oldVal);
+                if (u.passHash !== oldHash) { setPassMsg('Текущий пароль неверный.', 'err'); return; }
+
+                u.passHash = await hashPassword(newVal);
+                saveUsers(users);
+                oldPass.value = ''; newPass.value = ''; newPass2.value = '';
+                setPassMsg('Пароль успешно изменён.', 'ok');
+            });
+        }
+
+        // Регистрация / вход
+        if (authForm) {
+            authForm.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                const mode = authCard.getAttribute('data-mode');
+                const emailVal = normEmail(authEmail.value);
+                const passVal = (authPassword.value || '');
+                const nameVal = (authName.value || '').trim();
+
+                if (mode === 'register' && nameVal.length < 2) { setAuthMsg('Введите имя (минимум 2 символа).', 'err'); authName.focus(); return; }
+                if (!emailVal || !emailVal.includes('@')) { setAuthMsg('Введите корректный email.', 'err'); authEmail.focus(); return; }
+                if (passVal.length < 4) { setAuthMsg('Пароль должен быть не короче 4 символов.', 'err'); authPassword.focus(); return; }
+
+                setAuthMsg('');
+                authSubmit.disabled = true;
+                const original = authSubmit.textContent;
+                authSubmit.textContent = 'Загрузка...';
+
+                try {
+                    const users = loadUsers();
+                    const passHash = await hashPassword(passVal);
+
+                    if (mode === 'register') {
+                        const exists = users.some(u => u.email === emailVal);
+                        if (exists) { setAuthMsg('Пользователь с таким email уже зарегистрирован. Войдите.', 'err'); return; }
+                        users.push({ name: nameVal, email: emailVal, passHash: passHash, createdAt: Date.now() });
+                        saveUsers(users);
+                        setSession({ name: nameVal, email: emailVal, createdAt: Date.now(), demo: false });
+                        bumpLoginCount(emailVal);
+                        applySessionToUI();
+                        setAuthMsg('Регистрация выполнена. Вы вошли в аккаунт.', 'ok');
+                        setTimeout(closeAuthModal, 900);
+                    } else {
+                        const user = users.find(u => u.email === emailVal);
+                        if (!user) { setAuthMsg('Пользователь не найден. Сначала зарегистрируйтесь.', 'err'); return; }
+                        if (user.passHash !== passHash) { setAuthMsg('Неверный пароль.', 'err'); return; }
+                        setSession({ name: user.name, email: user.email, createdAt: user.createdAt, demo: false, avatar: user.avatar || null });
+                        bumpLoginCount(emailVal);
+                        applySessionToUI();
+                        setAuthMsg('Вход выполнен.', 'ok');
+                        setTimeout(closeAuthModal, 700);
+                    }
+                } catch (err) {
+                    setAuthMsg('Ошибка. Попробуйте ещё раз.', 'err');
+                } finally {
+                    authSubmit.disabled = false;
+                    authSubmit.textContent = original;
+                }
+            });
+        }
+
+        applySessionToUI();
     })();
     </script>
 </body>
