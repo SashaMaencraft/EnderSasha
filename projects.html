@@ -144,6 +144,24 @@
         .project-card:hover .go { gap: 10px; }
         .project-card .project-url { font-size: 0.72rem; color: rgba(255,255,255,0.35); word-break: break-all; }
 
+        /* ===== НЕАКТИВНАЯ КАРТОЧКА ===== */
+        .project-card.disabled {
+            cursor: not-allowed;
+            opacity: 0.55;
+            filter: grayscale(0.4);
+        }
+        .project-card.disabled:hover {
+            transform: none;
+            box-shadow: none;
+            border-color: rgba(255,255,255,0.08);
+        }
+        .project-card.disabled:hover::before { opacity: 0; }
+        .project-card.disabled .go {
+            color: rgba(255,255,255,0.35);
+            gap: 6px;
+        }
+        .project-card.disabled:hover .go { gap: 6px; }
+
         .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
         .reveal.visible { opacity: 1; transform: translateY(0); }
         .site-footer { position: relative; z-index: 1; text-align: center; padding: 40px 20px; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 40px; }
@@ -224,14 +242,15 @@
                 <span class="go">Открыть →</span>
             </a>
 
-            <a href="https://sashamaencraft.github.io/Wi-Fi-/" target="_blank" rel="noopener" class="project-card reveal">
+            <!-- Wi-Fi: ссылка отключена -->
+            <div class="project-card disabled reveal" aria-disabled="true" title="Проект засекречен и недоступен">
                 <span class="ico">📡</span>
                 <span class="project-tag secret">Засекречено</span>
                 <h3>Wi-Fi</h3>
                 <p>Засекреченный проект. Доступ ограничен, содержимое не раскрывается.</p>
                 <span class="project-url">sashamaencraft.github.io/Wi-Fi-</span>
-                <span class="go">Открыть →</span>
-            </a>
+                <span class="go">Недоступно</span>
+            </div>
 
             <a href="https://sashamaencraft.github.io/Chernovik/" target="_blank" rel="noopener" class="project-card reveal">
                 <span class="ico">📝</span>
