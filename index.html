@@ -10,19 +10,17 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        :root { --red-intensity: 0; }
         body {
             font-family: 'Segoe UI', system-ui, sans-serif;
-            background: rgb(calc(26 * var(--red-intensity)), 0, 0);
+            background: #000;
             min-height: 100vh; overflow-x: hidden; color: #fff;
-            transition: background 1s ease, color 1s ease;
             -webkit-tap-highlight-color: transparent;
         }
-        .dark-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(calc(50 * var(--red-intensity)), 0, 0, calc(0.4 + 0.2 * var(--red-intensity))); pointer-events: none; z-index: 0; transition: background 1s ease; }
-        .gradient-orb { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0; transition: background 1s ease, opacity 0.5s; }
-        .orb1 { width: 500px; height: 500px; background: radial-gradient(circle, rgb(calc(42 + 200 * var(--red-intensity)), 42, 42) 0%, rgb(calc(10 + 60 * var(--red-intensity)), 0, 0) 70%); top: -150px; left: -150px; animation: float1 18s infinite alternate; opacity: 0.9; }
-        .orb2 { width: 450px; height: 450px; background: radial-gradient(circle, rgb(calc(58 + 150 * var(--red-intensity)), 58, 58) 0%, rgb(calc(13 + 40 * var(--red-intensity)), 0, 0) 70%); bottom: -150px; right: -100px; animation: float2 22s infinite alternate; opacity: 0.8; }
-        .orb3 { width: 400px; height: 400px; background: radial-gradient(circle, rgb(calc(31 + 100 * var(--red-intensity)), 31, 31) 0%, rgb(calc(0 + 20 * var(--red-intensity)), 0, 0) 70%); top: 40%; left: 60%; animation: float3 20s infinite alternate; opacity: 0.7; }
+        .dark-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); pointer-events: none; z-index: 0; }
+        .gradient-orb { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0; }
+        .orb1 { width: 500px; height: 500px; background: radial-gradient(circle, #2a2a2a 0%, #0a0a0a 70%); top: -150px; left: -150px; animation: float1 18s infinite alternate; opacity: 0.9; }
+        .orb2 { width: 450px; height: 450px; background: radial-gradient(circle, #3a3a3a 0%, #0d0d0d 70%); bottom: -150px; right: -100px; animation: float2 22s infinite alternate; opacity: 0.8; }
+        .orb3 { width: 400px; height: 400px; background: radial-gradient(circle, #1f1f1f 0%, #000 70%); top: 40%; left: 60%; animation: float3 20s infinite alternate; opacity: 0.7; }
         @keyframes float1 { to { transform: translate(120px, 100px) scale(1.2); } }
         @keyframes float2 { to { transform: translate(-100px, -80px) scale(1.3); } }
         @keyframes float3 { to { transform: translate(-140px, 120px) scale(0.9); } }
@@ -37,7 +35,7 @@
         .nav-links { display: flex; gap: 30px; list-style: none; transition: opacity 0.3s; }
         .nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.95rem; font-weight: 400; letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s; position: relative; text-shadow: 1px 2px 4px rgba(0,0,0,0.9); }
         .nav-links a:hover { color: #fff; }
-        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 1px; background: #fff; transition: width 0.3s, background 1s ease; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 1px; background: #fff; transition: width 0.3s; }
         .nav-links a:hover::after { width: 100%; }
         .burger { width: 48px; height: 48px; background: rgba(20, 20, 20, 0.7); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; transition: all 0.3s ease; }
         .burger:hover { background: rgba(40, 40, 40, 0.9); transform: scale(1.05); border-color: rgba(255,255,255,0.25); }
@@ -61,16 +59,11 @@
         @media (prefers-reduced-motion: reduce) { .nav-menu .anime-btn, .nav-menu .anime-btn::before, .nav-menu .anime-btn .anime-icon, .nav-menu .anime-btn .anime-heart { animation: none; } }
 
         .hero { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 20px 40px; }
-        .eye-container { position: relative; width: 320px; height: 180px; display: flex; justify-content: center; align-items: center; margin-bottom: 50px; animation: blink 5s infinite; transition: all 1s ease; }
-        .eye-white { width: 100%; height: 100%; background: rgb(255, calc(255 - 50 * var(--red-intensity)), calc(255 - 50 * var(--red-intensity))); position: relative; overflow: hidden; box-shadow: 0 0 60px rgba(255, 255, 255, 0.1); clip-path: ellipse(50% 50% at 50% 50%); transition: all 1s ease; }
-        body.red-mode .eye-container { animation: angryBlink 4s infinite; }
-        body.red-mode .eye-white { background: #200000; box-shadow: inset 0 0 20px rgba(255,0,0,0.5); clip-path: polygon(0 20%, 100% 20%, 100% 80%, 0 80%); transform: rotate(-5deg) scaleY(0.8); }
-        .iris { width: 110px; height: 110px; background: #000; border-radius: 50%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); transition: transform 0.1s ease-out, box-shadow 1s ease, background 1s ease; display: flex; justify-content: center; align-items: center; will-change: transform; }
-        body.red-mode .iris { background: radial-gradient(circle, #ff0000, #500000); box-shadow: 0 0 30px #ff0000; width: 80px; height: 80px; }
-        .highlight { width: 45px; height: 45px; background: #fff; border-radius: 50%; position: absolute; top: 15%; left: 15%; transition: opacity 1s ease; }
-        body.red-mode .highlight { opacity: 0.2; }
+        .eye-container { position: relative; width: 320px; height: 180px; display: flex; justify-content: center; align-items: center; margin-bottom: 50px; animation: blink 5s infinite; }
+        .eye-white { width: 100%; height: 100%; background: #fff; position: relative; overflow: hidden; box-shadow: 0 0 60px rgba(255, 255, 255, 0.1); clip-path: ellipse(50% 50% at 50% 50%); }
+        .iris { width: 110px; height: 110px; background: #000; border-radius: 50%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); transition: transform 0.1s ease-out; display: flex; justify-content: center; align-items: center; will-change: transform; }
+        .highlight { width: 45px; height: 45px; background: #fff; border-radius: 50%; position: absolute; top: 15%; left: 15%; }
         @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.05); } }
-        @keyframes angryBlink { 0%, 90%, 100% { transform: scaleY(0.8); } 95% { transform: scaleY(0.1); } }
         .hero h1 { font-size: clamp(2rem, 6vw, 4.5rem); font-weight: 800; background: linear-gradient(180deg, #ffffff 0%, #555555 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px; letter-spacing: -1px; animation: fadeUp 1s ease-out; filter: drop-shadow(3px 6px 12px rgba(0, 0, 0, 0.9)); }
         .hero p { font-size: clamp(1rem, 2vw, 1.2rem); color: rgba(255,255,255,0.5); max-width: 600px; line-height: 1.6; animation: fadeUp 1s ease-out 0.2s both; font-weight: 300; text-shadow: 1px 2px 6px rgba(0, 0, 0, 0.9); }
         .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 40px; }
@@ -135,7 +128,6 @@
         .auth-card[data-mode="register"] .auth-register-row { display: block; }
         .auth-card[data-mode="register"] .auth-forgot { display: none; }
 
-        /* ===== ПРОФИЛЬ ===== */
         .profile-header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 14px; }
         .profile-avatar { position: relative; width: 84px; height: 84px; border-radius: 50%; background: linear-gradient(135deg, #ff4f9a, #a855f7 55%, #4f9bff); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; margin-bottom: 12px; box-shadow: 0 10px 30px rgba(255,79,154,0.35); overflow: hidden; }
         .profile-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -168,10 +160,6 @@
         .profile-logout { width: 100%; margin-top: 14px; padding: 13px; border: 1px solid rgba(255,95,95,0.4); border-radius: 10px; background: rgba(255,95,95,0.1); color: #ff8a8a; font-family: inherit; font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: all 0.25s; }
         .profile-logout:hover { background: rgba(255,95,95,0.2); color: #fff; }
 
-        .toast-notification { position: fixed; top: -100px; left: 50%; transform: translateX(-50%); background: rgba(180, 0, 0, 0.95); color: #fff; padding: 16px 32px; border-radius: 50px; box-shadow: 0 10px 30px rgba(255, 0, 0, 0.4); border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; gap: 12px; font-size: 1rem; font-weight: 500; z-index: 1000; transition: top 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55); white-space: nowrap; }
-        .toast-notification.show { top: 90px; }
-        .toast-notification i { font-size: 1.2rem; }
-
         .secret-toggle { position: absolute; bottom: 20px; right: 20px; font-size: 1.5rem; opacity: 0.1; cursor: pointer; transition: opacity 0.3s ease, transform 0.3s ease; user-select: none; z-index: 10; }
         .secret-toggle:hover { opacity: 0.6; transform: scale(1.1); }
         .secret-panel { position: fixed; bottom: 70px; right: 20px; width: 320px; background: rgba(13, 13, 13, 0.98); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; z-index: 10; opacity: 0; pointer-events: none; transform: translateY(10px); transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); box-shadow: 0 10px 40px rgba(0,0,0,0.8); }
@@ -192,7 +180,7 @@
 
         @media (max-width: 768px) {
             .gradient-orb { display: none; }
-            .dark-overlay { background: rgba(calc(50 * var(--red-intensity)), 0, 0, calc(0.6 + 0.2 * var(--red-intensity))); }
+            .dark-overlay { background: rgba(0, 0, 0, 0.6); }
             .nav-links { display: none; }
             .topbar { padding: 16px 20px; }
             .nav-menu { right: 20px; top: 80px; width: calc(100% - 40px); background: rgba(10, 10, 10, 0.98); }
@@ -206,8 +194,6 @@
             .hero .cta { box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
             .secret-panel { right: 10px; left: 10px; width: auto; bottom: 60px; }
             .secret-toggle { bottom: 15px; right: 15px; }
-            .toast-notification { width: 90%; white-space: normal; text-align: center; font-size: 0.9rem; padding: 12px 20px; }
-            .toast-notification.show { top: 80px; }
             .auth-card, .profile-card { padding: 20px 16px 18px; }
             .auth-socials { grid-template-columns: 1fr 1fr 1fr; }
             .auth-social { font-size: 0.72rem; padding: 10px 6px; }
@@ -219,10 +205,6 @@
     <div class="gradient-orb orb1"></div>
     <div class="gradient-orb orb2"></div>
     <div class="gradient-orb orb3"></div>
-    <div class="toast-notification" id="redModeToast">
-        <i>⚠️</i>
-        <span>Пожалуйста, перейдите на любую другую страницу, чтобы вернуть обычный вид.</span>
-    </div>
 
     <header class="topbar">
         <a href="index.html" class="logo" aria-label="Black Gradient Eye — на главную">
@@ -265,7 +247,6 @@
     <div class="secret-panel" id="secretPanel">
         <div class="secret-title">👁️ Секреты этого сайта</div>
         <div class="secret-text"><strong>1. Ночной режим</strong><br>Если зайти на сайт с 3:00 до 3:59 по Москве, все кнопки в меню превратятся в забавные глазки, которые будут следить за тобой.</div>
-        <div class="secret-text"><strong>2. Красный режим</strong><br>Если не уходить с главной страницы, сайт начнет медленно краснеть. Ровно через <strong>30 секунд</strong> он станет полностью багровым, а главный глаз превратится в злой месяц 🌙.</div>
         <div class="secret-text" style="margin-bottom: 0; font-size: 0.8rem; opacity: 0.8;"><a href="license.html" class="secret-link">📄 Лицензионное соглашение</a></div>
     </div>
     <div class="secret-toggle" id="secretToggle">👁️</div>
@@ -419,18 +400,17 @@
                 const angle = Math.atan2(dy, dx), distance = Math.min(Math.hypot(dx, dy), rect.width * 0.15);
                 posX += (Math.cos(angle) * distance - posX) * 0.15;
                 posY += (Math.sin(angle) * distance - posY) * 0.15;
-                if (!document.body.classList.contains('red-mode')) iris.style.transform = 'translate(calc(-50% + ' + posX + 'px), calc(-50% + ' + posY + 'px))';
+                iris.style.transform = 'translate(calc(-50% + ' + posX + 'px), calc(-50% + ' + posY + 'px))';
                 requestAnimationFrame(animateEye);
             }
             animateEye();
         }
 
-        // ---------- Секреты / красный / ночной ----------
+        // ---------- Секреты (только ночной режим) ----------
         const navLinks = document.querySelectorAll('.nav-links a');
         const navMenuLinks = document.querySelectorAll('.nav-menu a');
         const mainCta = document.getElementById('mainCta');
         const logo = document.querySelector('.logo');
-        const redModeToast = document.getElementById('redModeToast');
         const secretToggle = document.getElementById('secretToggle');
         const secretPanel = document.getElementById('secretPanel');
         if (secretToggle && secretPanel) secretToggle.addEventListener('click', function () { secretPanel.classList.toggle('show'); });
@@ -456,24 +436,8 @@
             const now = new Date(), mskHours = (now.getUTCHours() + 3) % 24;
             if (mskHours === 3 && !isNightModeOn) toggleNightMode();
         }
-
-        const navEntries = performance.getEntriesByType("navigation");
-        const isReload = navEntries.length > 0 && navEntries[0].type === "reload";
-        if (!isReload) sessionStorage.setItem('siteStartTime', Date.now());
-        else if (!sessionStorage.getItem('siteStartTime')) sessionStorage.setItem('siteStartTime', Date.now());
-
-        function checkStayTime() {
-            let startTime = parseInt(sessionStorage.getItem('siteStartTime'));
-            let elapsedSeconds = (Date.now() - startTime) / 1000;
-            let intensity = Math.min(1, elapsedSeconds / 30);
-            document.documentElement.style.setProperty('--red-intensity', intensity);
-            if (intensity >= 1 && !document.body.classList.contains('red-mode')) {
-                document.body.classList.add('red-mode');
-                if (redModeToast) redModeToast.classList.add('show');
-            }
-        }
-        checkNightTime(); checkStayTime();
-        setInterval(function () { checkNightTime(); checkStayTime(); }, 100);
+        checkNightTime();
+        setInterval(checkNightTime, 100);
 
         // =========================================================
         //  AUTH + PROFILE (localStorage)
@@ -538,7 +502,6 @@
             } catch (e) { return 0; }
         }
 
-        // DOM
         const authModal = document.getElementById('authModal');
         const authCard = document.getElementById('authCard');
         const authTitle = document.getElementById('authTitle');
@@ -746,7 +709,6 @@
             closeProfileModal();
         });
 
-        // Аватар
         if (avatarEdit && avatarInput) {
             avatarEdit.addEventListener('click', function () { avatarInput.click(); });
             avatarInput.addEventListener('change', function () {
@@ -762,7 +724,6 @@
                     if (!s) return;
                     s.avatar = reader.result;
                     setSession(s);
-                    // обновим в users (если локальный)
                     const users = loadUsers();
                     const u = users.find(x => x.email === normEmail(s.email));
                     if (u) { u.avatar = reader.result; saveUsers(users); }
@@ -772,7 +733,6 @@
             });
         }
 
-        // Редактирование имени/email
         if (editForm) {
             editForm.addEventListener('submit', function (e) {
                 e.preventDefault();
@@ -805,7 +765,6 @@
             });
         }
 
-        // Смена пароля
         if (passForm) {
             passForm.addEventListener('submit', async function (e) {
                 e.preventDefault();
@@ -834,7 +793,6 @@
             });
         }
 
-        // Регистрация / вход
         if (authForm) {
             authForm.addEventListener('submit', async function (e) {
                 e.preventDefault();
