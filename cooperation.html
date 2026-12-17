@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
-    <title>Сотрудничество — Black Gradient Eye</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<title>Сотрудничество -Black Gradient Eye</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -14,8 +16,6 @@
             -webkit-tap-highlight-color: transparent;
             -webkit-font-smoothing: antialiased;
         }
-
-        /* ============ ФОН ============ */
         .dark-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); pointer-events: none; z-index: 0; }
         .gradient-orb { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0; }
         .orb1 { width: 500px; height: 500px; background: radial-gradient(circle, #2a2a2a 0%, #0a0a0a 70%); top: -150px; left: -150px; animation: float1 18s infinite alternate; opacity: 0.9; }
@@ -24,10 +24,14 @@
         @keyframes float1 { to { transform: translate(120px, 100px) scale(1.2); } }
         @keyframes float2 { to { transform: translate(-100px, -80px) scale(1.3); } }
         @keyframes float3 { to { transform: translate(-140px, 120px) scale(0.9); } }
-
-        /* ============ ШАПКА ============ */
         .topbar { position: fixed; top: 0; left: 0; width: 100%; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%); }
-        .logo { font-size: 1.3rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; background: linear-gradient(135deg, #fff 0%, #888 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+
+        /* ===== ЛОГО С ГЕРБОМ ===== */
+        .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+        .logo img { height: 42px; width: auto; display: block; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6)); transition: transform 0.3s ease; }
+        .logo:hover img { transform: scale(1.06) rotate(-2deg); }
+        .logo .logo-text { font-size: 1.1rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; background: linear-gradient(135deg, #fff 0%, #888 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
         .nav-desktop { display: flex; align-items: center; gap: 30px; }
         .nav-links { display: flex; gap: 30px; list-style: none; }
         .nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.95rem; font-weight: 400; letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s; position: relative; }
@@ -54,13 +58,10 @@
         @keyframes animeBounce { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-4px) rotate(8deg); } }
         @keyframes animePulse { 0%, 100% { transform: translateY(-50%) scale(1); opacity: 0.7; } 50% { transform: translateY(-50%) scale(1.35); opacity: 1; } }
 
-        /* ============ КОНТЕНТ ============ */
         .coop-page { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 140px 24px 100px; }
-
         .page-head { text-align: center; margin-bottom: 56px; animation: fadeUp 1s ease-out; }
         .page-head h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; background: linear-gradient(180deg, #fff 0%, #555 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -1px; margin-bottom: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
         .page-head p { color: rgba(255,255,255,0.5); font-size: 1.1rem; font-weight: 300; line-height: 1.6; max-width: 720px; margin: 0 auto; }
-
         .beta-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.7rem; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; padding: 7px 16px; border-radius: 50px; color: #000; background: linear-gradient(135deg, #ffd166 0%, #ff9f43 50%, #ff5fa8 100%); background-size: 200% 200%; animation: betaShimmer 3s ease infinite; box-shadow: 0 0 16px rgba(255, 159, 67, 0.6), 0 0 32px rgba(255, 95, 168, 0.35); border: 1px solid rgba(255,255,255,0.4); -webkit-text-fill-color: #000; vertical-align: middle; position: relative; top: -6px; }
         .beta-badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #000; animation: betaDot 1.2s ease-in-out infinite; flex-shrink: 0; }
         @keyframes betaShimmer { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
@@ -72,7 +73,9 @@
         .badge-blue { background: rgba(79,155,255,0.15); color: #4f9bff; border: 1px solid rgba(79,155,255,0.3); }
         .badge-green { background: rgba(74,222,128,0.15); color: #4ade80; border: 1px solid rgba(74,222,128,0.3); }
 
-        /* ============ КАРТОЧКИ ФОРМАТОВ ============ */
+        .coop-intro { font-size: 0.92rem; color: rgba(255,255,255,0.5); line-height: 1.6; max-width: 820px; margin: 0 0 24px; }
+        .coop-intro strong { color: #ffd166; }
+
         .coop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
         .coop-card { position: relative; background: linear-gradient(180deg, rgba(20,20,20,0.95) 0%, rgba(10,10,10,0.95) 100%); border: 1px solid rgba(255,255,255,0.07); border-radius: 22px; padding: 26px 24px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; isolation: isolate; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s ease, border-color 0.45s ease; }
         .coop-card::before { content: ''; position: absolute; inset: 0; border-radius: 22px; padding: 1.5px; background: linear-gradient(135deg, rgba(255,79,154,0.35), rgba(168,85,247,0.25), rgba(79,155,255,0.35)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0.7; transition: opacity 0.45s ease; pointer-events: none; z-index: 3; }
@@ -85,10 +88,6 @@
         .coop-card ul li { font-size: 0.82rem; color: rgba(255,255,255,0.65); display: flex; align-items: flex-start; gap: 8px; }
         .coop-card ul li::before { content: '▹'; color: #ff4f9a; flex-shrink: 0; }
 
-        .coop-intro { font-size: 0.92rem; color: rgba(255,255,255,0.5); line-height: 1.6; max-width: 820px; margin: 0 0 24px; }
-        .coop-intro strong { color: #ffd166; }
-
-        /* ============ ПАРТНЁРЫ / ОПУБЛИКОВАННЫЕ ============ */
         .partner-note { font-size: 0.88rem; color: rgba(255,255,255,0.45); line-height: 1.55; margin-bottom: 18px; max-width: 760px; }
         .partner-note strong { color: #ffd166; }
         .partner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
@@ -101,7 +100,6 @@
         .partner-card .p-arrow { margin-left: auto; font-size: 1.1rem; color: #ff4f9a; flex-shrink: 0; transition: transform 0.3s ease; }
         .partner-card:hover .p-arrow { transform: translateX(4px); }
 
-        /* ============ КОНТАКТЫ ============ */
         .contacts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
         .contact-card { display: flex; align-items: center; gap: 14px; padding: 18px 20px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; text-decoration: none; color: #fff; transition: all 0.3s; }
         .contact-card:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,79,154,0.35); transform: translateY(-3px); }
@@ -123,7 +121,6 @@
         .scroll-top-btn:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 15px 40px rgba(255, 79, 154, 0.6); }
         .scroll-top-btn svg { width: 24px; height: 24px; }
 
-        /* ============ MOBILE ============ */
         @media (max-width: 768px) {
             .gradient-orb { display: none; }
             .dark-overlay { background: rgba(0, 0, 0, 0.6); }
@@ -135,42 +132,33 @@
             .nav-menu .anime-btn { padding: 14px 16px; animation: none; box-shadow: 0 0 10px rgba(255,79,154,0.4); }
             .nav-menu .anime-btn::before { animation: none; display: none; }
             .nav-menu .anime-btn .anime-icon, .nav-menu .anime-btn .anime-heart { animation: none; }
-
+            .logo img { height: 34px; }
+            .logo .logo-text { display: none; }
             .coop-page { padding: 100px 14px 60px; }
             .page-head { margin-bottom: 32px; }
             .page-head h1 { font-size: 1.8rem; gap: 8px; line-height: 1.25; }
             .page-head p { font-size: 0.92rem; }
             .beta-badge { font-size: 0.58rem; padding: 5px 10px; top: 0; animation: none; box-shadow: 0 0 8px rgba(255,159,67,0.4); }
             .beta-badge::before { animation: none; opacity: 1; }
-
             .section-title { font-size: 1.2rem; margin: 32px 0 18px; padding-bottom: 10px; gap: 8px; }
             .section-title .badge { font-size: 0.65rem; padding: 4px 10px; letter-spacing: 1px; }
-
             .coop-grid { grid-template-columns: 1fr; gap: 14px; }
             .coop-card { border-radius: 18px; padding: 20px 18px; }
             .coop-card:hover { transform: none; }
-
             .partner-grid { grid-template-columns: 1fr; gap: 14px; }
             .partner-card { padding: 16px 18px; border-radius: 16px; }
             .partner-card:hover { transform: none; }
             .partner-card .p-ico { width: 46px; height: 46px; font-size: 1.4rem; border-radius: 12px; }
-
             .contacts-grid { grid-template-columns: 1fr; }
             .contact-card:hover { transform: none; }
-
             .reveal { transition: opacity 0.35s ease; transform: none; }
             .reveal:not(.visible) { opacity: 0; }
             .reveal.visible { opacity: 1; }
-
             .site-footer { padding: 28px 16px; margin-top: 24px; }
             .site-footer p { font-size: 0.78rem; }
-
             .scroll-top-btn { bottom: 20px; right: 20px; width: 44px; height: 44px; }
         }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-        }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
     </style>
 </head>
 <body>
@@ -178,9 +166,11 @@
     <div class="gradient-orb orb1"></div>
     <div class="gradient-orb orb2"></div>
     <div class="gradient-orb orb3"></div>
-
     <header class="topbar">
-        <a href="index.html" class="logo">EYE</a>
+        <a href="index.html" class="logo" aria-label="Black Gradient Eye — на главную">
+            <img src="logo.png" alt="Black Gradient Eye">
+            <span class="logo-text">EYE</span>
+        </a>
         <div class="nav-desktop">
             <ul class="nav-links">
                 <li><a href="index.html">Главная</a></li>
@@ -196,7 +186,6 @@
             <div class="burger" id="burger"><span></span><span></span><span></span></div>
         </div>
     </header>
-
     <nav class="nav-menu" id="navMenu">
         <a href="index.html">Главная</a>
         <a href="about.html">О нас</a>
@@ -213,14 +202,11 @@
             <span class="anime-heart">💖</span>
         </a>
     </nav>
-
     <main class="coop-page">
         <div class="page-head">
             <h1>🤝 Сотрудничество <span class="beta-badge">Beta</span></h1>
             <p>Мы открыты к партнёрству: реклама, интеграции, совместные проекты и медиа-поддержка. Расскажите о своей идее — обсудим условия.</p>
         </div>
-
-        <!-- ЧТО ПРЕДЛАГАЕМ ОТ САМОГО САЙТА -->
         <h2 class="section-title"><span class="badge badge-pink">Форматы</span> Что мы предлагаем от Black Gradient Eye</h2>
         <p class="coop-intro">
             <strong>Black Gradient Eye</strong> — это сайт с собственной аудиторией и контентом. Мы сами размещаем рекламу, встраиваем интеграции, делаем совместные проекты и поддерживаем партнёров. Ниже — что именно предлагает наш сайт.
@@ -267,8 +253,6 @@
                 </ul>
             </div>
         </div>
-
-        <!-- ПАРТНЁРЫ / ОПУБЛИКОВАННЫЕ -->
         <h2 class="section-title"><span class="badge badge-blue">Размещения</span> Студии и тайтлы</h2>
         <p class="partner-note">
             <strong>Мы с ними не сотрудничаем</strong> — эти материалы просто опубликованы на нашем сайте и доступны для просмотра. Ссылки ведут на внешние ресурсы.
@@ -285,14 +269,12 @@
             <a href="https://www.aniliberty.top/anime/releases/tensei-shitara-ken-deshita-2nd-season" target="_blank" rel="noopener" class="partner-card reveal">
                 <span class="p-ico">🗡️</span>
                 <span class="p-body">
-                    <strong>О моём перерождении в меч (2 сезон)</strong>
-                    <span>Тайтл на AniLiberty — опубликован на сайте</span>
+                    <strong>aniliberty</strong>
+                    <span>Тайтл — опубликован на сайте</span>
                 </span>
                 <span class="p-arrow">→</span>
             </a>
         </div>
-
-        <!-- КОНТАКТЫ -->
         <h2 class="section-title"><span class="badge badge-green">Контакты</span> Связаться напрямую</h2>
         <div class="contacts-grid">
             <a href="https://t.me/HeadSupportbot" target="_blank" rel="noopener" class="contact-card reveal">
@@ -309,19 +291,15 @@
             </a>
         </div>
     </main>
-
     <footer class="site-footer">
         <p>© <span id="year"></span> Black Gradient Eye — <a href="index.html">На главную</a></p>
     </footer>
-
     <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Наверх">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
     </button>
-
     <script>
         (function() {
             'use strict';
-
             var burger = document.getElementById('burger');
             var navMenu = document.getElementById('navMenu');
             if (burger && navMenu) {
@@ -336,7 +314,6 @@
                     }
                 });
             }
-
             var scrollTopBtn = document.getElementById('scrollTopBtn');
             if (scrollTopBtn) {
                 window.addEventListener('scroll', function() {
@@ -347,7 +324,6 @@
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                 });
             }
-
             var revealEls = document.querySelectorAll('.reveal');
             if ('IntersectionObserver' in window) {
                 var io = new IntersectionObserver(function(entries) {
@@ -362,7 +338,6 @@
             } else {
                 revealEls.forEach(function(el) { el.classList.add('visible'); });
             }
-
             var yearEl = document.getElementById('year');
             if (yearEl) yearEl.textContent = new Date().getFullYear();
         })();

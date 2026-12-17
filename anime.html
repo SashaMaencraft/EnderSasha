@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
-    <title>Мои любимые аниме (Beta) — Black Gradient Eye</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<title>Мои любимые аниме (Beta) — Black Gradient Eye<</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -25,7 +27,13 @@
         @keyframes float3 { to { transform: translate(-140px, 120px) scale(0.9); } }
 
         .topbar { position: fixed; top: 0; left: 0; width: 100%; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%); }
-        .logo { font-size: 1.3rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; background: linear-gradient(135deg, #fff 0%, #888 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+
+        /* ===== ЛОГО С ГЕРБОМ ===== */
+        .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+        .logo img { height: 42px; width: auto; display: block; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6)); transition: transform 0.3s ease; }
+        .logo:hover img { transform: scale(1.06) rotate(-2deg); }
+        .logo .logo-text { font-size: 1.1rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; background: linear-gradient(135deg, #fff 0%, #888 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
         .nav-desktop { display: flex; align-items: center; gap: 30px; }
         .nav-links { display: flex; gap: 30px; list-style: none; }
         .nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.95rem; font-weight: 400; letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s; position: relative; }
@@ -68,12 +76,7 @@
         .beta-notice strong { color: #ffd166; }
         .beta-notice a { color: #ffd166; text-decoration: underline; }
 
-        .control-panel {
-            display: flex; flex-direction: column; gap: 16px; max-width: 900px; margin: 0 auto 48px;
-            background: rgba(20, 20, 20, 0.6); padding: 20px; border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-        }
+        .control-panel { display: flex; flex-direction: column; gap: 16px; max-width: 900px; margin: 0 auto 48px; background: rgba(20, 20, 20, 0.6); padding: 20px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
         .search-row { display: flex; gap: 12px; width: 100%; flex-wrap: wrap; }
         .search-input-wrapper { position: relative; flex: 1 1 250px; }
         .search-input { width: 100%; padding: 14px 20px 14px 48px; background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 50px; color: #fff; font-size: 1rem; outline: none; transition: all 0.3s; }
@@ -215,6 +218,8 @@
             .nav-menu .anime-btn { padding: 14px 16px; animation: none; box-shadow: 0 0 10px rgba(255,79,154,0.4); }
             .nav-menu .anime-btn::before { animation: none; display: none; }
             .nav-menu .anime-btn .anime-icon, .nav-menu .anime-btn .anime-heart { animation: none; }
+            .logo img { height: 34px; }
+            .logo .logo-text { display: none; }
 
             .anime-page { padding: 100px 14px 60px; }
             .page-head { margin-bottom: 24px; }
@@ -301,8 +306,12 @@
     <div class="gradient-orb orb1"></div>
     <div class="gradient-orb orb2"></div>
     <div class="gradient-orb orb3"></div>
+
     <header class="topbar">
-        <a href="index.html" class="logo">EYE</a>
+        <a href="index.html" class="logo" aria-label="Black Gradient Eye — на главную">
+            <img src="logo.png" alt="Black Gradient Eye">
+            <span class="logo-text">EYE</span>
+        </a>
         <div class="nav-desktop">
             <ul class="nav-links">
                 <li><a href="index.html">Главная</a></li>
@@ -313,10 +322,12 @@
                 <li><a href="blog.html">Блог</a></li>
                 <li><a href="support.html">Поддержка</a></li>
                 <li><a href="max.html">MAX</a></li>
+                <li><a href="cooperation.html">Сотрудничество</a></li>
             </ul>
             <div class="burger" id="burger"><span></span><span></span><span></span></div>
         </div>
     </header>
+
     <nav class="nav-menu" id="navMenu">
         <a href="index.html">Главная</a>
         <a href="about.html">О нас</a>
@@ -1048,7 +1059,6 @@
 
             var STORAGE_KEY = 'anime_favorites_v1';
 
-            // ---------- Утилиты ----------
             function loadFavorites() {
                 try {
                     var raw = localStorage.getItem(STORAGE_KEY);
@@ -1075,7 +1085,6 @@
                 syncFavoriteUI();
             }
 
-            // ---------- Синхронизация UI избранного ----------
             function syncFavoriteUI() {
                 document.querySelectorAll('.anime-card[data-id]').forEach(function(card) {
                     var id = card.getAttribute('data-id');
@@ -1125,7 +1134,6 @@
                 }
             }
 
-            // ---------- Делегирование кликов по сердечкам ----------
             document.addEventListener('click', function(e) {
                 var btn = e.target.closest('.favorite-btn');
                 if (!btn) return;
@@ -1159,7 +1167,6 @@
                 }
             });
 
-            // ---------- Поиск / сортировка / фильтры ----------
             var sections = [
                 { key: 'best', gridId: 'grid-best' },
                 { key: 'mid', gridId: 'grid-mid' },
@@ -1225,7 +1232,6 @@
                 }
             }
 
-            // ---------- Локальный поиск ----------
             document.querySelectorAll('.local-search').forEach(function(input) {
                 input.addEventListener('input', function() {
                     var targetId = input.getAttribute('data-target');
@@ -1253,7 +1259,6 @@
                 });
             });
 
-            // ---------- Бургер ----------
             var burger = document.getElementById('burger');
             var navMenu = document.getElementById('navMenu');
             if (burger && navMenu) {
@@ -1261,9 +1266,14 @@
                     burger.classList.toggle('open');
                     navMenu.classList.toggle('open');
                 });
+                document.addEventListener('click', function(e) {
+                    if (!navMenu.contains(e.target) && !burger.contains(e.target)) {
+                        navMenu.classList.remove('open');
+                        burger.classList.remove('open');
+                    }
+                });
             }
 
-            // ---------- Кнопка "наверх" ----------
             var scrollTopBtn = document.getElementById('scrollTopBtn');
             if (scrollTopBtn) {
                 window.addEventListener('scroll', function() {
@@ -1275,7 +1285,6 @@
                 });
             }
 
-            // ---------- Reveal ----------
             var revealEls = document.querySelectorAll('.reveal');
             if ('IntersectionObserver' in window) {
                 var io = new IntersectionObserver(function(entries) {
@@ -1291,13 +1300,12 @@
                 revealEls.forEach(function(el) { el.classList.add('visible'); });
             }
 
-            // ---------- Год ----------
             var yearEl = document.getElementById('year');
             if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-            // ---------- Старт ----------
             syncFavoriteUI();
             applyAll();
         })();
     </script>
 </body>
+</html>
