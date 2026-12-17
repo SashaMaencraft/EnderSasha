@@ -2,11 +2,11 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#000000">
-<title>Меня нет в MAX — Black Gradient Eye</title>
-<link rel="icon" type="image/png" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>Меня нет в MAX — Black Gradient Eye</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -17,7 +17,13 @@
         .orb2 { width: 350px; height: 350px; background: radial-gradient(circle, #3a3a3a 0%, #0d0d0d 70%); bottom: -150px; right: -100px; }
         .orb3 { width: 300px; height: 300px; background: radial-gradient(circle, #1f1f1f 0%, #000 70%); top: 40%; left: 60%; }
         .topbar { position: fixed; top: 0; left: 0; width: 100%; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%); }
-        .logo { font-size: 1.3rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; background: linear-gradient(135deg, #fff 0%, #888 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+
+        /* ===== ЛОГО С ГЕРБОМ ===== */
+        .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+        .logo img { height: 42px; width: auto; display: block; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6)); transition: transform 0.3s ease; }
+        .logo:hover img { transform: scale(1.06) rotate(-2deg); }
+        .logo .logo-text { font-size: 1.1rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; background: linear-gradient(135deg, #fff 0%, #888 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
         .nav-desktop { display: flex; align-items: center; gap: 30px; }
         .nav-links { display: flex; gap: 30px; list-style: none; }
         .nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.95rem; font-weight: 400; letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s; position: relative; }
@@ -146,6 +152,8 @@
             .button { width: 100%; justify-content: center; }
             .site-footer { flex-direction: column; gap: 12px; text-align: center; }
             .footer-contacts { flex-direction: column; gap: 8px; }
+            .logo img { height: 34px; }
+            .logo .logo-text { display: none; }
         }
     </style>
 </head>
@@ -155,7 +163,10 @@
     <div class="gradient-orb orb2"></div>
     <div class="gradient-orb orb3"></div>
     <header class="topbar">
-        <a href="index.html" class="logo">EYE</a>
+        <a href="index.html" class="logo" aria-label="Black Gradient Eye — на главную">
+            <img src="logo.png" alt="Black Gradient Eye">
+            <span class="logo-text">EYE</span>
+        </a>
         <div class="nav-desktop">
             <ul class="nav-links">
                 <li><a href="index.html">Главная</a></li>
