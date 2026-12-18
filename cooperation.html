@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#000000">
-<title>Сотрудничество -Black Gradient Eye</title>
-<link rel="icon" type="image/png" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>Сотрудничество — Black Gradient Eye</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -16,6 +16,7 @@
             -webkit-tap-highlight-color: transparent;
             -webkit-font-smoothing: antialiased;
         }
+
         .dark-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); pointer-events: none; z-index: 0; }
         .gradient-orb { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0; }
         .orb1 { width: 500px; height: 500px; background: radial-gradient(circle, #2a2a2a 0%, #0a0a0a 70%); top: -150px; left: -150px; animation: float1 18s infinite alternate; opacity: 0.9; }
@@ -24,9 +25,8 @@
         @keyframes float1 { to { transform: translate(120px, 100px) scale(1.2); } }
         @keyframes float2 { to { transform: translate(-100px, -80px) scale(1.3); } }
         @keyframes float3 { to { transform: translate(-140px, 120px) scale(0.9); } }
-        .topbar { position: fixed; top: 0; left: 0; width: 100%; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%); }
 
-        /* ===== ЛОГО С ГЕРБОМ ===== */
+        .topbar { position: fixed; top: 0; left: 0; width: 100%; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%); }
         .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
         .logo img { height: 42px; width: auto; display: block; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6)); transition: transform 0.3s ease; }
         .logo:hover img { transform: scale(1.06) rotate(-2deg); }
@@ -72,6 +72,7 @@
         .badge-pink { background: rgba(255,79,154,0.15); color: #ff4f9a; border: 1px solid rgba(255,79,154,0.3); }
         .badge-blue { background: rgba(79,155,255,0.15); color: #4f9bff; border: 1px solid rgba(79,155,255,0.3); }
         .badge-green { background: rgba(74,222,128,0.15); color: #4ade80; border: 1px solid rgba(74,222,128,0.3); }
+        .badge-ad { background: rgba(0,255,200,0.12); color: #00ffc8; border: 1px solid rgba(0,255,200,0.35); }
 
         .coop-intro { font-size: 0.92rem; color: rgba(255,255,255,0.5); line-height: 1.6; max-width: 820px; margin: 0 0 24px; }
         .coop-intro strong { color: #ffd166; }
@@ -87,6 +88,31 @@
         .coop-card ul { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
         .coop-card ul li { font-size: 0.82rem; color: rgba(255,255,255,0.65); display: flex; align-items: flex-start; gap: 8px; }
         .coop-card ul li::before { content: '▹'; color: #ff4f9a; flex-shrink: 0; }
+
+        /* ===== РЕКЛАМНАЯ КАРТОЧКА ===== */
+        .ad-card { cursor: pointer; border-color: rgba(0, 255, 200, 0.25); }
+        .ad-card::before { background: linear-gradient(135deg, rgba(0,255,200,0.5), rgba(0,160,255,0.35), rgba(120,255,140,0.45)); opacity: 0.9; }
+        .ad-card:hover { box-shadow: 0 30px 70px rgba(0, 255, 200, 0.18), 0 16px 40px rgba(0,0,0,0.7); border-color: rgba(0,255,200,0.45); }
+        .ad-card .icon { color: #00ffc8; }
+
+        .ad-btn { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 12px 18px; border-radius: 50px; border: 1px solid rgba(0,255,200,0.55); background: linear-gradient(135deg, #00ffc8 0%, #00d4ff 55%, #7dff8a 100%); background-size: 200% 200%; animation: adGradient 4s ease infinite; color: #001a16; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.5px; text-decoration: none; transition: transform 0.25s ease, box-shadow 0.3s ease; box-shadow: 0 10px 26px rgba(0,255,200,0.28); }
+        .ad-btn:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(0,255,200,0.45); }
+        .ad-btn:active { transform: translateY(-1px); }
+        @keyframes adGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        .ad-note { font-size: 0.75rem; color: rgba(0,255,200,0.8); text-align: center; margin-top: 4px; }
+
+        /* ===== МОДАЛКА РЕКЛАМЫ ===== */
+        .ad-modal { position: fixed; inset: 0; z-index: 1300; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,0.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+        .ad-modal.open { display: flex; }
+        .ad-modal-card { width: 100%; max-width: 440px; background: #050807; border: 1px solid rgba(0,255,200,0.3); border-radius: 18px; padding: 26px 24px 22px; box-shadow: 0 30px 80px rgba(0,0,0,0.95), 0 0 40px rgba(0,255,200,0.12); position: relative; animation: cardIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+        @keyframes cardIn { from { opacity: 0; transform: translateY(18px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .ad-modal-close { position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.12); background: rgba(20,20,20,0.8); color: #fff; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; }
+        .ad-modal-close:hover { background: rgba(255,255,255,0.14); }
+        .ad-modal-title { font-size: 1.3rem; font-weight: 800; color: #00ffc8; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+        .ad-modal-text { font-size: 0.92rem; color: rgba(255,255,255,0.7); line-height: 1.6; margin-bottom: 18px; }
+        .ad-modal-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 13px; border-radius: 12px; background: linear-gradient(135deg, #00ffc8, #00d4ff 55%, #7dff8a); color: #001a16; font-weight: 800; text-decoration: none; font-size: 0.92rem; box-shadow: 0 10px 26px rgba(0,255,200,0.28); transition: transform 0.2s ease; }
+        .ad-modal-link:hover { transform: translateY(-2px); }
 
         .partner-note { font-size: 0.88rem; color: rgba(255,255,255,0.45); line-height: 1.55; margin-bottom: 18px; max-width: 760px; }
         .partner-note strong { color: #ffd166; }
@@ -134,6 +160,7 @@
             .nav-menu .anime-btn .anime-icon, .nav-menu .anime-btn .anime-heart { animation: none; }
             .logo img { height: 34px; }
             .logo .logo-text { display: none; }
+
             .coop-page { padding: 100px 14px 60px; }
             .page-head { margin-bottom: 32px; }
             .page-head h1 { font-size: 1.8rem; gap: 8px; line-height: 1.25; }
@@ -166,6 +193,7 @@
     <div class="gradient-orb orb1"></div>
     <div class="gradient-orb orb2"></div>
     <div class="gradient-orb orb3"></div>
+
     <header class="topbar">
         <a href="index.html" class="logo" aria-label="Black Gradient Eye — на главную">
             <img src="logo.png" alt="Black Gradient Eye">
@@ -186,6 +214,7 @@
             <div class="burger" id="burger"><span></span><span></span><span></span></div>
         </div>
     </header>
+
     <nav class="nav-menu" id="navMenu">
         <a href="index.html">Главная</a>
         <a href="about.html">О нас</a>
@@ -202,11 +231,36 @@
             <span class="anime-heart">💖</span>
         </a>
     </nav>
+
     <main class="coop-page">
         <div class="page-head">
             <h1>🤝 Сотрудничество <span class="beta-badge">Beta</span></h1>
             <p>Мы открыты к партнёрству: реклама, интеграции, совместные проекты и медиа-поддержка. Расскажите о своей идее — обсудим условия.</p>
         </div>
+
+        <!-- РЕКЛАМА -->
+        <h2 class="section-title"><span class="badge badge-ad">Реклама</span> Партнёрские размещения</h2>
+        <p class="coop-intro">
+            Отдельная категория — <strong>рекламные размещения</strong>. Здесь публикуются партнёрские ссылки и промо-материалы. Нажмите на карточку, чтобы прочитать описание и перейти.
+        </p>
+        <div class="coop-grid">
+            <div class="coop-card ad-card reveal" id="adTurboCard" role="button" tabindex="0" aria-label="Реклама: Turbo VPN">
+                <div class="icon">⚡</div>
+                <h3>Turbo VPN</h3>
+                <p>Быстрый VPN для стабильного и безопасного подключения. Простая настройка, удобный интерфейс и доступ к сети без лишних сложностей.</p>
+                <ul>
+                    <li>Быстрое подключение</li>
+                    <li>Простая настройка</li>
+                    <li>Стабильная работа</li>
+                </ul>
+                <a href="https://turbo-vps.space/" target="_blank" rel="noopener" class="ad-btn" id="adTurboBtn">
+                    Перейти на Turbo VPN →
+                </a>
+                <div class="ad-note">Реклама • при клике на карточку — описание</div>
+            </div>
+        </div>
+
+        <!-- ЧТО ПРЕДЛАГАЕМ -->
         <h2 class="section-title"><span class="badge badge-pink">Форматы</span> Что мы предлагаем от Black Gradient Eye</h2>
         <p class="coop-intro">
             <strong>Black Gradient Eye</strong> — это сайт с собственной аудиторией и контентом. Мы сами размещаем рекламу, встраиваем интеграции, делаем совместные проекты и поддерживаем партнёров. Ниже — что именно предлагает наш сайт.
@@ -253,6 +307,8 @@
                 </ul>
             </div>
         </div>
+
+        <!-- ПАРТНЁРЫ / ОПУБЛИКОВАННЫЕ -->
         <h2 class="section-title"><span class="badge badge-blue">Размещения</span> Студии и тайтлы</h2>
         <p class="partner-note">
             <strong>Мы с ними не сотрудничаем</strong> — эти материалы просто опубликованы на нашем сайте и доступны для просмотра. Ссылки ведут на внешние ресурсы.
@@ -275,6 +331,8 @@
                 <span class="p-arrow">→</span>
             </a>
         </div>
+
+        <!-- КОНТАКТЫ -->
         <h2 class="section-title"><span class="badge badge-green">Контакты</span> Связаться напрямую</h2>
         <div class="contacts-grid">
             <a href="https://t.me/HeadSupportbot" target="_blank" rel="noopener" class="contact-card reveal">
@@ -291,15 +349,33 @@
             </a>
         </div>
     </main>
+
+    <!-- МОДАЛКА РЕКЛАМЫ -->
+    <div class="ad-modal" id="adModal" aria-hidden="true">
+        <div class="ad-modal-card" role="dialog" aria-modal="true" aria-labelledby="adModalTitle">
+            <button type="button" class="ad-modal-close" id="adModalClose" aria-label="Закрыть">✕</button>
+            <div class="ad-modal-title" id="adModalTitle">⚡ Turbo VPN — реклама</div>
+            <div class="ad-modal-text">
+                Быстрый VPN для стабильного и безопасного подключения. Простая настройка, удобный интерфейс и доступ к сети без лишних сложностей. Перейдите по ссылке, чтобы посмотреть условия и подключиться.
+            </div>
+            <a href="https://turbo-vps.space/" target="_blank" rel="noopener" class="ad-modal-link">
+                Открыть Turbo VPN →
+            </a>
+        </div>
+    </div>
+
     <footer class="site-footer">
         <p>© <span id="year"></span> Black Gradient Eye — <a href="index.html">На главную</a></p>
     </footer>
+
     <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Наверх">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
     </button>
+
     <script>
         (function() {
             'use strict';
+
             var burger = document.getElementById('burger');
             var navMenu = document.getElementById('navMenu');
             if (burger && navMenu) {
@@ -314,6 +390,7 @@
                     }
                 });
             }
+
             var scrollTopBtn = document.getElementById('scrollTopBtn');
             if (scrollTopBtn) {
                 window.addEventListener('scroll', function() {
@@ -324,6 +401,7 @@
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                 });
             }
+
             var revealEls = document.querySelectorAll('.reveal');
             if ('IntersectionObserver' in window) {
                 var io = new IntersectionObserver(function(entries) {
@@ -338,6 +416,46 @@
             } else {
                 revealEls.forEach(function(el) { el.classList.add('visible'); });
             }
+
+            var adCard = document.getElementById('adTurboCard');
+            var adModal = document.getElementById('adModal');
+            var adModalClose = document.getElementById('adModalClose');
+
+            function openAdModal() {
+                if (adModal) {
+                    adModal.classList.add('open');
+                    adModal.setAttribute('aria-hidden', 'false');
+                }
+            }
+            function closeAdModal() {
+                if (adModal) {
+                    adModal.classList.remove('open');
+                    adModal.setAttribute('aria-hidden', 'true');
+                }
+            }
+
+            if (adCard) {
+                adCard.addEventListener('click', function(e) {
+                    if (e.target.closest('.ad-btn')) return;
+                    openAdModal();
+                });
+                adCard.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openAdModal();
+                    }
+                });
+            }
+            if (adModalClose) adModalClose.addEventListener('click', closeAdModal);
+            if (adModal) {
+                adModal.addEventListener('click', function(e) {
+                    if (e.target === adModal) closeAdModal();
+                });
+            }
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && adModal && adModal.classList.contains('open')) closeAdModal();
+            });
+
             var yearEl = document.getElementById('year');
             if (yearEl) yearEl.textContent = new Date().getFullYear();
         })();
