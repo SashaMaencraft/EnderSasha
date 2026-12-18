@@ -89,10 +89,19 @@
         .coop-card ul li { font-size: 0.82rem; color: rgba(255,255,255,0.65); display: flex; align-items: flex-start; gap: 8px; }
         .coop-card ul li::before { content: '▹'; color: #ff4f9a; flex-shrink: 0; }
 
-        /* ===== РЕКЛАМНАЯ КАРТОЧКА ===== */
-        .ad-card { cursor: pointer; border-color: rgba(0, 255, 200, 0.25); }
-        .ad-card::before { background: linear-gradient(135deg, rgba(0,255,200,0.5), rgba(0,160,255,0.35), rgba(120,255,140,0.45)); opacity: 0.9; }
-        .ad-card:hover { box-shadow: 0 30px 70px rgba(0, 255, 200, 0.18), 0 16px 40px rgba(0,0,0,0.7); border-color: rgba(0,255,200,0.45); }
+        /* ===== РЕКЛАМНАЯ КАРТОЧКА (исправлено: без mask-зависимости) ===== */
+        .ad-card {
+            cursor: pointer;
+            border: 1px solid rgba(0, 255, 200, 0.35);
+            box-shadow: 0 0 0 1px rgba(0,255,200,0.08), 0 12px 30px rgba(0,0,0,0.5);
+            overflow: visible;
+            isolation: auto;
+        }
+        .ad-card::before { display: none; } /* убираем маску, чтобы не перекрывала */
+        .ad-card:hover {
+            box-shadow: 0 0 0 1px rgba(0,255,200,0.35), 0 24px 60px rgba(0,255,200,0.18), 0 16px 40px rgba(0,0,0,0.7);
+            border-color: rgba(0,255,200,0.6);
+        }
         .ad-card .icon { color: #00ffc8; }
 
         .ad-btn { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 12px 18px; border-radius: 50px; border: 1px solid rgba(0,255,200,0.55); background: linear-gradient(135deg, #00ffc8 0%, #00d4ff 55%, #7dff8a 100%); background-size: 200% 200%; animation: adGradient 4s ease infinite; color: #001a16; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.5px; text-decoration: none; transition: transform 0.25s ease, box-shadow 0.3s ease; box-shadow: 0 10px 26px rgba(0,255,200,0.28); }
@@ -102,7 +111,7 @@
 
         .ad-note { font-size: 0.75rem; color: rgba(0,255,200,0.8); text-align: center; margin-top: 4px; }
 
-        /* ===== МОДАЛКА РЕКЛАМЫ ===== */
+        /* ===== МОДАЛКА ===== */
         .ad-modal { position: fixed; inset: 0; z-index: 1300; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,0.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
         .ad-modal.open { display: flex; }
         .ad-modal-card { width: 100%; max-width: 440px; background: #050807; border: 1px solid rgba(0,255,200,0.3); border-radius: 18px; padding: 26px 24px 22px; box-shadow: 0 30px 80px rgba(0,0,0,0.95), 0 0 40px rgba(0,255,200,0.12); position: relative; animation: cardIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
@@ -160,7 +169,6 @@
             .nav-menu .anime-btn .anime-icon, .nav-menu .anime-btn .anime-heart { animation: none; }
             .logo img { height: 34px; }
             .logo .logo-text { display: none; }
-
             .coop-page { padding: 100px 14px 60px; }
             .page-head { margin-bottom: 32px; }
             .page-head h1 { font-size: 1.8rem; gap: 8px; line-height: 1.25; }
@@ -244,7 +252,8 @@
             Отдельная категория — <strong>рекламные размещения</strong>. Здесь публикуются партнёрские ссылки и промо-материалы. Нажмите на карточку, чтобы прочитать описание и перейти.
         </p>
         <div class="coop-grid">
-            <div class="coop-card ad-card reveal" id="adTurboCard" role="button" tabindex="0" aria-label="Реклама: Turbo VPN">
+            <!-- Карточка без .reveal, чтобы точно отображалась -->
+            <div class="coop-card ad-card" id="adTurboCard" role="button" tabindex="0" aria-label="Реклама: Turbo VPN">
                 <div class="icon">⚡</div>
                 <h3>Turbo VPN</h3>
                 <p>Быстрый VPN для стабильного и безопасного подключения. Простая настройка, удобный интерфейс и доступ к сети без лишних сложностей.</p>
@@ -350,7 +359,6 @@
         </div>
     </main>
 
-    <!-- МОДАЛКА РЕКЛАМЫ -->
     <div class="ad-modal" id="adModal" aria-hidden="true">
         <div class="ad-modal-card" role="dialog" aria-modal="true" aria-labelledby="adModalTitle">
             <button type="button" class="ad-modal-close" id="adModalClose" aria-label="Закрыть">✕</button>
@@ -416,6 +424,12 @@
             } else {
                 revealEls.forEach(function(el) { el.classList.add('visible'); });
             }
+            // Страховка: если reveal не сработал, показать через 300 мс
+            setTimeout(function() {
+                document.querySelectorAll('.reveal:not(.visible)').forEach(function(el) {
+                    el.classList.add('visible');
+                });
+            }, 300);
 
             var adCard = document.getElementById('adTurboCard');
             var adModal = document.getElementById('adModal');
