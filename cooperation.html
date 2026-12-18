@@ -89,27 +89,31 @@
         .coop-card ul li { font-size: 0.82rem; color: rgba(255,255,255,0.65); display: flex; align-items: flex-start; gap: 8px; }
         .coop-card ul li::before { content: '▹'; color: #ff4f9a; flex-shrink: 0; }
 
-        /* ===== РЕКЛАМНАЯ КАРТОЧКА (исправлено: без mask-зависимости) ===== */
-        .ad-card {
-            cursor: pointer;
-            border: 1px solid rgba(0, 255, 200, 0.35);
-            box-shadow: 0 0 0 1px rgba(0,255,200,0.08), 0 12px 30px rgba(0,0,0,0.5);
-            overflow: visible;
-            isolation: auto;
-        }
-        .ad-card::before { display: none; } /* убираем маску, чтобы не перекрывала */
-        .ad-card:hover {
-            box-shadow: 0 0 0 1px rgba(0,255,200,0.35), 0 24px 60px rgba(0,255,200,0.18), 0 16px 40px rgba(0,0,0,0.7);
-            border-color: rgba(0,255,200,0.6);
-        }
-        .ad-card .icon { color: #00ffc8; }
+        /* ===== ПАРТНЁРСКИЕ КАРТОЧКИ ===== */
+        .partner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .partner-card { position: relative; display: flex; align-items: center; gap: 16px; padding: 20px 22px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; text-decoration: none; color: #fff; transition: all 0.35s ease; overflow: hidden; }
+        .partner-card:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,79,154,0.35); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.6); }
+        .partner-card .p-ico { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; flex-shrink: 0; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); }
+        .partner-card .p-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+        .partner-card .p-body strong { font-size: 1rem; font-weight: 700; }
+        .partner-card .p-body span { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.4; }
+        .partner-card .p-arrow { margin-left: auto; font-size: 1.1rem; color: #ff4f9a; flex-shrink: 0; transition: transform 0.3s ease; }
+        .partner-card:hover .p-arrow { transform: translateX(4px); }
 
-        .ad-btn { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 12px 18px; border-radius: 50px; border: 1px solid rgba(0,255,200,0.55); background: linear-gradient(135deg, #00ffc8 0%, #00d4ff 55%, #7dff8a 100%); background-size: 200% 200%; animation: adGradient 4s ease infinite; color: #001a16; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.5px; text-decoration: none; transition: transform 0.25s ease, box-shadow 0.3s ease; box-shadow: 0 10px 26px rgba(0,255,200,0.28); }
-        .ad-btn:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(0,255,200,0.45); }
-        .ad-btn:active { transform: translateY(-1px); }
+        .ad-partner { cursor: pointer; border-color: rgba(0,255,200,0.35); }
+        .ad-partner:hover { border-color: rgba(0,255,200,0.7); box-shadow: 0 16px 40px rgba(0,255,200,0.14), 0 16px 40px rgba(0,0,0,0.6); }
+        .ad-partner .p-ico { color: #00ffc8; border-color: rgba(0,255,200,0.35); }
+        .ad-partner .p-arrow { color: #00ffc8; }
+        .ad-partner .p-body span { color: rgba(0,255,200,0.65); }
+
+        /* КНОПКА ВНУТРИ КАРТОЧКИ — кликабельная */
+        .ad-btn { position: relative; z-index: 5; pointer-events: auto; margin-top: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: 50px; border: 1px solid rgba(0,255,200,0.55); background: linear-gradient(135deg, #00ffc8 0%, #00d4ff 55%, #7dff8a 100%); background-size: 200% 200%; animation: adGradient 4s ease infinite; color: #001a16; font-weight: 800; font-size: 0.8rem; text-decoration: none; transition: transform 0.25s ease, box-shadow 0.3s ease; box-shadow: 0 8px 22px rgba(0,255,200,0.28); }
+        .ad-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,255,200,0.45); }
+        .ad-btn:active { transform: translateY(0); }
         @keyframes adGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
 
-        .ad-note { font-size: 0.75rem; color: rgba(0,255,200,0.8); text-align: center; margin-top: 4px; }
+        .partner-note { font-size: 0.88rem; color: rgba(255,255,255,0.45); line-height: 1.55; margin-bottom: 18px; max-width: 760px; }
+        .partner-note strong { color: #ffd166; }
 
         /* ===== МОДАЛКА ===== */
         .ad-modal { position: fixed; inset: 0; z-index: 1300; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,0.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
@@ -122,18 +126,6 @@
         .ad-modal-text { font-size: 0.92rem; color: rgba(255,255,255,0.7); line-height: 1.6; margin-bottom: 18px; }
         .ad-modal-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 13px; border-radius: 12px; background: linear-gradient(135deg, #00ffc8, #00d4ff 55%, #7dff8a); color: #001a16; font-weight: 800; text-decoration: none; font-size: 0.92rem; box-shadow: 0 10px 26px rgba(0,255,200,0.28); transition: transform 0.2s ease; }
         .ad-modal-link:hover { transform: translateY(-2px); }
-
-        .partner-note { font-size: 0.88rem; color: rgba(255,255,255,0.45); line-height: 1.55; margin-bottom: 18px; max-width: 760px; }
-        .partner-note strong { color: #ffd166; }
-        .partner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-        .partner-card { position: relative; display: flex; align-items: center; gap: 16px; padding: 20px 22px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; text-decoration: none; color: #fff; transition: all 0.35s ease; overflow: hidden; }
-        .partner-card:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,79,154,0.35); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.6); }
-        .partner-card .p-ico { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; flex-shrink: 0; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); }
-        .partner-card .p-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-        .partner-card .p-body strong { font-size: 1rem; font-weight: 700; }
-        .partner-card .p-body span { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.4; }
-        .partner-card .p-arrow { margin-left: auto; font-size: 1.1rem; color: #ff4f9a; flex-shrink: 0; transition: transform 0.3s ease; }
-        .partner-card:hover .p-arrow { transform: translateX(4px); }
 
         .contacts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
         .contact-card { display: flex; align-items: center; gap: 14px; padding: 18px 20px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; text-decoration: none; color: #fff; transition: all 0.3s; }
@@ -251,21 +243,15 @@
         <p class="coop-intro">
             Отдельная категория — <strong>рекламные размещения</strong>. Здесь публикуются партнёрские ссылки и промо-материалы. Нажмите на карточку, чтобы прочитать описание и перейти.
         </p>
-        <div class="coop-grid">
-            <!-- Карточка без .reveal, чтобы точно отображалась -->
-            <div class="coop-card ad-card" id="adTurboCard" role="button" tabindex="0" aria-label="Реклама: Turbo VPN">
-                <div class="icon">⚡</div>
-                <h3>Turbo VPN</h3>
-                <p>Быстрый VPN для стабильного и безопасного подключения. Простая настройка, удобный интерфейс и доступ к сети без лишних сложностей.</p>
-                <ul>
-                    <li>Быстрое подключение</li>
-                    <li>Простая настройка</li>
-                    <li>Стабильная работа</li>
-                </ul>
-                <a href="https://turbo-vps.space/" target="_blank" rel="noopener" class="ad-btn" id="adTurboBtn">
-                    Перейти на Turbo VPN →
-                </a>
-                <div class="ad-note">Реклама • при клике на карточку — описание</div>
+        <div class="partner-grid">
+            <div class="partner-card ad-partner" id="adTurboCard" tabindex="0" aria-label="Реклама: Turbo VPN">
+                <span class="p-ico">⚡</span>
+                <span class="p-body">
+                    <strong>Turbo VPN</strong>
+                    <span>Быстрый VPN для стабильного подключения</span>
+                    <a href="https://turbo-vps.space/" target="_blank" rel="noopener" class="ad-btn" id="adTurboBtn">Перейти на Turbo VPN →</a>
+                </span>
+                <span class="p-arrow">→</span>
             </div>
         </div>
 
@@ -317,7 +303,7 @@
             </div>
         </div>
 
-        <!-- ПАРТНЁРЫ / ОПУБЛИКОВАННЫЕ -->
+        <!-- ПАРТНЁРЫ -->
         <h2 class="section-title"><span class="badge badge-blue">Размещения</span> Студии и тайтлы</h2>
         <p class="partner-note">
             <strong>Мы с ними не сотрудничаем</strong> — эти материалы просто опубликованы на нашем сайте и доступны для просмотра. Ссылки ведут на внешние ресурсы.
@@ -424,7 +410,6 @@
             } else {
                 revealEls.forEach(function(el) { el.classList.add('visible'); });
             }
-            // Страховка: если reveal не сработал, показать через 300 мс
             setTimeout(function() {
                 document.querySelectorAll('.reveal:not(.visible)').forEach(function(el) {
                     el.classList.add('visible');
@@ -450,7 +435,7 @@
 
             if (adCard) {
                 adCard.addEventListener('click', function(e) {
-                    if (e.target.closest('.ad-btn')) return;
+                    if (e.target.closest('.ad-btn')) return; // клик по кнопке — пусть переходит
                     openAdModal();
                 });
                 adCard.addEventListener('keydown', function(e) {
