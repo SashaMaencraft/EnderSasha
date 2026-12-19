@@ -10,22 +10,34 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { background: #000; }
         body {
             font-family: 'Segoe UI', system-ui, sans-serif;
-            background: #000;
             min-height: 100vh; overflow-x: hidden; color: #fff;
             -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(255,79,154,0.22), transparent 42%),
+                radial-gradient(circle at 85% 80%, rgba(79,155,255,0.22), transparent 42%),
+                radial-gradient(circle at 55% 45%, rgba(168,85,247,0.16), transparent 45%),
+                #050505;
+            background-size: cover;
+            background-attachment: fixed;
         }
-        .dark-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); pointer-events: none; z-index: 0; }
+        @media (max-width: 768px) {
+            body { background-attachment: scroll; background-size: 150%; }
+        }
+
+        .dark-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.25); pointer-events: none; z-index: 0; }
         .gradient-orb { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0; }
-        .orb1 { width: 500px; height: 500px; background: radial-gradient(circle, #2a2a2a 0%, #0a0a0a 70%); top: -150px; left: -150px; animation: float1 18s infinite alternate; opacity: 0.9; }
-        .orb2 { width: 450px; height: 450px; background: radial-gradient(circle, #3a3a3a 0%, #0d0d0d 70%); bottom: -150px; right: -100px; animation: float2 22s infinite alternate; opacity: 0.8; }
-        .orb3 { width: 400px; height: 400px; background: radial-gradient(circle, #1f1f1f 0%, #000 70%); top: 40%; left: 60%; animation: float3 20s infinite alternate; opacity: 0.7; }
+        .orb1 { width: 500px; height: 500px; background: radial-gradient(circle, #2a2a2a 0%, #0a0a0a 70%); top: -150px; left: -150px; animation: float1 18s infinite alternate; opacity: 0.6; }
+        .orb2 { width: 450px; height: 450px; background: radial-gradient(circle, #3a3a3a 0%, #0d0d0d 70%); bottom: -150px; right: -100px; animation: float2 22s infinite alternate; opacity: 0.5; }
+        .orb3 { width: 400px; height: 400px; background: radial-gradient(circle, #1f1f1f 0%, #000 70%); top: 40%; left: 60%; animation: float3 20s infinite alternate; opacity: 0.4; }
         @keyframes float1 { to { transform: translate(120px, 100px) scale(1.2); } }
         @keyframes float2 { to { transform: translate(-100px, -80px) scale(1.3); } }
         @keyframes float3 { to { transform: translate(-140px, 120px) scale(0.9); } }
 
-        .topbar { position: fixed; top: 0; left: 0; width: 100%; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%); }
+        .topbar { position: fixed; top: 0; left: 0; width: 100%; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%); }
         .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
         .logo img { height: 42px; width: auto; display: block; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6)); transition: transform 0.3s ease; }
         .logo:hover img { transform: scale(1.06) rotate(-2deg); }
@@ -43,7 +55,7 @@
         .burger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
         .burger.open span:nth-child(2) { opacity: 0; transform: translateX(20px); }
         .burger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
-        .nav-menu { position: fixed; top: 90px; right: 40px; width: 280px; background: rgba(10, 10, 10, 0.98); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; display: flex; flex-direction: column; padding: 20px; gap: 10px; transform: translateY(-20px); opacity: 0; pointer-events: none; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); z-index: 99; box-shadow: 0 20px 60px rgba(0,0,0,0.8); }
+        .nav-menu { position: fixed; top: 90px; right: 40px; width: 280px; background: rgba(10, 10, 10, 0.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; display: flex; flex-direction: column; padding: 20px; gap: 10px; transform: translateY(-20px); opacity: 0; pointer-events: none; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); z-index: 99; box-shadow: 0 20px 60px rgba(0,0,0,0.8); }
         .nav-menu.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
         .nav-menu a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 1rem; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; padding: 12px 16px; border-radius: 8px; transition: all 0.3s; display: block; }
         .nav-menu a:hover { background: rgba(255,255,255,0.08); color: #fff; padding-left: 24px; }
@@ -56,7 +68,6 @@
         @keyframes animeShine { 0% { left: -120%; } 60% { left: 160%; } 100% { left: 160%; } }
         @keyframes animeBounce { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-4px) rotate(8deg); } }
         @keyframes animePulse { 0%, 100% { transform: translateY(-50%) scale(1); opacity: 0.7; } 50% { transform: translateY(-50%) scale(1.35); opacity: 1; } }
-        @media (prefers-reduced-motion: reduce) { .nav-menu .anime-btn, .nav-menu .anime-btn::before, .nav-menu .anime-btn .anime-icon, .nav-menu .anime-btn .anime-heart { animation: none; } }
 
         .hero { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 20px 40px; }
         .eye-container { position: relative; width: 320px; height: 180px; display: flex; justify-content: center; align-items: center; margin-bottom: 50px; animation: blink 5s infinite; }
@@ -67,7 +78,7 @@
         .hero h1 { font-size: clamp(2rem, 6vw, 4.5rem); font-weight: 800; background: linear-gradient(180deg, #ffffff 0%, #555555 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px; letter-spacing: -1px; animation: fadeUp 1s ease-out; filter: drop-shadow(3px 6px 12px rgba(0, 0, 0, 0.9)); }
         .hero p { font-size: clamp(1rem, 2vw, 1.2rem); color: rgba(255,255,255,0.5); max-width: 600px; line-height: 1.6; animation: fadeUp 1s ease-out 0.2s both; font-weight: 300; text-shadow: 1px 2px 6px rgba(0, 0, 0, 0.9); }
         .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 40px; }
-        .hero .cta { padding: 16px 48px; background: linear-gradient(135deg, #2a2a2a, #0a0a0a); border: 1px solid rgba(255,255,255,0.15); border-radius: 50px; color: #fff; font-size: 1rem; font-weight: 600; letter-spacing: 2px; cursor: pointer; transition: all 0.3s; animation: fadeUp 1s ease-out 0.4s both; text-transform: uppercase; text-decoration: none; display: inline-block; text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.8); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), inset 0 2px 4px rgba(255, 255, 255, 0.1); }
+        .hero .cta { padding: 16px 48px; background: rgba(25,25,25,0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.15); border-radius: 50px; color: #fff; font-size: 1rem; font-weight: 600; letter-spacing: 2px; cursor: pointer; transition: all 0.3s; animation: fadeUp 1s ease-out 0.4s both; text-transform: uppercase; text-decoration: none; display: inline-block; text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.8); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), inset 0 2px 4px rgba(255, 255, 255, 0.1); }
         .hero .cta:hover { transform: translateY(-3px) scale(1.05); border-color: rgba(255,255,255,0.4); box-shadow: 0 10px 40px rgba(255,255,255,0.1), 0 12px 30px rgba(0,0,0,0.8); }
         .hero .cta.secondary { background: linear-gradient(135deg, #ff4f9a, #a855f7 55%, #4f9bff); border-color: rgba(255,255,255,0.35); box-shadow: 0 10px 30px rgba(255,79,154,0.35); }
 
@@ -78,7 +89,7 @@
 
         .auth-modal, .profile-modal { position: fixed; inset: 0; z-index: 1200; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
         .auth-modal.open, .profile-modal.open { display: flex; }
-        .auth-card, .profile-card { width: 100%; max-width: 400px; background: #000; border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 26px 24px 22px; box-shadow: 0 30px 80px rgba(0,0,0,0.95); position: relative; animation: cardIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+        .auth-card, .profile-card { width: 100%; max-width: 400px; background: rgba(12,12,12,0.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 26px 24px 22px; box-shadow: 0 30px 80px rgba(0,0,0,0.95); position: relative; animation: cardIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
         .profile-card { max-width: 440px; max-height: 90vh; overflow-y: auto; }
         @keyframes cardIn { from { opacity: 0; transform: translateY(20px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
         .auth-close { position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.12); background: rgba(20,20,20,0.8); color: #fff; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; }
@@ -112,7 +123,6 @@
 
         .auth-divider { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.35); font-size: 0.75rem; margin: 16px 0 8px; }
         .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.1); }
-
         .auth-demo-note { text-align: center; font-size: 0.7rem; color: rgba(255,179,71,0.85); margin-bottom: 10px; }
 
         .auth-socials { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
@@ -162,7 +172,7 @@
 
         .secret-toggle { position: absolute; bottom: 20px; right: 20px; font-size: 1.5rem; opacity: 0.1; cursor: pointer; transition: opacity 0.3s ease, transform 0.3s ease; user-select: none; z-index: 10; }
         .secret-toggle:hover { opacity: 0.6; transform: scale(1.1); }
-        .secret-panel { position: fixed; bottom: 70px; right: 20px; width: 320px; background: rgba(13, 13, 13, 0.98); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; z-index: 10; opacity: 0; pointer-events: none; transform: translateY(10px); transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); box-shadow: 0 10px 40px rgba(0,0,0,0.8); }
+        .secret-panel { position: fixed; bottom: 70px; right: 20px; width: 320px; background: rgba(13, 13, 13, 0.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; z-index: 10; opacity: 0; pointer-events: none; transform: translateY(10px); transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); box-shadow: 0 10px 40px rgba(0,0,0,0.8); }
         .secret-panel.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
         .secret-title { font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 12px; }
         .secret-text { font-size: 0.9rem; color: rgba(255,255,255,0.7); line-height: 1.6; margin-bottom: 12px; }
@@ -179,11 +189,11 @@
         @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
 
         @media (max-width: 768px) {
-            .gradient-orb { display: none; }
-            .dark-overlay { background: rgba(0, 0, 0, 0.6); }
+            .gradient-orb { display: none !important; }
+            .dark-overlay { background: rgba(0,0,0,0.4); }
             .nav-links { display: none; }
             .topbar { padding: 16px 20px; }
-            .nav-menu { right: 20px; top: 80px; width: calc(100% - 40px); background: rgba(10, 10, 10, 0.98); }
+            .nav-menu { right: 20px; top: 80px; width: calc(100% - 40px); background: rgba(10, 10, 10, 0.96); backdrop-filter: none; -webkit-backdrop-filter: none; }
             .eye-container { width: 240px; height: 135px; }
             .iris { width: 80px; height: 80px; }
             .highlight { width: 32px; height: 32px; }
@@ -191,13 +201,14 @@
             .hero p { text-shadow: 1px 1px 3px rgba(0,0,0,0.8); }
             .logo img { height: 34px; }
             .logo .logo-text { display: none; }
-            .hero .cta { box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
-            .secret-panel { right: 10px; left: 10px; width: auto; bottom: 60px; }
+            .hero .cta { box-shadow: 0 4px 10px rgba(0,0,0,0.5); backdrop-filter: none; -webkit-backdrop-filter: none; }
+            .secret-panel { right: 10px; left: 10px; width: auto; bottom: 60px; background: rgba(13,13,13,0.95); backdrop-filter: none; -webkit-backdrop-filter: none; }
             .secret-toggle { bottom: 15px; right: 15px; }
-            .auth-card, .profile-card { padding: 20px 16px 18px; }
+            .auth-card, .profile-card { padding: 20px 16px 18px; background: rgba(15,15,15,0.88); backdrop-filter: none; -webkit-backdrop-filter: none; }
             .auth-socials { grid-template-columns: 1fr 1fr 1fr; }
             .auth-social { font-size: 0.72rem; padding: 10px 6px; }
         }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
     </style>
 </head>
 <body>
@@ -364,7 +375,6 @@
     (function () {
         'use strict';
 
-        // ---------- Бургер ----------
         const burger = document.getElementById('burger');
         const navMenu = document.getElementById('navMenu');
         if (burger && navMenu) {
@@ -377,7 +387,6 @@
             navMenu.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', function () { setTimeout(closeMenu, 50); }); });
         }
 
-        // ---------- Аниме-иконка ----------
         const animeBtn = document.querySelector('.anime-btn');
         if (animeBtn) {
             const icons = ['🎌', '🌸', '⛩️', '🍥', '🎴', '🐉', '✨', '💮'];
@@ -385,7 +394,6 @@
             if (iconEl) animeBtn.addEventListener('mouseenter', function () { iconEl.textContent = icons[Math.floor(Math.random() * icons.length)]; });
         }
 
-        // ---------- Глаз ----------
         const eye = document.getElementById('eye'), iris = document.getElementById('iris');
         if (eye && iris) {
             let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2, isTouching = false;
@@ -406,7 +414,6 @@
             animateEye();
         }
 
-        // ---------- Секреты (только ночной режим) ----------
         const navLinks = document.querySelectorAll('.nav-links a');
         const navMenuLinks = document.querySelectorAll('.nav-menu a');
         const mainCta = document.getElementById('mainCta');
@@ -439,23 +446,12 @@
         checkNightTime();
         setInterval(checkNightTime, 100);
 
-        // =========================================================
-        //  AUTH + PROFILE (localStorage)
-        // =========================================================
         const USERS_KEY = 'bge_users_v1';
         const SESSION_KEY = 'bge_session_v1';
         const LOGINS_KEY = 'bge_logins_v1';
 
-        function loadUsers() {
-            try {
-                const raw = localStorage.getItem(USERS_KEY);
-                const arr = raw ? JSON.parse(raw) : [];
-                return Array.isArray(arr) ? arr : [];
-            } catch (e) { return []; }
-        }
-        function saveUsers(users) {
-            try { localStorage.setItem(USERS_KEY, JSON.stringify(users)); } catch (e) {}
-        }
+        function loadUsers() { try { const raw = localStorage.getItem(USERS_KEY); const arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr : []; } catch (e) { return []; } }
+        function saveUsers(users) { try { localStorage.setItem(USERS_KEY, JSON.stringify(users)); } catch (e) {} }
         function normEmail(e) { return (e || '').trim().toLowerCase(); }
 
         async function hashPassword(password) {
@@ -472,35 +468,10 @@
             return 'fallback_' + Math.abs(h).toString(16);
         }
 
-        function getSession() {
-            try {
-                const raw = localStorage.getItem(SESSION_KEY);
-                return raw ? JSON.parse(raw) : null;
-            } catch (e) { return null; }
-        }
-        function setSession(session) {
-            try {
-                if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-                else localStorage.removeItem(SESSION_KEY);
-            } catch (e) {}
-        }
-
-        function bumpLoginCount(email) {
-            try {
-                const raw = localStorage.getItem(LOGINS_KEY);
-                const map = raw ? JSON.parse(raw) : {};
-                map[email] = (map[email] || 0) + 1;
-                localStorage.setItem(LOGINS_KEY, JSON.stringify(map));
-                return map[email];
-            } catch (e) { return 1; }
-        }
-        function getLoginCount(email) {
-            try {
-                const raw = localStorage.getItem(LOGINS_KEY);
-                const map = raw ? JSON.parse(raw) : {};
-                return map[email] || 0;
-            } catch (e) { return 0; }
-        }
+        function getSession() { try { const raw = localStorage.getItem(SESSION_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
+        function setSession(session) { try { if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session)); else localStorage.removeItem(SESSION_KEY); } catch (e) {} }
+        function bumpLoginCount(email) { try { const raw = localStorage.getItem(LOGINS_KEY); const map = raw ? JSON.parse(raw) : {}; map[email] = (map[email] || 0) + 1; localStorage.setItem(LOGINS_KEY, JSON.stringify(map)); return map[email]; } catch (e) { return 1; } }
+        function getLoginCount(email) { try { const raw = localStorage.getItem(LOGINS_KEY); const map = raw ? JSON.parse(raw) : {}; return map[email] || 0; } catch (e) { return 0; } }
 
         const authModal = document.getElementById('authModal');
         const authCard = document.getElementById('authCard');
@@ -534,11 +505,7 @@
         const profileLogout = document.getElementById('profileLogout');
 
         const profileTabs = document.querySelectorAll('.profile-tab');
-        const panes = {
-            info: document.getElementById('pane-info'),
-            edit: document.getElementById('pane-edit'),
-            password: document.getElementById('pane-password')
-        };
+        const panes = { info: document.getElementById('pane-info'), edit: document.getElementById('pane-edit'), password: document.getElementById('pane-password') };
 
         const editForm = document.getElementById('editForm');
         const editName = document.getElementById('editName');
@@ -549,22 +516,12 @@
         const newPass = document.getElementById('newPass');
         const newPass2 = document.getElementById('newPass2');
         const passMsg = document.getElementById('passMsg');
-
         const avatarEdit = document.getElementById('avatarEdit');
         const avatarInput = document.getElementById('avatarInput');
 
-        function setAuthMsg(text, type) {
-            authMsg.textContent = text || '';
-            authMsg.className = 'auth-msg' + (type ? ' ' + type : '');
-        }
-        function setEditMsg(text, type) {
-            editMsg.textContent = text || '';
-            editMsg.className = 'profile-msg' + (type ? ' ' + type : '');
-        }
-        function setPassMsg(text, type) {
-            passMsg.textContent = text || '';
-            passMsg.className = 'profile-msg' + (type ? ' ' + type : '');
-        }
+        function setAuthMsg(text, type) { authMsg.textContent = text || ''; authMsg.className = 'auth-msg' + (type ? ' ' + type : ''); }
+        function setEditMsg(text, type) { editMsg.textContent = text || ''; editMsg.className = 'profile-msg' + (type ? ' ' + type : ''); }
+        function setPassMsg(text, type) { passMsg.textContent = text || ''; passMsg.className = 'profile-msg' + (type ? ' ' + type : ''); }
 
         function setAuthMode(mode) {
             authCard.setAttribute('data-mode', mode);
@@ -583,17 +540,8 @@
             setAuthMsg('');
         }
 
-        function openAuth(mode) {
-            authModal.classList.add('open');
-            authModal.setAttribute('aria-hidden', 'false');
-            setAuthMode(mode || 'login');
-            setTimeout(function () { if (authEmail) authEmail.focus(); }, 60);
-        }
-        function closeAuthModal() {
-            authModal.classList.remove('open');
-            authModal.setAttribute('aria-hidden', 'true');
-            setAuthMsg('');
-        }
+        function openAuth(mode) { authModal.classList.add('open'); authModal.setAttribute('aria-hidden', 'false'); setAuthMode(mode || 'login'); setTimeout(function () { if (authEmail) authEmail.focus(); }, 60); }
+        function closeAuthModal() { authModal.classList.remove('open'); authModal.setAttribute('aria-hidden', 'true'); setAuthMsg(''); }
 
         function renderAvatar(session) {
             profileAvatar.innerHTML = '';
@@ -629,25 +577,18 @@
             profileName.textContent = name;
             profileEmail.textContent = s.email || '—';
             profileCreated.textContent = s.createdAt ? new Date(s.createdAt).toLocaleString('ru-RU') : '—';
-            profileProvider.innerHTML = s.demo
-                ? (s.provider || 'Соцсеть') + ' <span class="demo-tag">Демо</span>'
-                : 'Локальный аккаунт';
+            profileProvider.innerHTML = s.demo ? (s.provider || 'Соцсеть') + ' <span class="demo-tag">Демо</span>' : 'Локальный аккаунт';
             profileLogins.textContent = getLoginCount(s.email || '');
             renderAvatar(s);
-
             editName.value = s.name || '';
             editEmail.value = s.email || '';
             setEditMsg(''); setPassMsg('');
             oldPass.value = ''; newPass.value = ''; newPass2.value = '';
-
             switchProfilePane('info');
             profileModal.classList.add('open');
             profileModal.setAttribute('aria-hidden', 'false');
         }
-        function closeProfileModal() {
-            profileModal.classList.remove('open');
-            profileModal.setAttribute('aria-hidden', 'true');
-        }
+        function closeProfileModal() { profileModal.classList.remove('open'); profileModal.setAttribute('aria-hidden', 'true'); }
 
         function switchProfilePane(pane) {
             profileTabs.forEach(function (t) { t.classList.toggle('active', t.getAttribute('data-pane') === pane); });
@@ -657,7 +598,6 @@
         if (openLogin) openLogin.addEventListener('click', function () { openAuth('login'); });
         if (closeAuth) closeAuth.addEventListener('click', closeAuthModal);
         if (authModal) authModal.addEventListener('click', function (e) { if (e.target === authModal) closeAuthModal(); });
-
         if (userChip) userChip.addEventListener('click', openProfileModal);
         if (closeProfile) closeProfile.addEventListener('click', closeProfileModal);
         if (profileModal) profileModal.addEventListener('click', function (e) { if (e.target === profileModal) closeProfileModal(); });
@@ -670,10 +610,7 @@
         });
 
         authTabs.forEach(function (tab) { tab.addEventListener('click', function () { setAuthMode(tab.getAttribute('data-mode')); }); });
-
-        profileTabs.forEach(function (tab) {
-            tab.addEventListener('click', function () { switchProfilePane(tab.getAttribute('data-pane')); });
-        });
+        profileTabs.forEach(function (tab) { tab.addEventListener('click', function () { switchProfilePane(tab.getAttribute('data-pane')); }); });
 
         if (togglePassword && authPassword) {
             togglePassword.addEventListener('click', function () {
@@ -714,10 +651,7 @@
             avatarInput.addEventListener('change', function () {
                 const file = avatarInput.files && avatarInput.files[0];
                 if (!file) return;
-                if (file.size > 2 * 1024 * 1024) {
-                    alert('Файл слишком большой (макс. 2 МБ).');
-                    return;
-                }
+                if (file.size > 2 * 1024 * 1024) { alert('Файл слишком большой (макс. 2 МБ).'); return; }
                 const reader = new FileReader();
                 reader.onload = function () {
                     const s = getSession();
@@ -742,19 +676,11 @@
                 const newEmail = normEmail(editEmail.value);
                 if (newName.length < 2) { setEditMsg('Имя минимум 2 символа.', 'err'); return; }
                 if (!newEmail || !newEmail.includes('@')) { setEditMsg('Введите корректный email.', 'err'); return; }
-
                 const users = loadUsers();
                 const oldEmail = normEmail(s.email);
-                if (newEmail !== oldEmail && users.some(u => u.email === newEmail)) {
-                    setEditMsg('Такой email уже занят.', 'err');
-                    return;
-                }
+                if (newEmail !== oldEmail && users.some(u => u.email === newEmail)) { setEditMsg('Такой email уже занят.', 'err'); return; }
                 const u = users.find(x => x.email === oldEmail);
-                if (u) {
-                    u.name = newName;
-                    u.email = newEmail;
-                    saveUsers(users);
-                }
+                if (u) { u.name = newName; u.email = newEmail; saveUsers(users); }
                 s.name = newName;
                 s.email = newEmail;
                 setSession(s);
@@ -771,21 +697,16 @@
                 const s = getSession();
                 if (!s) return;
                 if (s.demo) { setPassMsg('Для демо-аккаунта пароль не используется.', 'err'); return; }
-
                 const oldVal = oldPass.value;
                 const newVal = newPass.value;
                 const newVal2 = newPass2.value;
-
                 if (newVal.length < 4) { setPassMsg('Новый пароль минимум 4 символа.', 'err'); return; }
                 if (newVal !== newVal2) { setPassMsg('Пароли не совпадают.', 'err'); return; }
-
                 const users = loadUsers();
                 const u = users.find(x => x.email === normEmail(s.email));
                 if (!u) { setPassMsg('Пользователь не найден.', 'err'); return; }
-
                 const oldHash = await hashPassword(oldVal);
                 if (u.passHash !== oldHash) { setPassMsg('Текущий пароль неверный.', 'err'); return; }
-
                 u.passHash = await hashPassword(newVal);
                 saveUsers(users);
                 oldPass.value = ''; newPass.value = ''; newPass2.value = '';

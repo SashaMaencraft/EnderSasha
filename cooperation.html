@@ -9,24 +9,58 @@
     <link rel="apple-touch-icon" href="logo.png">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-        body {
-            font-family: 'Segoe UI', system-ui, sans-serif;
-            background: #000; min-height: 100vh; overflow-x: hidden; color: #fff;
-            -webkit-tap-highlight-color: transparent;
-            -webkit-font-smoothing: antialiased;
-        }
+        html, body { background: #000; }
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    min-height: 100vh; overflow-x: hidden; color: #fff;
+    -webkit-tap-highlight-color: transparent;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255,79,154,0.22), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(79,155,255,0.22), transparent 42%),
+        radial-gradient(circle at 55% 45%, rgba(168,85,247,0.16), transparent 45%),
+        #050505;
+    background-size: cover;
+    background-attachment: fixed;
+}
+@media (max-width: 768px) { body { background-attachment: scroll; background-size: 150%; } }
 
-        .dark-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); pointer-events: none; z-index: 0; }
+.dark-overlay { background: rgba(0,0,0,0.28) !important; }
+.gradient-orb { opacity: 0.4; }
+.topbar { background: linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 100%) !important; }
+.nav-menu { background: rgba(10,10,10,0.88) !important; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+
+.anime-card {
+    background: rgba(13, 13, 13, 0.62) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+.control-panel {
+    background: rgba(20, 20, 20, 0.55) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+@media (max-width: 768px) {
+    .gradient-orb { display: none !important; }
+    .dark-overlay { background: rgba(0,0,0,0.45) !important; }
+    .nav-menu { background: rgba(10,10,10,0.96) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+    .anime-card {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(15,15,15,0.88) !important;
+    }
+    .control-panel { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(15,15,15,0.85) !important; }
+}
+        .dark-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.35); pointer-events: none; z-index: 0; }
         .gradient-orb { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0; }
-        .orb1 { width: 500px; height: 500px; background: radial-gradient(circle, #2a2a2a 0%, #0a0a0a 70%); top: -150px; left: -150px; animation: float1 18s infinite alternate; opacity: 0.9; }
-        .orb2 { width: 450px; height: 450px; background: radial-gradient(circle, #3a3a3a 0%, #0d0d0d 70%); bottom: -150px; right: -100px; animation: float2 22s infinite alternate; opacity: 0.8; }
-        .orb3 { width: 400px; height: 400px; background: radial-gradient(circle, #1f1f1f 0%, #000 70%); top: 40%; left: 60%; animation: float3 20s infinite alternate; opacity: 0.7; }
+        .orb1 { width: 500px; height: 500px; background: radial-gradient(circle, #2a2a2a 0%, #0a0a0a 70%); top: -150px; left: -150px; animation: float1 18s infinite alternate; opacity: 0.7; }
+        .orb2 { width: 450px; height: 450px; background: radial-gradient(circle, #3a3a3a 0%, #0d0d0d 70%); bottom: -150px; right: -100px; animation: float2 22s infinite alternate; opacity: 0.6; }
+        .orb3 { width: 400px; height: 400px; background: radial-gradient(circle, #1f1f1f 0%, #000 70%); top: 40%; left: 60%; animation: float3 20s infinite alternate; opacity: 0.5; }
         @keyframes float1 { to { transform: translate(120px, 100px) scale(1.2); } }
         @keyframes float2 { to { transform: translate(-100px, -80px) scale(1.3); } }
         @keyframes float3 { to { transform: translate(-140px, 120px) scale(0.9); } }
 
-        .topbar { position: fixed; top: 0; left: 0; width: 100%; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%); }
+        .topbar { position: fixed; top: 0; left: 0; width: 100%; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 100%); }
         .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
         .logo img { height: 42px; width: auto; display: block; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6)); transition: transform 0.3s ease; }
         .logo:hover img { transform: scale(1.06) rotate(-2deg); }
@@ -78,10 +112,8 @@
         .coop-intro strong { color: #ffd166; }
 
         .coop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
-        .coop-card { position: relative; background: linear-gradient(180deg, rgba(20,20,20,0.95) 0%, rgba(10,10,10,0.95) 100%); border: 1px solid rgba(255,255,255,0.07); border-radius: 22px; padding: 26px 24px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; isolation: isolate; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s ease, border-color 0.45s ease; }
-        .coop-card::before { content: ''; position: absolute; inset: 0; border-radius: 22px; padding: 1.5px; background: linear-gradient(135deg, rgba(255,79,154,0.35), rgba(168,85,247,0.25), rgba(79,155,255,0.35)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0.7; transition: opacity 0.45s ease; pointer-events: none; z-index: 3; }
+        .coop-card { position: relative; background: rgba(15,15,15,0.75); border: 1px solid rgba(255,255,255,0.07); border-radius: 22px; padding: 26px 24px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s ease, border-color 0.45s ease; }
         .coop-card:hover { transform: translateY(-8px); box-shadow: 0 30px 70px rgba(255,79,154,0.18), 0 16px 40px rgba(0,0,0,0.7); border-color: rgba(255,255,255,0.14); }
-        .coop-card:hover::before { opacity: 1; }
         .coop-card .icon { font-size: 2.2rem; line-height: 1; margin-bottom: 4px; filter: drop-shadow(0 6px 18px rgba(0,0,0,0.6)); }
         .coop-card h3 { font-size: 1.1rem; font-weight: 700; color: #fff; }
         .coop-card p { font-size: 0.9rem; color: rgba(255,255,255,0.55); line-height: 1.55; }
@@ -89,10 +121,10 @@
         .coop-card ul li { font-size: 0.82rem; color: rgba(255,255,255,0.65); display: flex; align-items: flex-start; gap: 8px; }
         .coop-card ul li::before { content: '▹'; color: #ff4f9a; flex-shrink: 0; }
 
-        /* ===== ПАРТНЁРСКИЕ КАРТОЧКИ ===== */
+        /* ===== ПАРТНЁРСКИЕ КАРТОЧКИ (как в Студии и тайтлы) ===== */
         .partner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-        .partner-card { position: relative; display: flex; align-items: center; gap: 16px; padding: 20px 22px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; text-decoration: none; color: #fff; transition: all 0.35s ease; overflow: hidden; }
-        .partner-card:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,79,154,0.35); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.6); }
+        .partner-card { position: relative; display: flex; align-items: center; gap: 16px; padding: 20px 22px; background: rgba(15,15,15,0.75); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; text-decoration: none; color: #fff; transition: all 0.35s ease; overflow: hidden; }
+        .partner-card:hover { background: rgba(25,25,25,0.85); border-color: rgba(255,79,154,0.35); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.6); }
         .partner-card .p-ico { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; flex-shrink: 0; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); }
         .partner-card .p-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
         .partner-card .p-body strong { font-size: 1rem; font-weight: 700; }
@@ -100,36 +132,12 @@
         .partner-card .p-arrow { margin-left: auto; font-size: 1.1rem; color: #ff4f9a; flex-shrink: 0; transition: transform 0.3s ease; }
         .partner-card:hover .p-arrow { transform: translateX(4px); }
 
-        .ad-partner { cursor: pointer; border-color: rgba(0,255,200,0.35); }
-        .ad-partner:hover { border-color: rgba(0,255,200,0.7); box-shadow: 0 16px 40px rgba(0,255,200,0.14), 0 16px 40px rgba(0,0,0,0.6); }
-        .ad-partner .p-ico { color: #00ffc8; border-color: rgba(0,255,200,0.35); }
-        .ad-partner .p-arrow { color: #00ffc8; }
-        .ad-partner .p-body span { color: rgba(0,255,200,0.65); }
-
-        /* КНОПКА ВНУТРИ КАРТОЧКИ — кликабельная */
-        .ad-btn { position: relative; z-index: 5; pointer-events: auto; margin-top: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: 50px; border: 1px solid rgba(0,255,200,0.55); background: linear-gradient(135deg, #00ffc8 0%, #00d4ff 55%, #7dff8a 100%); background-size: 200% 200%; animation: adGradient 4s ease infinite; color: #001a16; font-weight: 800; font-size: 0.8rem; text-decoration: none; transition: transform 0.25s ease, box-shadow 0.3s ease; box-shadow: 0 8px 22px rgba(0,255,200,0.28); }
-        .ad-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,255,200,0.45); }
-        .ad-btn:active { transform: translateY(0); }
-        @keyframes adGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-
         .partner-note { font-size: 0.88rem; color: rgba(255,255,255,0.45); line-height: 1.55; margin-bottom: 18px; max-width: 760px; }
         .partner-note strong { color: #ffd166; }
 
-        /* ===== МОДАЛКА ===== */
-        .ad-modal { position: fixed; inset: 0; z-index: 1300; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,0.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-        .ad-modal.open { display: flex; }
-        .ad-modal-card { width: 100%; max-width: 440px; background: #050807; border: 1px solid rgba(0,255,200,0.3); border-radius: 18px; padding: 26px 24px 22px; box-shadow: 0 30px 80px rgba(0,0,0,0.95), 0 0 40px rgba(0,255,200,0.12); position: relative; animation: cardIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-        @keyframes cardIn { from { opacity: 0; transform: translateY(18px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-        .ad-modal-close { position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.12); background: rgba(20,20,20,0.8); color: #fff; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; }
-        .ad-modal-close:hover { background: rgba(255,255,255,0.14); }
-        .ad-modal-title { font-size: 1.3rem; font-weight: 800; color: #00ffc8; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
-        .ad-modal-text { font-size: 0.92rem; color: rgba(255,255,255,0.7); line-height: 1.6; margin-bottom: 18px; }
-        .ad-modal-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 13px; border-radius: 12px; background: linear-gradient(135deg, #00ffc8, #00d4ff 55%, #7dff8a); color: #001a16; font-weight: 800; text-decoration: none; font-size: 0.92rem; box-shadow: 0 10px 26px rgba(0,255,200,0.28); transition: transform 0.2s ease; }
-        .ad-modal-link:hover { transform: translateY(-2px); }
-
         .contacts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
-        .contact-card { display: flex; align-items: center; gap: 14px; padding: 18px 20px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; text-decoration: none; color: #fff; transition: all 0.3s; }
-        .contact-card:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,79,154,0.35); transform: translateY(-3px); }
+        .contact-card { display: flex; align-items: center; gap: 14px; padding: 18px 20px; background: rgba(15,15,15,0.7); border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; text-decoration: none; color: #fff; transition: all 0.3s; }
+        .contact-card:hover { background: rgba(25,25,25,0.85); border-color: rgba(255,79,154,0.35); transform: translateY(-3px); }
         .contact-card .ico { font-size: 1.6rem; }
         .contact-card .txt { display: flex; flex-direction: column; }
         .contact-card .txt strong { font-size: 0.95rem; }
@@ -150,7 +158,8 @@
 
         @media (max-width: 768px) {
             .gradient-orb { display: none; }
-            .dark-overlay { background: rgba(0, 0, 0, 0.6); }
+            body::after { display: none; }
+            .dark-overlay { background: rgba(0, 0, 0, 0.5); }
             .nav-links { display: none; }
             .topbar { padding: 14px 16px; }
             .burger { width: 44px; height: 44px; backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(20, 20, 20, 0.9); }
@@ -238,21 +247,20 @@
             <p>Мы открыты к партнёрству: реклама, интеграции, совместные проекты и медиа-поддержка. Расскажите о своей идее — обсудим условия.</p>
         </div>
 
-        <!-- РЕКЛАМА -->
+        <!-- РЕКЛАМА — карточка как в «Студии и тайтлы» -->
         <h2 class="section-title"><span class="badge badge-ad">Реклама</span> Партнёрские размещения</h2>
         <p class="coop-intro">
-            Отдельная категория — <strong>рекламные размещения</strong>. Здесь публикуются партнёрские ссылки и промо-материалы. Нажмите на карточку, чтобы прочитать описание и перейти.
+            Отдельная категория — <strong>рекламные размещения</strong>. Здесь публикуются партнёрские ссылки и промо-материалы.
         </p>
         <div class="partner-grid">
-            <div class="partner-card ad-partner" id="adTurboCard" tabindex="0" aria-label="Реклама: Turbo VPN">
+            <a href="https://turbo-vps.space/" target="_blank" rel="noopener" class="partner-card reveal">
                 <span class="p-ico">⚡</span>
                 <span class="p-body">
                     <strong>Turbo VPN</strong>
                     <span>Быстрый VPN для стабильного подключения</span>
-                    <a href="https://turbo-vps.space/" target="_blank" rel="noopener" class="ad-btn" id="adTurboBtn">Перейти на Turbo VPN →</a>
                 </span>
                 <span class="p-arrow">→</span>
-            </div>
+            </a>
         </div>
 
         <!-- ЧТО ПРЕДЛАГАЕМ -->
@@ -345,19 +353,6 @@
         </div>
     </main>
 
-    <div class="ad-modal" id="adModal" aria-hidden="true">
-        <div class="ad-modal-card" role="dialog" aria-modal="true" aria-labelledby="adModalTitle">
-            <button type="button" class="ad-modal-close" id="adModalClose" aria-label="Закрыть">✕</button>
-            <div class="ad-modal-title" id="adModalTitle">⚡ Turbo VPN — реклама</div>
-            <div class="ad-modal-text">
-                Быстрый VPN для стабильного и безопасного подключения. Простая настройка, удобный интерфейс и доступ к сети без лишних сложностей. Перейдите по ссылке, чтобы посмотреть условия и подключиться.
-            </div>
-            <a href="https://turbo-vps.space/" target="_blank" rel="noopener" class="ad-modal-link">
-                Открыть Turbo VPN →
-            </a>
-        </div>
-    </div>
-
     <footer class="site-footer">
         <p>© <span id="year"></span> Black Gradient Eye — <a href="index.html">На главную</a></p>
     </footer>
@@ -415,45 +410,6 @@
                     el.classList.add('visible');
                 });
             }, 300);
-
-            var adCard = document.getElementById('adTurboCard');
-            var adModal = document.getElementById('adModal');
-            var adModalClose = document.getElementById('adModalClose');
-
-            function openAdModal() {
-                if (adModal) {
-                    adModal.classList.add('open');
-                    adModal.setAttribute('aria-hidden', 'false');
-                }
-            }
-            function closeAdModal() {
-                if (adModal) {
-                    adModal.classList.remove('open');
-                    adModal.setAttribute('aria-hidden', 'true');
-                }
-            }
-
-            if (adCard) {
-                adCard.addEventListener('click', function(e) {
-                    if (e.target.closest('.ad-btn')) return; // клик по кнопке — пусть переходит
-                    openAdModal();
-                });
-                adCard.addEventListener('keydown', function(e) {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        openAdModal();
-                    }
-                });
-            }
-            if (adModalClose) adModalClose.addEventListener('click', closeAdModal);
-            if (adModal) {
-                adModal.addEventListener('click', function(e) {
-                    if (e.target === adModal) closeAdModal();
-                });
-            }
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && adModal && adModal.classList.contains('open')) closeAdModal();
-            });
 
             var yearEl = document.getElementById('year');
             if (yearEl) yearEl.textContent = new Date().getFullYear();
