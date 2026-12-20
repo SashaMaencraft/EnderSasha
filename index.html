@@ -69,6 +69,78 @@
         @keyframes animeBounce { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-4px) rotate(8deg); } }
         @keyframes animePulse { 0%, 100% { transform: translateY(-50%) scale(1); opacity: 0.7; } 50% { transform: translateY(-50%) scale(1.35); opacity: 1; } }
 
+        /* ===== MINECRAFT DOCK СПРАВА (КОМПАКТНО) ===== */
+        .mc-dock { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 110; display: flex; align-items: center; justify-content: flex-end; flex-direction: row-reverse; }
+        .mc-tab {
+            width: 34px; height: 76px;
+            border-radius: 14px 0 0 14px;
+            background: linear-gradient(180deg, #3b7a2e, #1f4a1a);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-right: none;
+            color: #fff; cursor: pointer;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 4px;
+            box-shadow: -4px 0 14px rgba(0,0,0,0.5);
+            transition: all 0.3s ease;
+            font-size: 0.6rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+            writing-mode: vertical-rl; text-orientation: mixed;
+        }
+        .mc-tab:hover { background: linear-gradient(180deg, #4f9a3f, #2a6022); box-shadow: -6px 0 18px rgba(0,0,0,0.65); }
+
+        .mc-panel {
+            position: fixed;
+            right: 0; top: 50%;
+            transform: translate(110%, -50%);
+            width: 270px;
+            max-width: 84vw;
+            background: rgba(12, 12, 12, 0.95);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-right: none;
+            border-radius: 16px 0 0 16px;
+            padding: 14px 14px 14px 14px;
+            box-shadow: -10px 0 34px rgba(0,0,0,0.8);
+            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
+            opacity: 0; pointer-events: none; z-index: 111;
+        }
+        .mc-panel.open { transform: translate(0, -50%); opacity: 1; pointer-events: auto; }
+        .mc-panel::before { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 3px; border-radius: 0 16px 16px 0; background: linear-gradient(180deg, #ff4f9a, #a855f7 50%, #4f9bff); }
+
+        .mc-title { display: flex; align-items: center; gap: 8px; font-size: 0.98rem; font-weight: 800; margin-bottom: 4px; }
+        .mc-title .mc-ico { font-size: 1.15rem; }
+        .mc-sub { font-size: 0.7rem; color: rgba(255,255,255,0.45); margin-bottom: 10px; line-height: 1.4; }
+
+        .mc-row { display: flex; justify-content: space-between; gap: 8px; padding: 7px 9px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; font-size: 0.75rem; margin-bottom: 7px; }
+        .mc-row span:first-child { color: rgba(255,255,255,0.45); }
+        .mc-row span:last-child { color: #fff; font-weight: 700; text-align: right; word-break: break-all; }
+        .mc-copy { background: none; border: none; color: #6bb5ff; cursor: pointer; font-family: inherit; font-size: 0.68rem; text-decoration: underline; margin-left: 4px; }
+        .mc-copy:hover { color: #fff; }
+
+        .mc-mods-title { font-size: 0.68rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.55); margin: 10px 0 5px; }
+        .mc-mods { list-style: none; display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+        .mc-mods li { display: flex; align-items: flex-start; gap: 6px; font-size: 0.72rem; color: rgba(255,255,255,0.75); background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 7px; padding: 5px 7px; line-height: 1.3; }
+        .mc-mods li::before { content: '▹'; color: #4ade80; flex-shrink: 0; }
+        .mc-mods li small { display: block; color: rgba(255,255,255,0.35); font-size: 0.6rem; margin-top: 1px; word-break: break-all; }
+
+        .mc-download {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            width: 100%; padding: 10px 12px; border-radius: 10px;
+            background: linear-gradient(135deg, #4ade80, #22c55e 55%, #16a34a);
+            color: #001a0a; font-weight: 800; font-size: 0.8rem;
+            text-decoration: none; border: none; cursor: pointer;
+            box-shadow: 0 8px 20px rgba(74,222,128,0.3);
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+            margin-bottom: 8px;
+        }
+        .mc-download:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(74,222,128,0.45); }
+
+        .mc-mods-files { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+        .mc-file-link { font-size: 0.66rem; color: #6bb5ff; text-decoration: underline; word-break: break-all; }
+        .mc-file-link:hover { color: #fff; }
+
+        .mc-note { font-size: 0.62rem; color: rgba(255,255,255,0.35); line-height: 1.4; }
+        .mc-close { position: absolute; top: 8px; left: 8px; width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.12); background: rgba(20,20,20,0.85); color: #fff; cursor: pointer; font-size: 0.75rem; display: flex; align-items: center; justify-content: center; }
+        .mc-close:hover { background: rgba(255,255,255,0.14); }
+
         .hero { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 20px 40px; }
         .eye-container { position: relative; width: 320px; height: 180px; display: flex; justify-content: center; align-items: center; margin-bottom: 50px; animation: blink 5s infinite; }
         .eye-white { width: 100%; height: 100%; background: #fff; position: relative; overflow: hidden; box-shadow: 0 0 60px rgba(255, 255, 255, 0.1); clip-path: ellipse(50% 50% at 50% 50%); }
@@ -207,6 +279,8 @@
             .auth-card, .profile-card { padding: 20px 16px 18px; background: rgba(15,15,15,0.88); backdrop-filter: none; -webkit-backdrop-filter: none; }
             .auth-socials { grid-template-columns: 1fr 1fr 1fr; }
             .auth-social { font-size: 0.72rem; padding: 10px 6px; }
+            .mc-panel { background: rgba(12,12,12,0.98); backdrop-filter: none; -webkit-backdrop-filter: none; width: 240px; padding: 12px; }
+            .mc-tab { width: 30px; height: 68px; font-size: 0.55rem; }
         }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
     </style>
@@ -254,6 +328,67 @@
             <span class="anime-heart">💖</span>
         </a>
     </nav>
+
+    <!-- Minecraft выдвижное окно СПРАВА (компактное) -->
+    <div class="mc-dock">
+        <button type="button" class="mc-tab" id="mcTab" aria-label="Minecraft сервер">MC</button>
+        <div class="mc-panel" id="mcPanel" aria-hidden="true">
+            <button type="button" class="mc-close" id="mcClose" aria-label="Закрыть">✕</button>
+            <div class="mc-title"><span class="mc-ico">⛏️</span> Moon House</div>
+            <div class="mc-sub">Наш Minecraft-сервер. Заходи, играй с нами!</div>
+            <div class="mc-row"><span>IP</span><span>moon-house.mc-join.me <button type="button" class="mc-copy" id="mcCopy">копировать</button></span></div>
+            <div class="mc-row"><span>Версия</span><span>1.21.4</span></div>
+            <div class="mc-mods-title">Моды (мини-сборка)</div>
+            <ul class="mc-mods">
+                <li>
+                    <div>
+                        PatPat [Mod &amp; Plugin]
+                        <small>PatPat-1.3.1+1.21.4+fabric.jar</small>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        Simple Voice Chat
+                        <small>voicechat-fabric-1.21.4-2.6.21.jar</small>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        Fabric API
+                        <small>fabric-api-0.119.4+1.21.4.jar</small>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        Mod Menu + Fabric API + Text Placeholder API
+                        <small>modmenu-13.0.4.jar · fabric-api · placeholder-api-2.5.2+1.21.3.jar</small>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        3D Skin Layers + Fabric API
+                        <small>skinlayers3d-fabric-1.12.0-mc1.21.4.jar</small>
+                    </div>
+                </li>
+            </ul>
+
+            <a href="modes/Архив ZIP - WinRAR.zip" download class="mc-download">
+                ⬇️ Скачать мини-сборку (ZIP)
+            </a>
+
+            <div class="mc-mods-title" style="margin-top:0;">Скачать по отдельности</div>
+            <div class="mc-mods-files">
+                <a class="mc-file-link" href="modes/fabric-api-0.119.4+1.21.4.jar" download>fabric-api-0.119.4+1.21.4.jar</a>
+                <a class="mc-file-link" href="modes/modmenu-13.0.4.jar" download>modmenu-13.0.4.jar</a>
+                <a class="mc-file-link" href="modes/PatPat-1.3.1+1.21.4+fabric.jar" download>PatPat-1.3.1+1.21.4+fabric.jar</a>
+                <a class="mc-file-link" href="modes/placeholder-api-2.5.2+1.21.3.jar" download>placeholder-api-2.5.2+1.21.3.jar</a>
+                <a class="mc-file-link" href="modes/skinlayers3d-fabric-1.12.0-mc1.21.4.jar" download>skinlayers3d-fabric-1.12.0-mc1.21.4.jar</a>
+                <a class="mc-file-link" href="modes/voicechat-fabric-1.21.4-2.6.21.jar" download>voicechat-fabric-1.21.4-2.6.21.jar</a>
+            </div>
+
+            <div class="mc-note">ZIP и моды лежат в папке <b>modes/</b> рядом с сайтом.</div>
+        </div>
+    </div>
 
     <div class="secret-panel" id="secretPanel">
         <div class="secret-title">👁️ Секреты этого сайта</div>
@@ -606,6 +741,8 @@
             if (e.key === 'Escape') {
                 if (authModal && authModal.classList.contains('open')) closeAuthModal();
                 if (profileModal && profileModal.classList.contains('open')) closeProfileModal();
+                var mcPanelEsc = document.getElementById('mcPanel');
+                if (mcPanelEsc && mcPanelEsc.classList.contains('open')) mcPanelEsc.classList.remove('open');
             }
         });
 
@@ -763,6 +900,75 @@
                 }
             });
         }
+
+        // ===== MINECRAFT DOCK СПРАВА =====
+        (function () {
+            const tab = document.getElementById('mcTab');
+            const panel = document.getElementById('mcPanel');
+            const closeBtn = document.getElementById('mcClose');
+            const copyBtn = document.getElementById('mcCopy');
+            const ip = 'moon-house.mc-join.me';
+
+            if (!tab || !panel) return;
+
+            let hoverTimer = null;
+            function openPanel() { panel.classList.add('open'); panel.setAttribute('aria-hidden', 'false'); }
+            function closePanel() { panel.classList.remove('open'); panel.setAttribute('aria-hidden', 'true'); }
+
+            tab.addEventListener('mouseenter', function () {
+                if (window.matchMedia('(hover: hover)').matches) {
+                    clearTimeout(hoverTimer);
+                    openPanel();
+                }
+            });
+            function scheduleClose() {
+                if (!window.matchMedia('(hover: hover)').matches) return;
+                clearTimeout(hoverTimer);
+                hoverTimer = setTimeout(function () {
+                    if (!panel.matches(':hover')) closePanel();
+                }, 260);
+            }
+            tab.addEventListener('mouseleave', scheduleClose);
+            panel.addEventListener('mouseenter', function () { clearTimeout(hoverTimer); });
+            panel.addEventListener('mouseleave', scheduleClose);
+
+            tab.addEventListener('click', function (e) {
+                e.preventDefault();
+                if (panel.classList.contains('open')) closePanel(); else openPanel();
+            });
+
+            if (closeBtn) closeBtn.addEventListener('click', closePanel);
+
+            document.addEventListener('click', function (e) {
+                if (!panel.classList.contains('open')) return;
+                if (!panel.contains(e.target) && !tab.contains(e.target)) closePanel();
+            });
+
+            if (copyBtn) {
+                copyBtn.addEventListener('click', function () {
+                    function done() {
+                        const old = copyBtn.textContent;
+                        copyBtn.textContent = 'скопировано';
+                        setTimeout(function () { copyBtn.textContent = old; }, 1400);
+                    }
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(ip).then(done).catch(function () {});
+                    } else {
+                        const ta = document.createElement('textarea');
+                        ta.value = ip;
+                        document.body.appendChild(ta);
+                        ta.select();
+                        try { document.execCommand('copy'); } catch (e) {}
+                        document.body.removeChild(ta);
+                        done();
+                    }
+                });
+            }
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && panel.classList.contains('open')) closePanel();
+            });
+        })();
 
         applySessionToUI();
     })();
