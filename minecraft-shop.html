@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<title>Магазин Minecraft — VIP | Black Gradient Eye</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { background: #000; }
+    body {
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        min-height: 100vh; overflow-x: hidden; color: #fff;
+        -webkit-tap-highlight-color: transparent;
+        background:
+            radial-gradient(circle at 15% 20%, rgba(255,79,154,0.22), transparent 42%),
+            radial-gradient(circle at 85% 80%, rgba(79,155,255,0.22), transparent 42%),
+            radial-gradient(circle at 55% 45%, rgba(168,85,247,0.16), transparent 45%),
+            #050505;
+        background-size: cover;
+        background-attachment: fixed;
+    }
+    @media (max-width: 768px) { body { background-attachment: scroll; background-size: 150%; } }
+
+    .dark-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.28); pointer-events: none; z-index: 0; }
+    @media (max-width: 768px) { .dark-overlay { background: rgba(0,0,0,0.45); } }
+
+    .topbar { position: fixed; top: 0; left: 0; width: 100%; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 100%); }
+    .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+    .logo img { height: 42px; width: auto; display: block; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6)); transition: transform 0.3s ease; }
+    .logo:hover img { transform: scale(1.06) rotate(-2deg); }
+    .logo .logo-text { font-size: 1.1rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; background: linear-gradient(135deg, #fff 0%, #888 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .nav-desktop { display: flex; align-items: center; gap: 30px; }
+    .nav-links { display: flex; gap: 30px; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.95rem; font-weight: 400; letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s; position: relative; }
+    .nav-links a:hover, .nav-links a.active { color: #fff; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 1px; background: #fff; transition: width 0.3s; }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .burger { width: 48px; height: 48px; background: rgba(20,20,20,0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; transition: all 0.3s ease; }
+    .burger:hover { background: rgba(40,40,40,0.9); transform: scale(1.05); border-color: rgba(255,255,255,0.25); }
+    .burger span { width: 22px; height: 2px; background: #fff; border-radius: 2px; transition: all 0.4s cubic-bezier(0.68,-0.55,0.27,1.55); }
+    .burger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .burger.open span:nth-child(2) { opacity: 0; transform: translateX(20px); }
+    .burger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+    .nav-menu { position: fixed; top: 90px; right: 40px; width: 280px; background: rgba(10,10,10,0.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; display: flex; flex-direction: column; padding: 20px; gap: 10px; transform: translateY(-20px); opacity: 0; pointer-events: none; transition: all 0.4s cubic-bezier(0.68,-0.55,0.27,1.55); z-index: 99; box-shadow: 0 20px 60px rgba(0,0,0,0.8); }
+    .nav-menu.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    .nav-menu a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 1rem; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; padding: 12px 16px; border-radius: 8px; transition: all 0.3s; display: block; }
+    .nav-menu a:hover, .nav-menu a.active { background: rgba(255,255,255,0.08); color: #fff; padding-left: 24px; }
+    @media (max-width: 768px) {
+        .nav-links { display: none; }
+        .topbar { padding: 14px 16px; }
+        .burger { width: 44px; height: 44px; background: rgba(20,20,20,0.9); }
+        .nav-menu { right: 12px; top: 72px; width: calc(100% - 24px); background: rgba(10,10,10,0.96); padding: 16px; }
+        .logo img { height: 34px; }
+        .logo .logo-text { display: none; }
+    }
+
+    .shop-page { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 140px 24px 100px; }
+    .page-head { text-align: center; margin-bottom: 48px; animation: fadeUp 1s ease-out; }
+    .page-head h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; background: linear-gradient(180deg, #fff 0%, #555 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -1px; margin-bottom: 16px; }
+    .page-head p { color: rgba(255,255,255,0.5); font-size: 1.1rem; font-weight: 300; line-height: 1.6; }
+
+    .vip-card {
+        position: relative; max-width: 640px; margin: 0 auto;
+        background: rgba(13,13,13,0.62); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255,255,255,0.08); border-radius: 28px; overflow: hidden;
+        box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+        animation: fadeUp 1s ease-out;
+    }
+    .vip-card::before {
+        content: ''; position: absolute; inset: 0; border-radius: 28px; padding: 2px;
+        background: linear-gradient(135deg, #ff4f9a, #a855f7, #4f9bff, #ffd166);
+        background-size: 300% 300%; animation: borderShift 6s ease infinite;
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; z-index: 3;
+    }
+    @keyframes borderShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+    .vip-top { position: relative; padding: 44px 32px 28px; text-align: center; background: radial-gradient(circle at 50% 0%, rgba(255,209,102,0.18), transparent 70%); }
+    .vip-icon { font-size: 4.2rem; line-height: 1; display: block; margin-bottom: 14px; filter: drop-shadow(0 8px 24px rgba(255,209,102,0.4)); animation: floatY 3s ease-in-out infinite; }
+    @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .vip-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.7rem; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; padding: 7px 16px; border-radius: 50px; color: #000; background: linear-gradient(135deg, #ffd166 0%, #ff9f43 50%, #ff5fa8 100%); background-size: 200% 200%; animation: shimmer 3s ease infinite; box-shadow: 0 0 16px rgba(255,159,67,0.6), 0 0 32px rgba(255,95,168,0.35); border: 1px solid rgba(255,255,255,0.4); margin-bottom: 18px; }
+    @keyframes shimmer { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    .vip-title { font-size: 2rem; font-weight: 800; margin-bottom: 8px; background: linear-gradient(180deg, #fff 0%, #ffd166 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .vip-subtitle { color: rgba(255,255,255,0.55); font-size: 0.95rem; line-height: 1.5; }
+
+    .vip-price { text-align: center; margin: 8px 0 24px; }
+    .vip-price .amount { font-size: 3rem; font-weight: 900; letter-spacing: -1px; background: linear-gradient(135deg, #ffd166, #ff9f43); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .vip-price .currency { font-size: 1.1rem; font-weight: 700; color: rgba(255,255,255,0.6); margin-left: 6px; }
+    .vip-price .old { display: block; margin-top: 4px; font-size: 0.85rem; color: rgba(255,255,255,0.35); text-decoration: line-through; }
+
+    .vip-features { list-style: none; padding: 0 32px 8px; display: flex; flex-direction: column; gap: 12px; }
+    .vip-features li { display: flex; align-items: flex-start; gap: 12px; font-size: 0.95rem; color: rgba(255,255,255,0.8); line-height: 1.45; }
+    .vip-features li .check { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: rgba(74,222,128,0.15); border: 1px solid rgba(74,222,128,0.4); color: #4ade80; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 900; margin-top: 1px; }
+
+    .vip-actions { padding: 28px 32px 36px; display: flex; flex-direction: column; gap: 12px; }
+    .buy-btn {
+        width: 100%; padding: 16px 24px; border: none; border-radius: 16px; cursor: pointer;
+        font-size: 1.05rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #000;
+        background: linear-gradient(135deg, #ffd166 0%, #ff9f43 50%, #ff5fa8 100%);
+        background-size: 200% 200%; animation: shimmer 4s ease infinite;
+        box-shadow: 0 12px 34px rgba(255,159,67,0.45);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .buy-btn:hover { transform: translateY(-3px) scale(1.01); box-shadow: 0 18px 44px rgba(255,159,67,0.65); }
+    .buy-btn:active { transform: translateY(0) scale(0.99); }
+    .note { text-align: center; font-size: 0.8rem; color: rgba(255,255,255,0.4); line-height: 1.5; }
+    .note a { color: #ffd166; text-decoration: underline; }
+
+    /* Модальное окно */
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+    .modal.open { opacity: 1; pointer-events: auto; }
+    .modal-box { width: 100%; max-width: 460px; background: rgba(15,15,15,0.95); border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; padding: 28px; box-shadow: 0 30px 80px rgba(0,0,0,0.8); transform: translateY(20px); transition: transform 0.3s ease; }
+    .modal.open .modal-box { transform: translateY(0); }
+    .modal-box h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 6px; }
+    .modal-box p { color: rgba(255,255,255,0.55); font-size: 0.9rem; margin-bottom: 20px; line-height: 1.5; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 8px; }
+    .field input { width: 100%; padding: 13px 16px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; color: #fff; font-size: 1rem; outline: none; transition: all 0.3s; }
+    .field input:focus { border-color: #ffd166; box-shadow: 0 0 15px rgba(255,209,102,0.3); }
+    .modal-actions { display: flex; gap: 10px; margin-top: 8px; }
+    .modal-actions button { flex: 1; padding: 13px 16px; border-radius: 12px; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: all 0.25s ease; border: 1px solid; }
+    .btn-cancel { background: transparent; color: rgba(255,255,255,0.7); border-color: rgba(255,255,255,0.2); }
+    .btn-cancel:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .btn-confirm { background: linear-gradient(135deg, #ffd166, #ff9f43); color: #000; border-color: transparent; }
+    .btn-confirm:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(255,159,67,0.5); }
+    .modal-success { text-align: center; }
+    .modal-success .big { font-size: 3rem; margin-bottom: 12px; }
+    .modal-success .copy-row { display: flex; gap: 8px; margin-top: 16px; }
+    .modal-success .copy-row input { flex: 1; padding: 12px 14px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; color: #fff; font-size: 0.85rem; }
+    .modal-success .copy-row button { padding: 12px 16px; border-radius: 10px; border: none; background: #ffd166; color: #000; font-weight: 700; cursor: pointer; }
+
+    .site-footer { position: relative; z-index: 1; text-align: center; padding: 40px 20px; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 40px; }
+    .site-footer p { color: rgba(255,255,255,0.3); font-size: 0.85rem; }
+    .site-footer a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.3s; }
+    .site-footer a:hover { color: #fff; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 768px) {
+        .shop-page { padding: 100px 14px 60px; }
+        .page-head h1 { font-size: 1.8rem; }
+        .page-head p { font-size: 0.92rem; }
+        .vip-top { padding: 32px 20px 20px; }
+        .vip-title { font-size: 1.5rem; }
+        .vip-price .amount { font-size: 2.4rem; }
+        .vip-features { padding: 0 20px 4px; }
+        .vip-features li { font-size: 0.88rem; }
+        .vip-actions { padding: 20px 20px 28px; }
+        .buy-btn { padding: 15px 18px; font-size: 0.95rem; }
+        .modal-box { padding: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+</style>
+</head>
+<body>
+    <div class="dark-overlay"></div>
+
+    <header class="topbar">
+        <a href="index.html" class="logo" aria-label="Black Gradient Eye — на главную">
+            <img src="logo.png" alt="Black Gradient Eye">
+            <span class="logo-text">EYE</span>
+        </a>
+        <div class="nav-desktop">
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="projects.html">Проекты</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+                <li><a href="donate.html">Донаты</a></li>
+                <li><a href="blog.html">Блог</a></li>
+                <li><a href="support.html">Поддержка</a></li>
+                <li><a href="max.html">MAX</a></li>
+                <li><a href="cooperation.html">Сотрудничество</a></li>
+            </ul>
+            <div class="burger" id="burger"><span></span><span></span><span></span></div>
+        </div>
+    </header>
+
+    <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Главная</a>
+        <a href="about.html">О нас</a>
+        <a href="projects.html">Проекты</a>
+        <a href="contacts.html">Контакты</a>
+        <a href="donate.html">Донаты</a>
+        <a href="blog.html">Блог</a>
+        <a href="support.html">Поддержка</a>
+        <a href="max.html">MAX</a>
+        <a href="cooperation.html">Сотрудничество</a>
+    </nav>
+
+    <main class="shop-page">
+        <div class="page-head">
+            <h1>🛒 Магазин Minecraft</h1>
+            <p>Единственный донат-товар — <strong>VIP</strong>. Всё честно, без лишнего.</p>
+        </div>
+
+        <section class="vip-card" aria-label="VIP">
+            <div class="vip-top">
+                <span class="vip-icon">👑</span>
+                <span class="vip-badge">Только один товар</span>
+                <h2 class="vip-title">VIP</h2>
+                <p class="vip-subtitle">Привилегия для комфортной игры на сервере</p>
+            </div>
+
+            <div class="vip-price">
+                <span class="amount">199</span><span class="currency">₽</span>
+                <span class="old">299 ₽</span>
+            </div>
+
+            <ul class="vip-features">
+                <li><span class="check">✓</span> Цветной ник и префикс <strong>[VIP]</strong> в чате</li>
+                <li><span class="check">✓</span> Приоритетный вход при полном сервере</li>
+                <li><span class="check">✓</span> Доступ к команде <strong>/hat</strong> и <strong>/fly</strong> в лобби</li>
+                <li><span class="check">✓</span> +2 дополнительных дома (<strong>/sethome</strong>)</li>
+                <li><span class="check">✓</span> Бонусный набор ресурсов при первом входе</li>
+                <li><span class="check">✓</span> Привилегия навсегда, без подписки</li>
+            </ul>
+
+            <div class="vip-actions">
+                <button class="buy-btn" id="buyBtn">Купить VIP</button>
+                <p class="note">После оплаты привилегия выдаётся в течение 5 минут. Возникли вопросы — <a href="https://t.me/HeadSupportbot" target="_blank" rel="noopener">напишите в поддержку</a>.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальное окно оформления -->
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-box">
+            <div id="modalForm">
+                <h2 id="modalTitle">Оформление VIP</h2>
+                <p>Укажите ваш ник в Minecraft — привилегия будет выдана именно на него.</p>
+                <div class="field">
+                    <label for="nickInput">Ник в Minecraft</label>
+                    <input type="text" id="nickInput" placeholder="Например, Steve_2024" maxlength="16" autocomplete="off">
+                </div>
+                <div class="field">
+                    <label for="contactInput">Контакт для связи (Telegram / VK)</label>
+                    <input type="text" id="contactInput" placeholder="@username или ссылка" autocomplete="off">
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-cancel" id="cancelBtn" type="button">Отмена</button>
+                    <button class="btn-confirm" id="confirmBtn" type="button">Перейти к оплате</button>
+                </div>
+            </div>
+
+            <div id="modalSuccess" class="modal-success" style="display:none;">
+                <div class="big">✅</div>
+                <h2>Заявка создана</h2>
+                <p>Скопируйте текст заявки и отправьте его в поддержку — мы подтвердим оплату и выдадим VIP.</p>
+                <div class="copy-row">
+                    <input type="text" id="orderText" readonly>
+                    <button id="copyBtn" type="button">Копировать</button>
+                </div>
+                <div class="modal-actions" style="margin-top:16px;">
+                    <button class="btn-cancel" id="closeSuccessBtn" type="button">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p>© Black Gradient Eye. Все права защищены. <a href="index.html">На главную</a></p>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        const burger = document.getElementById('burger');
+        const navMenu = document.getElementById('navMenu');
+        burger.addEventListener('click', () => {
+            burger.classList.toggle('open');
+            navMenu.classList.toggle('open');
+        });
+        document.addEventListener('click', (e) => {
+            if (!burger.contains(e.target) && !navMenu.contains(e.target)) {
+                burger.classList.remove('open');
+                navMenu.classList.remove('open');
+            }
+        });
+
+        // Модальное окно
+        const modal = document.getElementById('modal');
+        const modalForm = document.getElementById('modalForm');
+        const modalSuccess = document.getElementById('modalSuccess');
+        const nickInput = document.getElementById('nickInput');
+        const contactInput = document.getElementById('contactInput');
+        const orderText = document.getElementById('orderText');
+
+        function openModal() {
+            modal.classList.add('open');
+            modalForm.style.display = '';
+            modalSuccess.style.display = 'none';
+            setTimeout(() => nickInput.focus(), 200);
+        }
+        function closeModal() {
+            modal.classList.remove('open');
+        }
+
+        document.getElementById('buyBtn').addEventListener('click', openModal);
+        document.getElementById('cancelBtn').addEventListener('click', closeModal);
+        document.getElementById('closeSuccessBtn').addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+        });
+
+        document.getElementById('confirmBtn').addEventListener('click', () => {
+            const nick = nickInput.value.trim();
+            const contact = contactInput.value.trim();
+
+            if (!nick) {
+                nickInput.style.borderColor = '#ff5f5f';
+                nickInput.focus();
+                return;
+            }
+            if (!/^[A-Za-z0-9_]{3,16}$/.test(nick)) {
+                nickInput.style.borderColor = '#ff5f5f';
+                nickInput.placeholder = '3–16 символов: латиница, цифры, _';
+                nickInput.value = '';
+                nickInput.focus();
+                return;
+            }
+            nickInput.style.borderColor = '';
+
+            const text = `Заявка на VIP\nНик: ${nick}\nКонтакт: ${contact || 'не указан'}\nТовар: VIP — 199 ₽`;
+            orderText.value = text;
+
+            modalForm.style.display = 'none';
+            modalSuccess.style.display = '';
+        });
+
+        document.getElementById('copyBtn').addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(orderText.value);
+                const btn = document.getElementById('copyBtn');
+                const old = btn.textContent;
+                btn.textContent = 'Скопировано ✓';
+                setTimeout(() => { btn.textContent = old; }, 1800);
+            } catch (e) {
+                orderText.select();
+                document.execCommand('copy');
+            }
+        });
+    </script>
+</body>
+</html>
