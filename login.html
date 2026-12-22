@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>Вход и регистрация — Black Gradient Eye</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { background: #000; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            min-height: 100vh; overflow-x: hidden; color: #fff;
+            -webkit-tap-highlight-color: transparent;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(255,79,154,0.22), transparent 42%),
+                radial-gradient(circle at 85% 80%, rgba(79,155,255,0.22), transparent 42%),
+                radial-gradient(circle at 55% 45%, rgba(168,85,247,0.16), transparent 45%),
+                #050505;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        @media (max-width: 768px) { body { background-attachment: scroll; background-size: 150%; } }
+
+        .dark-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.28); pointer-events: none; z-index: 0; }
+        .gradient-orb { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0; }
+        .orb1 { width: 500px; height: 500px; background: radial-gradient(circle, #2a2a2a 0%, #0a0a0a 70%); top: -150px; left: -150px; animation: float1 18s infinite alternate; opacity: 0.5; }
+        .orb2 { width: 450px; height: 450px; background: radial-gradient(circle, #3a3a3a 0%, #0d0d0d 70%); bottom: -150px; right: -100px; animation: float2 22s infinite alternate; opacity: 0.45; }
+        .orb3 { width: 400px; height: 400px; background: radial-gradient(circle, #1f1f1f 0%, #000 70%); top: 40%; left: 60%; animation: float3 20s infinite alternate; opacity: 0.4; }
+        @keyframes float1 { to { transform: translate(120px, 100px) scale(1.2); } }
+        @keyframes float2 { to { transform: translate(-100px, -80px) scale(1.3); } }
+        @keyframes float3 { to { transform: translate(-140px, 120px) scale(0.9); } }
+
+        .topbar { position: fixed; top: 0; left: 0; width: 100%; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 100%); }
+        .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+        .logo img { height: 42px; width: auto; display: block; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6)); transition: transform 0.3s ease; }
+        .logo:hover img { transform: scale(1.06) rotate(-2deg); }
+        .logo .logo-text { font-size: 1.1rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; background: linear-gradient(135deg, #fff 0%, #888 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .nav-desktop { display: flex; align-items: center; gap: 30px; }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.95rem; font-weight: 400; letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s; position: relative; }
+        .nav-links a:hover, .nav-links a.active { color: #fff; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 1px; background: #fff; transition: width 0.3s; }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .burger { width: 48px; height: 48px; background: rgba(20, 20, 20, 0.7); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; transition: all 0.3s ease; }
+        .burger:hover { background: rgba(40, 40, 40, 0.9); transform: scale(1.05); border-color: rgba(255,255,255,0.25); }
+        .burger span { width: 22px; height: 2px; background: #fff; border-radius: 2px; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); }
+        .burger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .burger.open span:nth-child(2) { opacity: 0; transform: translateX(20px); }
+        .burger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+        .nav-menu { position: fixed; top: 90px; right: 40px; width: 280px; background: rgba(10, 10, 10, 0.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; display: flex; flex-direction: column; padding: 20px; gap: 10px; transform: translateY(-20px); opacity: 0; pointer-events: none; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); z-index: 99; box-shadow: 0 20px 60px rgba(0,0,0,0.8); }
+        .nav-menu.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+        .nav-menu a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 1rem; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; padding: 12px 16px; border-radius: 8px; transition: all 0.3s; display: block; }
+        .nav-menu a:hover, .nav-menu a.active { background: rgba(255,255,255,0.08); color: #fff; padding-left: 24px; }
+
+        .auth-page {
+            position: relative; z-index: 1;
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            padding: 120px 20px 60px;
+        }
+        .auth-card {
+            width: 100%; max-width: 420px;
+            background: rgba(12, 12, 12, 0.72);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 18px;
+            padding: 28px 24px 24px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.95);
+            position: relative;
+            animation: cardIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+        @keyframes cardIn { from { opacity: 0; transform: translateY(20px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+        .auth-tabs { display: flex; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 4px; margin-bottom: 20px; }
+        .auth-tab { flex: 1; padding: 10px 12px; border-radius: 9px; border: none; background: transparent; color: rgba(255,255,255,0.55); font-family: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.25s; }
+        .auth-tab.active { background: rgba(255,255,255,0.12); color: #fff; }
+
+        .auth-title { text-align: center; font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; }
+        .auth-sub { text-align: center; font-size: 0.85rem; color: rgba(255,255,255,0.45); margin-bottom: 18px; }
+
+        .auth-form { display: flex; flex-direction: column; gap: 12px; }
+        .auth-field { position: relative; }
+        .auth-field input { width: 100%; padding: 13px 44px 13px 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; color: #fff; font-size: 0.95rem; font-family: inherit; outline: none; transition: all 0.25s; }
+        .auth-field input::placeholder { color: rgba(255,255,255,0.35); }
+        .auth-field input:focus { border-color: #ff4f9a; box-shadow: 0 0 0 3px rgba(255,79,154,0.18); background: rgba(255,255,255,0.06); }
+        .auth-eye { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: none; border: none; color: rgba(255,255,255,0.5); cursor: pointer; font-size: 1rem; border-radius: 8px; transition: all 0.25s; }
+        .auth-eye:hover { color: #fff; background: rgba(255,255,255,0.08); }
+        .auth-forgot { align-self: flex-end; font-size: 0.78rem; color: rgba(255,255,255,0.5); text-decoration: none; }
+        .auth-forgot:hover { color: #fff; text-decoration: underline; }
+
+        .auth-submit { width: 100%; padding: 14px; border: none; border-radius: 10px; background: linear-gradient(135deg, #ff4f9a, #a855f7 55%, #4f9bff); background-size: 200% 200%; animation: gradientMove 4s ease infinite; color: #fff; font-weight: 700; font-size: 0.98rem; font-family: inherit; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.3s ease; box-shadow: 0 10px 28px rgba(255,79,154,0.35); }
+        .auth-submit:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(255,79,154,0.5); }
+        .auth-submit:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+        @keyframes gradientMove { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        .auth-msg { min-height: 18px; font-size: 0.8rem; text-align: center; }
+        .auth-msg.ok { color: #4ade80; }
+        .auth-msg.err { color: #ff5f5f; }
+
+        .auth-divider { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.35); font-size: 0.75rem; margin: 16px 0 8px; }
+        .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.1); }
+        .auth-demo-note { text-align: center; font-size: 0.7rem; color: rgba(255,179,71,0.85); margin-bottom: 10px; }
+
+        .auth-socials { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+        .auth-social { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: #fff; text-decoration: none; font-size: 0.8rem; font-weight: 600; transition: all 0.25s; }
+        .auth-social:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.25); transform: translateY(-2px); }
+        .auth-social i { font-size: 1rem; }
+        .auth-social.google i { color: #ea4335; }
+        .auth-social.vk i { color: #4c75a3; }
+        .auth-social.tg i { color: #2e96d8; }
+        .auth-social .demo-badge { position: absolute; top: -7px; right: -4px; font-size: 0.55rem; font-weight: 800; letter-spacing: 0.5px; padding: 2px 5px; border-radius: 5px; background: #ffb347; color: #000; text-transform: uppercase; }
+
+        .auth-register-row { display: none; }
+        .auth-card[data-mode="register"] .auth-register-row { display: block; }
+        .auth-card[data-mode="register"] .auth-forgot { display: none; }
+
+        .auth-back { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.82rem; }
+        .auth-back:hover { color: #fff; }
+
+        .site-footer { position: relative; z-index: 1; text-align: center; padding: 40px 20px; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 40px; }
+        .site-footer p { color: rgba(255,255,255,0.3); font-size: 0.85rem; }
+        .site-footer a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.3s; }
+        .site-footer a:hover { color: #fff; }
+
+        @media (max-width: 768px) {
+            .gradient-orb { display: none !important; }
+            .dark-overlay { background: rgba(0,0,0,0.45); }
+            .nav-links { display: none; }
+            .topbar { padding: 16px 20px; }
+            .nav-menu { right: 20px; top: 80px; width: calc(100% - 40px); background: rgba(10,10,10,0.96); backdrop-filter: none; -webkit-backdrop-filter: none; }
+            .logo img { height: 34px; }
+            .logo .logo-text { display: none; }
+            .auth-page { padding: 96px 14px 40px; align-items: flex-start; }
+            .auth-card { padding: 20px 16px 18px; background: rgba(15,15,15,0.88); backdrop-filter: none; -webkit-backdrop-filter: none; }
+            .auth-title { font-size: 1.3rem; }
+        }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+    </style>
+</head>
+<body>
+    <div class="dark-overlay"></div>
+    <div class="gradient-orb orb1"></div>
+    <div class="gradient-orb orb2"></div>
+    <div class="gradient-orb orb3"></div>
+
+    <header class="topbar">
+        <a href="index.html" class="logo" aria-label="Black Gradient Eye — на главную">
+            <img src="logo.png" alt="Black Gradient Eye">
+            <span class="logo-text">EYE</span>
+        </a>
+        <div class="nav-desktop">
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="projects.html">Проекты</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+                <li><a href="donate.html">Донаты</a></li>
+                <li><a href="blog.html">Блог</a></li>
+                <li><a href="support.html">Поддержка</a></li>
+                <li><a href="max.html">MAX</a></li>
+                <li><a href="cooperation.html">Сотрудничество</a></li>
+            </ul>
+            <div class="burger" id="burger"><span></span><span></span><span></span></div>
+        </div>
+    </header>
+
+    <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Главная</a>
+        <a href="about.html">О нас</a>
+        <a href="projects.html">Проекты</a>
+        <a href="contacts.html">Контакты</a>
+        <a href="donate.html">Донаты</a>
+        <a href="blog.html">Блог</a>
+        <a href="support.html">Поддержка</a>
+        <a href="max.html">MAX</a>
+        <a href="cooperation.html">Сотрудничество</a>
+        <a href="anime.html" class="anime-btn" style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:12px 14px;border-radius:12px;text-decoration:none;font-size:0.92rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#ff4f9a 0%,#a855f7 50%,#4f9bff 100%);border:1px solid rgba(255,255,255,0.35);">
+            <span class="anime-icon">🎌</span>
+            <span>Аниме</span>
+            <span class="anime-heart">💖</span>
+        </a>
+    </nav>
+
+    <main class="auth-page">
+        <div class="auth-card" id="authCard" data-mode="login">
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" data-mode="login">Вход</button>
+                <button type="button" class="auth-tab" data-mode="register">Регистрация</button>
+            </div>
+            <h1 class="auth-title" id="authTitle">Вход в аккаунт</h1>
+            <p class="auth-sub" id="authSub">Войдите, чтобы продолжить</p>
+
+            <form class="auth-form" id="authForm" novalidate>
+                <div class="auth-field auth-register-row">
+                    <input type="text" id="authName" name="name" placeholder="Имя" autocomplete="name">
+                </div>
+                <div class="auth-field">
+                    <input type="email" id="authEmail" name="email" placeholder="Email" autocomplete="email">
+                </div>
+                <div class="auth-field">
+                    <input type="password" id="authPassword" name="password" placeholder="Пароль" autocomplete="current-password">
+                    <button type="button" class="auth-eye" id="togglePassword" aria-label="Показать пароль"><i class="fas fa-eye"></i></button>
+                </div>
+                <a href="#" class="auth-forgot" id="forgotPassword">Забыли пароль?</a>
+                <button type="submit" class="auth-submit" id="authSubmit">Войти</button>
+                <div class="auth-msg" id="authMsg"></div>
+            </form>
+
+            <div class="auth-divider">или</div>
+            <div class="auth-demo-note">Демо-вход через соцсети (без реальной авторизации)</div>
+            <div class="auth-socials">
+                <a href="#" class="auth-social google" data-provider="Google" title="Демо-вход Google"><i class="fab fa-google"></i> Google<span class="demo-badge">Демо</span></a>
+                <a href="#" class="auth-social vk" data-provider="VK" title="Демо-вход VK"><i class="fab fa-vk"></i> VK<span class="demo-badge">Демо</span></a>
+                <a href="#" class="auth-social tg" data-provider="Telegram" title="Демо-вход Telegram"><i class="fab fa-telegram"></i> TG<span class="demo-badge">Демо</span></a>
+            </div>
+
+            <a href="index.html" class="auth-back">← На главную</a>
+        </div>
+    </main>
+
+    <footer class="site-footer"><p>&copy; 2026 Black Gradient Eye. Все права защищены. | <a href="license.html">Лицензия</a></p></footer>
+
+    <script>
+    (function () {
+        'use strict';
+
+        const burger = document.getElementById('burger');
+        const navMenu = document.getElementById('navMenu');
+        if (burger && navMenu) {
+            function closeMenu() { burger.classList.remove('open'); navMenu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
+            function toggleMenu() { burger.classList.contains('open') ? closeMenu() : (burger.classList.add('open'), navMenu.classList.add('open'), burger.setAttribute('aria-expanded', 'true')); }
+            burger.setAttribute('role', 'button'); burger.setAttribute('tabindex', '0'); burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-controls', 'navMenu');
+            burger.addEventListener('click', function (e) { e.preventDefault(); toggleMenu(); });
+            document.addEventListener('click', function (e) { if (!navMenu.contains(e.target) && !burger.contains(e.target)) closeMenu(); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && navMenu.classList.contains('open')) { closeMenu(); burger.focus(); } });
+            navMenu.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', function () { setTimeout(closeMenu, 50); }); });
+        }
+
+        const USERS_KEY = 'bge_users_v1';
+        const SESSION_KEY = 'bge_session_v1';
+        const LOGINS_KEY = 'bge_logins_v1';
+
+        function loadUsers() { try { const raw = localStorage.getItem(USERS_KEY); const arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr : []; } catch (e) { return []; } }
+        function saveUsers(users) { try { localStorage.setItem(USERS_KEY, JSON.stringify(users)); } catch (e) {} }
+        function normEmail(e) { return (e || '').trim().toLowerCase(); }
+
+        async function hashPassword(password) {
+            try {
+                if (window.crypto && crypto.subtle && window.TextEncoder) {
+                    const data = new TextEncoder().encode('bge_salt_v1:' + password);
+                    const buf = await crypto.subtle.digest('SHA-256', data);
+                    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+                }
+            } catch (e) {}
+            let h = 0;
+            const s = 'bge_salt_v1:' + password;
+            for (let i = 0; i < s.length; i++) { h = ((h << 5) - h) + s.charCodeAt(i); h |= 0; }
+            return 'fallback_' + Math.abs(h).toString(16);
+        }
+
+        function setSession(session) { try { if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session)); else localStorage.removeItem(SESSION_KEY); } catch (e) {} }
+        function bumpLoginCount(email) { try { const raw = localStorage.getItem(LOGINS_KEY); const map = raw ? JSON.parse(raw) : {}; map[email] = (map[email] || 0) + 1; localStorage.setItem(LOGINS_KEY, JSON.stringify(map)); } catch (e) {} }
+
+        const authCard = document.getElementById('authCard');
+        const authTitle = document.getElementById('authTitle');
+        const authSub = document.getElementById('authSub');
+        const authForm = document.getElementById('authForm');
+        const authName = document.getElementById('authName');
+        const authEmail = document.getElementById('authEmail');
+        const authPassword = document.getElementById('authPassword');
+        const authSubmit = document.getElementById('authSubmit');
+        const authMsg = document.getElementById('authMsg');
+        const togglePassword = document.getElementById('togglePassword');
+        const forgotPassword = document.getElementById('forgotPassword');
+        const authTabs = document.querySelectorAll('.auth-tab');
+        const socialBtns = document.querySelectorAll('.auth-social');
+
+        function setAuthMsg(text, type) { authMsg.textContent = text || ''; authMsg.className = 'auth-msg' + (type ? ' ' + type : ''); }
+
+        function setAuthMode(mode) {
+            authCard.setAttribute('data-mode', mode);
+            authTabs.forEach(function (t) { t.classList.toggle('active', t.getAttribute('data-mode') === mode); });
+            if (mode === 'register') {
+                authTitle.textContent = 'Регистрация';
+                authSub.textContent = 'Создайте новый аккаунт';
+                authSubmit.textContent = 'Зарегистрироваться';
+                authPassword.setAttribute('autocomplete', 'new-password');
+            } else {
+                authTitle.textContent = 'Вход в аккаунт';
+                authSub.textContent = 'Войдите, чтобы продолжить';
+                authSubmit.textContent = 'Войти';
+                authPassword.setAttribute('autocomplete', 'current-password');
+            }
+            setAuthMsg('');
+        }
+
+        authTabs.forEach(function (tab) { tab.addEventListener('click', function () { setAuthMode(tab.getAttribute('data-mode')); }); });
+
+        if (togglePassword && authPassword) {
+            togglePassword.addEventListener('click', function () {
+                const isPass = authPassword.type === 'password';
+                authPassword.type = isPass ? 'text' : 'password';
+                togglePassword.innerHTML = isPass ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+            });
+        }
+
+        if (forgotPassword) {
+            forgotPassword.addEventListener('click', function (e) {
+                e.preventDefault();
+                setAuthMsg('Восстановление пароля в демо-режиме недоступно.', 'err');
+            });
+        }
+
+        socialBtns.forEach(function (btn) {
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                const provider = btn.getAttribute('data-provider') || 'Соцсеть';
+                const email = provider.toLowerCase() + '_demo@local.demo';
+                const name = provider + ' (демо)';
+                setSession({ name: name, email: email, provider: provider, demo: true, createdAt: Date.now() });
+                bumpLoginCount(email);
+                window.location.href = 'index.html';
+            });
+        });
+
+        if (authForm) {
+            authForm.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                const mode = authCard.getAttribute('data-mode');
+                const emailVal = normEmail(authEmail.value);
+                const passVal = (authPassword.value || '');
+                const nameVal = (authName.value || '').trim();
+
+                if (mode === 'register' && nameVal.length < 2) { setAuthMsg('Введите имя (минимум 2 символа).', 'err'); authName.focus(); return; }
+                if (!emailVal || !emailVal.includes('@')) { setAuthMsg('Введите корректный email.', 'err'); authEmail.focus(); return; }
+                if (passVal.length < 4) { setAuthMsg('Пароль должен быть не короче 4 символов.', 'err'); authPassword.focus(); return; }
+
+                setAuthMsg('');
+                authSubmit.disabled = true;
+                const original = authSubmit.textContent;
+                authSubmit.textContent = 'Загрузка...';
+
+                try {
+                    const users = loadUsers();
+                    const passHash = await hashPassword(passVal);
+
+                    if (mode === 'register') {
+                        const exists = users.some(u => u.email === emailVal);
+                        if (exists) { setAuthMsg('Пользователь с таким email уже зарегистрирован. Войдите.', 'err'); return; }
+                        users.push({ name: nameVal, email: emailVal, passHash: passHash, createdAt: Date.now() });
+                        saveUsers(users);
+                        setSession({ name: nameVal, email: emailVal, createdAt: Date.now(), demo: false });
+                        bumpLoginCount(emailVal);
+                        window.location.href = 'index.html';
+                    } else {
+                        const user = users.find(u => u.email === emailVal);
+                        if (!user) { setAuthMsg('Пользователь не найден. Сначала зарегистрируйтесь.', 'err'); return; }
+                        if (user.passHash !== passHash) { setAuthMsg('Неверный пароль.', 'err'); return; }
+                        setSession({ name: user.name, email: user.email, createdAt: user.createdAt, demo: false, avatar: user.avatar || null });
+                        bumpLoginCount(emailVal);
+                        window.location.href = 'index.html';
+                    }
+                } catch (err) {
+                    setAuthMsg('Ошибка. Попробуйте ещё раз.', 'err');
+                } finally {
+                    authSubmit.disabled = false;
+                    authSubmit.textContent = original;
+                }
+            });
+        }
+    })();
+    </script>
+</body>
+</html>

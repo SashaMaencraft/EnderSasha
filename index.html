@@ -24,9 +24,7 @@
             background-size: cover;
             background-attachment: fixed;
         }
-        @media (max-width: 768px) {
-            body { background-attachment: scroll; background-size: 150%; }
-        }
+        @media (max-width: 768px) { body { background-attachment: scroll; background-size: 150%; } }
 
         .dark-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.25); pointer-events: none; z-index: 0; }
         .gradient-orb { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0; }
@@ -69,77 +67,45 @@
         @keyframes animeBounce { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-4px) rotate(8deg); } }
         @keyframes animePulse { 0%, 100% { transform: translateY(-50%) scale(1); opacity: 0.7; } 50% { transform: translateY(-50%) scale(1.35); opacity: 1; } }
 
-        /* ===== MINECRAFT DOCK СПРАВА (КОМПАКТНО) ===== */
+        /* ===== MINECRAFT DOCK СПРАВА ===== */
         .mc-dock { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 110; display: flex; align-items: center; justify-content: flex-end; flex-direction: row-reverse; }
-        .mc-tab {
-            width: 34px; height: 76px;
-            border-radius: 14px 0 0 14px;
-            background: linear-gradient(180deg, #3b7a2e, #1f4a1a);
-            border: 1px solid rgba(255,255,255,0.18);
-            border-right: none;
-            color: #fff; cursor: pointer;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            gap: 4px;
-            box-shadow: -4px 0 14px rgba(0,0,0,0.5);
-            transition: all 0.3s ease;
-            font-size: 0.6rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
-            writing-mode: vertical-rl; text-orientation: mixed;
-        }
+        .mc-tab { width: 34px; height: 76px; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, #3b7a2e, #1f4a1a); border: 1px solid rgba(255,255,255,0.18); border-right: none; color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-shadow: -4px 0 14px rgba(0,0,0,0.5); transition: all 0.3s ease; font-size: 0.6rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; writing-mode: vertical-rl; text-orientation: mixed; }
         .mc-tab:hover { background: linear-gradient(180deg, #4f9a3f, #2a6022); box-shadow: -6px 0 18px rgba(0,0,0,0.65); }
-
-        .mc-panel {
-            position: fixed;
-            right: 0; top: 50%;
-            transform: translate(110%, -50%);
-            width: 270px;
-            max-width: 84vw;
-            background: rgba(12, 12, 12, 0.95);
-            border: 1px solid rgba(255,255,255,0.12);
-            border-right: none;
-            border-radius: 16px 0 0 16px;
-            padding: 14px 14px 14px 14px;
-            box-shadow: -10px 0 34px rgba(0,0,0,0.8);
-            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
-            opacity: 0; pointer-events: none; z-index: 111;
-        }
+        .mc-panel { position: fixed; right: 0; top: 50%; transform: translate(110%, -50%); width: 270px; max-width: 84vw; background: rgba(12, 12, 12, 0.95); border: 1px solid rgba(255,255,255,0.12); border-right: none; border-radius: 16px 0 0 16px; padding: 14px; box-shadow: -10px 0 34px rgba(0,0,0,0.8); transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease; opacity: 0; pointer-events: none; z-index: 111; }
         .mc-panel.open { transform: translate(0, -50%); opacity: 1; pointer-events: auto; }
         .mc-panel::before { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 3px; border-radius: 0 16px 16px 0; background: linear-gradient(180deg, #ff4f9a, #a855f7 50%, #4f9bff); }
-
         .mc-title { display: flex; align-items: center; gap: 8px; font-size: 0.98rem; font-weight: 800; margin-bottom: 4px; }
-        .mc-title .mc-ico { font-size: 1.15rem; }
         .mc-sub { font-size: 0.7rem; color: rgba(255,255,255,0.45); margin-bottom: 10px; line-height: 1.4; }
-
         .mc-row { display: flex; justify-content: space-between; gap: 8px; padding: 7px 9px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; font-size: 0.75rem; margin-bottom: 7px; }
         .mc-row span:first-child { color: rgba(255,255,255,0.45); }
         .mc-row span:last-child { color: #fff; font-weight: 700; text-align: right; word-break: break-all; }
         .mc-copy { background: none; border: none; color: #6bb5ff; cursor: pointer; font-family: inherit; font-size: 0.68rem; text-decoration: underline; margin-left: 4px; }
         .mc-copy:hover { color: #fff; }
-
         .mc-mods-title { font-size: 0.68rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.55); margin: 10px 0 5px; }
         .mc-mods { list-style: none; display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
         .mc-mods li { display: flex; align-items: flex-start; gap: 6px; font-size: 0.72rem; color: rgba(255,255,255,0.75); background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 7px; padding: 5px 7px; line-height: 1.3; }
         .mc-mods li::before { content: '▹'; color: #4ade80; flex-shrink: 0; }
         .mc-mods li small { display: block; color: rgba(255,255,255,0.35); font-size: 0.6rem; margin-top: 1px; word-break: break-all; }
-
-        .mc-download {
-            display: flex; align-items: center; justify-content: center; gap: 8px;
-            width: 100%; padding: 10px 12px; border-radius: 10px;
-            background: linear-gradient(135deg, #4ade80, #22c55e 55%, #16a34a);
-            color: #001a0a; font-weight: 800; font-size: 0.8rem;
-            text-decoration: none; border: none; cursor: pointer;
-            box-shadow: 0 8px 20px rgba(74,222,128,0.3);
-            transition: transform 0.2s ease, box-shadow 0.3s ease;
-            margin-bottom: 8px;
-        }
+        .mc-download { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 10px 12px; border-radius: 10px; background: linear-gradient(135deg, #4ade80, #22c55e 55%, #16a34a); color: #001a0a; font-weight: 800; font-size: 0.8rem; text-decoration: none; border: none; cursor: pointer; box-shadow: 0 8px 20px rgba(74,222,128,0.3); transition: transform 0.2s ease, box-shadow 0.3s ease; margin-bottom: 8px; }
         .mc-download:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(74,222,128,0.45); }
-
         .mc-mods-files { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
         .mc-file-link { font-size: 0.66rem; color: #6bb5ff; text-decoration: underline; word-break: break-all; }
         .mc-file-link:hover { color: #fff; }
-
         .mc-note { font-size: 0.62rem; color: rgba(255,255,255,0.35); line-height: 1.4; }
         .mc-close { position: absolute; top: 8px; left: 8px; width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.12); background: rgba(20,20,20,0.85); color: #fff; cursor: pointer; font-size: 0.75rem; display: flex; align-items: center; justify-content: center; }
         .mc-close:hover { background: rgba(255,255,255,0.14); }
+
+        /* ===== ЗАМОК ПАРОЛЯ ===== */
+        .mc-lock { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
+        .mc-lock-title { font-size: 0.75rem; font-weight: 700; color: rgba(255,255,255,0.75); display: flex; align-items: center; gap: 6px; }
+        .mc-lock-input { width: 100%; padding: 9px 10px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.14); background: rgba(0,0,0,0.45); color: #fff; font-size: 0.8rem; font-family: inherit; outline: none; }
+        .mc-lock-input:focus { border-color: #4ade80; box-shadow: 0 0 0 3px rgba(74,222,128,0.15); }
+        .mc-lock-btn { width: 100%; padding: 9px 10px; border-radius: 9px; border: 1px solid rgba(74,222,128,0.45); background: rgba(74,222,128,0.14); color: #4ade80; font-weight: 700; font-size: 0.8rem; cursor: pointer; font-family: inherit; transition: all 0.25s; }
+        .mc-lock-btn:hover { background: rgba(74,222,128,0.26); color: #fff; }
+        .mc-lock-msg { min-height: 14px; font-size: 0.68rem; text-align: center; }
+        .mc-lock-msg.err { color: #ff5f5f; }
+        .mc-lock-msg.ok { color: #4ade80; }
+        .mc-content.locked { display: none; }
 
         .hero { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 20px 40px; }
         .eye-container { position: relative; width: 320px; height: 180px; display: flex; justify-content: center; align-items: center; margin-bottom: 50px; animation: blink 5s infinite; }
@@ -159,56 +125,12 @@
         .user-chip b { color: #fff; }
         .user-chip .demo-tag { font-size: 0.65rem; padding: 2px 6px; border-radius: 6px; background: rgba(255,179,71,0.15); border: 1px solid rgba(255,179,71,0.35); color: #ffb347; }
 
-        .auth-modal, .profile-modal { position: fixed; inset: 0; z-index: 1200; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-        .auth-modal.open, .profile-modal.open { display: flex; }
-        .auth-card, .profile-card { width: 100%; max-width: 400px; background: rgba(12,12,12,0.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 26px 24px 22px; box-shadow: 0 30px 80px rgba(0,0,0,0.95); position: relative; animation: cardIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-        .profile-card { max-width: 440px; max-height: 90vh; overflow-y: auto; }
+        .profile-modal { position: fixed; inset: 0; z-index: 1200; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+        .profile-modal.open { display: flex; }
+        .profile-card { width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; background: rgba(12,12,12,0.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 26px 24px 22px; box-shadow: 0 30px 80px rgba(0,0,0,0.95); position: relative; animation: cardIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
         @keyframes cardIn { from { opacity: 0; transform: translateY(20px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
         .auth-close { position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.12); background: rgba(20,20,20,0.8); color: #fff; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; }
         .auth-close:hover { background: rgba(255,255,255,0.14); }
-
-        .auth-tabs { display: flex; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 4px; margin-bottom: 20px; }
-        .auth-tab { flex: 1; padding: 10px 12px; border-radius: 9px; border: none; background: transparent; color: rgba(255,255,255,0.55); font-family: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.25s; }
-        .auth-tab.active { background: rgba(255,255,255,0.12); color: #fff; }
-
-        .auth-title { text-align: center; font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; }
-        .auth-sub { text-align: center; font-size: 0.85rem; color: rgba(255,255,255,0.45); margin-bottom: 18px; }
-
-        .auth-form { display: flex; flex-direction: column; gap: 12px; }
-        .auth-field { position: relative; }
-        .auth-field input { width: 100%; padding: 13px 44px 13px 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; color: #fff; font-size: 0.95rem; font-family: inherit; outline: none; transition: all 0.25s; }
-        .auth-field input::placeholder { color: rgba(255,255,255,0.35); }
-        .auth-field input:focus { border-color: #ff4f9a; box-shadow: 0 0 0 3px rgba(255,79,154,0.18); background: rgba(255,255,255,0.06); }
-        .auth-eye { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: none; border: none; color: rgba(255,255,255,0.5); cursor: pointer; font-size: 1rem; border-radius: 8px; transition: all 0.25s; }
-        .auth-eye:hover { color: #fff; background: rgba(255,255,255,0.08); }
-        .auth-forgot { align-self: flex-end; font-size: 0.78rem; color: rgba(255,255,255,0.5); text-decoration: none; }
-        .auth-forgot:hover { color: #fff; text-decoration: underline; }
-
-        .auth-submit { width: 100%; padding: 14px; border: none; border-radius: 10px; background: linear-gradient(135deg, #ff4f9a, #a855f7 55%, #4f9bff); background-size: 200% 200%; animation: gradientMove 4s ease infinite; color: #fff; font-weight: 700; font-size: 0.98rem; font-family: inherit; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.3s ease; box-shadow: 0 10px 28px rgba(255,79,154,0.35); }
-        .auth-submit:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(255,79,154,0.5); }
-        .auth-submit:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
-        @keyframes gradientMove { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-
-        .auth-msg { min-height: 18px; font-size: 0.8rem; text-align: center; }
-        .auth-msg.ok { color: #4ade80; }
-        .auth-msg.err { color: #ff5f5f; }
-
-        .auth-divider { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.35); font-size: 0.75rem; margin: 16px 0 8px; }
-        .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.1); }
-        .auth-demo-note { text-align: center; font-size: 0.7rem; color: rgba(255,179,71,0.85); margin-bottom: 10px; }
-
-        .auth-socials { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-        .auth-social { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: #fff; text-decoration: none; font-size: 0.8rem; font-weight: 600; transition: all 0.25s; }
-        .auth-social:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.25); transform: translateY(-2px); }
-        .auth-social i { font-size: 1rem; }
-        .auth-social.google i { color: #ea4335; }
-        .auth-social.vk i { color: #4c75a3; }
-        .auth-social.tg i { color: #2e96d8; }
-        .auth-social .demo-badge { position: absolute; top: -7px; right: -4px; font-size: 0.55rem; font-weight: 800; letter-spacing: 0.5px; padding: 2px 5px; border-radius: 5px; background: #ffb347; color: #000; text-transform: uppercase; }
-
-        .auth-register-row { display: none; }
-        .auth-card[data-mode="register"] .auth-register-row { display: block; }
-        .auth-card[data-mode="register"] .auth-forgot { display: none; }
 
         .profile-header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 14px; }
         .profile-avatar { position: relative; width: 84px; height: 84px; border-radius: 50%; background: linear-gradient(135deg, #ff4f9a, #a855f7 55%, #4f9bff); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; margin-bottom: 12px; box-shadow: 0 10px 30px rgba(255,79,154,0.35); overflow: hidden; }
@@ -242,18 +164,9 @@
         .profile-logout { width: 100%; margin-top: 14px; padding: 13px; border: 1px solid rgba(255,95,95,0.4); border-radius: 10px; background: rgba(255,95,95,0.1); color: #ff8a8a; font-family: inherit; font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: all 0.25s; }
         .profile-logout:hover { background: rgba(255,95,95,0.2); color: #fff; }
 
-        .secret-toggle { position: absolute; bottom: 20px; right: 20px; font-size: 1.5rem; opacity: 0.1; cursor: pointer; transition: opacity 0.3s ease, transform 0.3s ease; user-select: none; z-index: 10; }
-        .secret-toggle:hover { opacity: 0.6; transform: scale(1.1); }
-        .secret-panel { position: fixed; bottom: 70px; right: 20px; width: 320px; background: rgba(13, 13, 13, 0.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; z-index: 10; opacity: 0; pointer-events: none; transform: translateY(10px); transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); box-shadow: 0 10px 40px rgba(0,0,0,0.8); }
-        .secret-panel.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
-        .secret-title { font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 12px; }
-        .secret-text { font-size: 0.9rem; color: rgba(255,255,255,0.7); line-height: 1.6; margin-bottom: 12px; }
-        .secret-text strong { color: #fff; }
-        .secret-link { display: inline-block; margin-top: 8px; color: #ff9999; text-decoration: none; font-size: 0.85rem; border-bottom: 1px dashed #ff9999; transition: color 0.3s; }
-        .secret-link:hover { color: #fff; border-color: #fff; }
-        .eye-replacement { font-size: 1.2em; display: inline-block; transition: transform 0.3s ease; }
-        .glazik-move { animation: moveGlazik 3s infinite alternate ease-in-out; }
-        @keyframes moveGlazik { 0% { transform: translate(0, 0); } 25% { transform: translate(2px, -1px); } 50% { transform: translate(-1px, 2px); } 75% { transform: translate(1px, 1px); } 100% { transform: translate(0, 0); } }
+        .profile-delete { width: 100%; margin-top: 10px; padding: 13px; border: 1px solid rgba(255,60,60,0.5); border-radius: 10px; background: rgba(255,60,60,0.14); color: #ff9b9b; font-family: inherit; font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: all 0.25s; }
+        .profile-delete:hover { background: rgba(255,60,60,0.28); color: #fff; }
+
         .site-footer { position: relative; z-index: 1; text-align: center; padding: 40px 20px; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 40px; }
         .site-footer p { color: rgba(255,255,255,0.3); font-size: 0.85rem; }
         .site-footer a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.3s; }
@@ -274,11 +187,7 @@
             .logo img { height: 34px; }
             .logo .logo-text { display: none; }
             .hero .cta { box-shadow: 0 4px 10px rgba(0,0,0,0.5); backdrop-filter: none; -webkit-backdrop-filter: none; }
-            .secret-panel { right: 10px; left: 10px; width: auto; bottom: 60px; background: rgba(13,13,13,0.95); backdrop-filter: none; -webkit-backdrop-filter: none; }
-            .secret-toggle { bottom: 15px; right: 15px; }
-            .auth-card, .profile-card { padding: 20px 16px 18px; background: rgba(15,15,15,0.88); backdrop-filter: none; -webkit-backdrop-filter: none; }
-            .auth-socials { grid-template-columns: 1fr 1fr 1fr; }
-            .auth-social { font-size: 0.72rem; padding: 10px 6px; }
+            .profile-card { padding: 20px 16px 18px; background: rgba(15,15,15,0.88); backdrop-filter: none; -webkit-backdrop-filter: none; }
             .mc-panel { background: rgba(12,12,12,0.98); backdrop-filter: none; -webkit-backdrop-filter: none; width: 240px; padding: 12px; }
             .mc-tab { width: 30px; height: 68px; font-size: 0.55rem; }
         }
@@ -329,73 +238,53 @@
         </a>
     </nav>
 
-    <!-- Minecraft выдвижное окно СПРАВА (компактное) -->
+    <!-- Minecraft выдвижное окно СПРАВА -->
     <div class="mc-dock">
         <button type="button" class="mc-tab" id="mcTab" aria-label="Minecraft сервер">MC</button>
         <div class="mc-panel" id="mcPanel" aria-hidden="true">
             <button type="button" class="mc-close" id="mcClose" aria-label="Закрыть">✕</button>
             <div class="mc-title"><span class="mc-ico">⛏️</span> Moon House</div>
             <div class="mc-sub">Наш Minecraft-сервер. Заходи, играй с нами!</div>
-            <div class="mc-row"><span>IP</span><span>moon-house.mc-join.me <button type="button" class="mc-copy" id="mcCopy">копировать</button></span></div>
-            <div class="mc-row"><span>Версия</span><span>1.21.4</span></div>
-            <div class="mc-mods-title">Моды (мини-сборка)</div>
-            <ul class="mc-mods">
-                <li>
-                    <div>
-                        PatPat [Mod &amp; Plugin]
-                        <small>PatPat-1.3.1+1.21.4+fabric.jar</small>
-                    </div>
-                </li>
-                <li>
-                    <div>
-                        Simple Voice Chat
-                        <small>voicechat-fabric-1.21.4-2.6.21.jar</small>
-                    </div>
-                </li>
-                <li>
-                    <div>
-                        Fabric API
-                        <small>fabric-api-0.119.4+1.21.4.jar</small>
-                    </div>
-                </li>
-                <li>
-                    <div>
-                        Mod Menu + Fabric API + Text Placeholder API
-                        <small>modmenu-13.0.4.jar · fabric-api · placeholder-api-2.5.2+1.21.3.jar</small>
-                    </div>
-                </li>
-                <li>
-                    <div>
-                        3D Skin Layers + Fabric API
-                        <small>skinlayers3d-fabric-1.12.0-mc1.21.4.jar</small>
-                    </div>
-                </li>
-            </ul>
 
-            <a href="modes/Архив ZIP - WinRAR.zip" download class="mc-download">
-                ⬇️ Скачать мини-сборку (ZIP)
-            </a>
-
-            <div class="mc-mods-title" style="margin-top:0;">Скачать по отдельности</div>
-            <div class="mc-mods-files">
-                <a class="mc-file-link" href="modes/fabric-api-0.119.4+1.21.4.jar" download>fabric-api-0.119.4+1.21.4.jar</a>
-                <a class="mc-file-link" href="modes/modmenu-13.0.4.jar" download>modmenu-13.0.4.jar</a>
-                <a class="mc-file-link" href="modes/PatPat-1.3.1+1.21.4+fabric.jar" download>PatPat-1.3.1+1.21.4+fabric.jar</a>
-                <a class="mc-file-link" href="modes/placeholder-api-2.5.2+1.21.3.jar" download>placeholder-api-2.5.2+1.21.3.jar</a>
-                <a class="mc-file-link" href="modes/skinlayers3d-fabric-1.12.0-mc1.21.4.jar" download>skinlayers3d-fabric-1.12.0-mc1.21.4.jar</a>
-                <a class="mc-file-link" href="modes/voicechat-fabric-1.21.4-2.6.21.jar" download>voicechat-fabric-1.21.4-2.6.21.jar</a>
+            <!-- Замок -->
+            <div class="mc-lock" id="mcLock">
+                <div class="mc-lock-title">🔒 Доступ по паролю</div>
+                <input type="password" class="mc-lock-input" id="mcPassInput" placeholder="Введите пароль..." autocomplete="off">
+                <button type="button" class="mc-lock-btn" id="mcPassBtn">Открыть</button>
+                <div class="mc-lock-msg" id="mcPassMsg"></div>
             </div>
 
-            <div class="mc-note">ZIP и моды лежат в папке <b>modes/</b> рядом с сайтом.</div>
+            <!-- Контент (скрыт до ввода пароля) -->
+            <div class="mc-content locked" id="mcContent">
+                <div class="mc-row"><span>IP</span><span>moon-house.mc-join.me <button type="button" class="mc-copy" id="mcCopy">копировать</button></span></div>
+                <div class="mc-row"><span>Версия</span><span>1.21.4</span></div>
+                <div class="mc-mods-title">Моды (мини-сборка)</div>
+                <ul class="mc-mods">
+                    <li><div>PatPat [Mod &amp; Plugin]<small>PatPat-1.3.1+1.21.4+fabric.jar</small></div></li>
+                    <li><div>Simple Voice Chat<small>voicechat-fabric-1.21.4-2.6.21.jar</small></div></li>
+                    <li><div>Fabric API<small>fabric-api-0.119.4+1.21.4.jar</small></div></li>
+                    <li><div>Mod Menu + Fabric API + Text Placeholder API<small>modmenu-13.0.4.jar · fabric-api · placeholder-api-2.5.2+1.21.3.jar</small></div></li>
+                    <li><div>3D Skin Layers + Fabric API<small>skinlayers3d-fabric-1.12.0-mc1.21.4.jar</small></div></li>
+                </ul>
+
+                <a href="modes/Архив ZIP - WinRAR.zip" download class="mc-download">
+                    ⬇️ Скачать мини-сборку (ZIP)
+                </a>
+
+                <div class="mc-mods-title" style="margin-top:0;">Скачать по отдельности</div>
+                <div class="mc-mods-files">
+                    <a class="mc-file-link" href="modes/fabric-api-0.119.4+1.21.4.jar" download>fabric-api-0.119.4+1.21.4.jar</a>
+                    <a class="mc-file-link" href="modes/modmenu-13.0.4.jar" download>modmenu-13.0.4.jar</a>
+                    <a class="mc-file-link" href="modes/PatPat-1.3.1+1.21.4+fabric.jar" download>PatPat-1.3.1+1.21.4+fabric.jar</a>
+                    <a class="mc-file-link" href="modes/placeholder-api-2.5.2+1.21.3.jar" download>placeholder-api-2.5.2+1.21.3.jar</a>
+                    <a class="mc-file-link" href="modes/skinlayers3d-fabric-1.12.0-mc1.21.4.jar" download>skinlayers3d-fabric-1.12.0-mc1.21.4.jar</a>
+                    <a class="mc-file-link" href="modes/voicechat-fabric-1.21.4-2.6.21.jar" download>voicechat-fabric-1.21.4-2.6.21.jar</a>
+                </div>
+
+                <div class="mc-note">ZIP и моды лежат в папке <b>modes/</b> рядом с сайтом.</div>
+            </div>
         </div>
     </div>
-
-    <div class="secret-panel" id="secretPanel">
-        <div class="secret-title">👁️ Секреты этого сайта</div>
-        <div class="secret-text"><strong>1. Ночной режим</strong><br>Если зайти на сайт с 3:00 до 3:59 по Москве, все кнопки в меню превратятся в забавные глазки, которые будут следить за тобой.</div>
-        <div class="secret-text" style="margin-bottom: 0; font-size: 0.8rem; opacity: 0.8;"><a href="license.html" class="secret-link">📄 Лицензионное соглашение</a></div>
-    </div>
-    <div class="secret-toggle" id="secretToggle">👁️</div>
 
     <section class="hero">
         <div class="eye-container" id="eye">
@@ -405,47 +294,13 @@
         <p>Глаз следит за курсором на ПК и реагирует на касания на телефоне.</p>
         <div class="hero-actions">
             <a href="about.html" class="cta" id="mainCta">Начать</a>
-            <button type="button" class="cta secondary" id="openLogin">Войти</button>
+            <a href="login.html" class="cta secondary" id="openLogin">Войти</a>
         </div>
         <div class="user-chip" id="userChip" style="display:none;" title="Открыть профиль">
             <span>👤 <b id="userChipName"></b></span>
             <span class="demo-tag" id="userChipDemo" style="display:none;">Демо</span>
         </div>
     </section>
-
-    <div class="auth-modal" id="authModal" aria-hidden="true">
-        <div class="auth-card" id="authCard" data-mode="login" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-            <button type="button" class="auth-close" id="closeAuth" aria-label="Закрыть">✕</button>
-            <div class="auth-tabs">
-                <button type="button" class="auth-tab active" data-mode="login">Вход</button>
-                <button type="button" class="auth-tab" data-mode="register">Регистрация</button>
-            </div>
-            <h2 class="auth-title" id="authTitle">Вход в аккаунт</h2>
-            <p class="auth-sub" id="authSub">Войдите, чтобы продолжить</p>
-            <form class="auth-form" id="authForm" novalidate>
-                <div class="auth-field auth-register-row">
-                    <input type="text" id="authName" name="name" placeholder="Имя" autocomplete="name">
-                </div>
-                <div class="auth-field">
-                    <input type="email" id="authEmail" name="email" placeholder="Email" autocomplete="email">
-                </div>
-                <div class="auth-field">
-                    <input type="password" id="authPassword" name="password" placeholder="Пароль" autocomplete="current-password">
-                    <button type="button" class="auth-eye" id="togglePassword" aria-label="Показать пароль"><i class="fas fa-eye"></i></button>
-                </div>
-                <a href="#" class="auth-forgot" id="forgotPassword">Забыли пароль?</a>
-                <button type="submit" class="auth-submit" id="authSubmit">Войти</button>
-                <div class="auth-msg" id="authMsg"></div>
-            </form>
-            <div class="auth-divider">или</div>
-            <div class="auth-demo-note">Демо-вход через соцсети (без реальной авторизации)</div>
-            <div class="auth-socials">
-                <a href="#" class="auth-social google" data-provider="Google" title="Демо-вход Google"><i class="fab fa-google"></i> Google<span class="demo-badge">Демо</span></a>
-                <a href="#" class="auth-social vk" data-provider="VK" title="Демо-вход VK"><i class="fab fa-vk"></i> VK<span class="demo-badge">Демо</span></a>
-                <a href="#" class="auth-social tg" data-provider="Telegram" title="Демо-вход Telegram"><i class="fab fa-telegram"></i> TG<span class="demo-badge">Демо</span></a>
-            </div>
-        </div>
-    </div>
 
     <div class="profile-modal" id="profileModal" aria-hidden="true">
         <div class="profile-card" role="dialog" aria-modal="true" aria-labelledby="profileName">
@@ -499,6 +354,7 @@
             </div>
 
             <button type="button" class="profile-logout" id="profileLogout">Выйти из аккаунта</button>
+            <button type="button" class="profile-delete" id="profileDelete">Удалить аккаунт</button>
         </div>
     </div>
 
@@ -510,6 +366,7 @@
     (function () {
         'use strict';
 
+        // ---------- Бургер ----------
         const burger = document.getElementById('burger');
         const navMenu = document.getElementById('navMenu');
         if (burger && navMenu) {
@@ -522,6 +379,7 @@
             navMenu.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', function () { setTimeout(closeMenu, 50); }); });
         }
 
+        // ---------- Аниме-иконка ----------
         const animeBtn = document.querySelector('.anime-btn');
         if (animeBtn) {
             const icons = ['🎌', '🌸', '⛩️', '🍥', '🎴', '🐉', '✨', '💮'];
@@ -529,6 +387,7 @@
             if (iconEl) animeBtn.addEventListener('mouseenter', function () { iconEl.textContent = icons[Math.floor(Math.random() * icons.length)]; });
         }
 
+        // ---------- Глаз ----------
         const eye = document.getElementById('eye'), iris = document.getElementById('iris');
         if (eye && iris) {
             let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2, isTouching = false;
@@ -549,14 +408,11 @@
             animateEye();
         }
 
+        // ---------- Ночной режим ----------
         const navLinks = document.querySelectorAll('.nav-links a');
         const navMenuLinks = document.querySelectorAll('.nav-menu a');
         const mainCta = document.getElementById('mainCta');
         const logo = document.querySelector('.logo');
-        const secretToggle = document.getElementById('secretToggle');
-        const secretPanel = document.getElementById('secretPanel');
-        if (secretToggle && secretPanel) secretToggle.addEventListener('click', function () { secretPanel.classList.toggle('show'); });
-
         let isNightModeOn = false;
         function toggleNightMode() {
             isNightModeOn = !isNightModeOn;
@@ -581,6 +437,7 @@
         checkNightTime();
         setInterval(checkNightTime, 100);
 
+        // ---------- AUTH + PROFILE ----------
         const USERS_KEY = 'bge_users_v1';
         const SESSION_KEY = 'bge_session_v1';
         const LOGINS_KEY = 'bge_logins_v1';
@@ -605,29 +462,12 @@
 
         function getSession() { try { const raw = localStorage.getItem(SESSION_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
         function setSession(session) { try { if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session)); else localStorage.removeItem(SESSION_KEY); } catch (e) {} }
-        function bumpLoginCount(email) { try { const raw = localStorage.getItem(LOGINS_KEY); const map = raw ? JSON.parse(raw) : {}; map[email] = (map[email] || 0) + 1; localStorage.setItem(LOGINS_KEY, JSON.stringify(map)); return map[email]; } catch (e) { return 1; } }
         function getLoginCount(email) { try { const raw = localStorage.getItem(LOGINS_KEY); const map = raw ? JSON.parse(raw) : {}; return map[email] || 0; } catch (e) { return 0; } }
-
-        const authModal = document.getElementById('authModal');
-        const authCard = document.getElementById('authCard');
-        const authTitle = document.getElementById('authTitle');
-        const authSub = document.getElementById('authSub');
-        const authForm = document.getElementById('authForm');
-        const authName = document.getElementById('authName');
-        const authEmail = document.getElementById('authEmail');
-        const authPassword = document.getElementById('authPassword');
-        const authSubmit = document.getElementById('authSubmit');
-        const authMsg = document.getElementById('authMsg');
-        const togglePassword = document.getElementById('togglePassword');
-        const forgotPassword = document.getElementById('forgotPassword');
-        const openLogin = document.getElementById('openLogin');
-        const closeAuth = document.getElementById('closeAuth');
-        const authTabs = document.querySelectorAll('.auth-tab');
-        const socialBtns = document.querySelectorAll('.auth-social');
 
         const userChip = document.getElementById('userChip');
         const userChipName = document.getElementById('userChipName');
         const userChipDemo = document.getElementById('userChipDemo');
+        const openLogin = document.getElementById('openLogin');
 
         const profileModal = document.getElementById('profileModal');
         const closeProfile = document.getElementById('closeProfile');
@@ -638,6 +478,7 @@
         const profileProvider = document.getElementById('profileProvider');
         const profileLogins = document.getElementById('profileLogins');
         const profileLogout = document.getElementById('profileLogout');
+        const profileDelete = document.getElementById('profileDelete');
 
         const profileTabs = document.querySelectorAll('.profile-tab');
         const panes = { info: document.getElementById('pane-info'), edit: document.getElementById('pane-edit'), password: document.getElementById('pane-password') };
@@ -654,29 +495,8 @@
         const avatarEdit = document.getElementById('avatarEdit');
         const avatarInput = document.getElementById('avatarInput');
 
-        function setAuthMsg(text, type) { authMsg.textContent = text || ''; authMsg.className = 'auth-msg' + (type ? ' ' + type : ''); }
         function setEditMsg(text, type) { editMsg.textContent = text || ''; editMsg.className = 'profile-msg' + (type ? ' ' + type : ''); }
         function setPassMsg(text, type) { passMsg.textContent = text || ''; passMsg.className = 'profile-msg' + (type ? ' ' + type : ''); }
-
-        function setAuthMode(mode) {
-            authCard.setAttribute('data-mode', mode);
-            authTabs.forEach(function (t) { t.classList.toggle('active', t.getAttribute('data-mode') === mode); });
-            if (mode === 'register') {
-                authTitle.textContent = 'Регистрация';
-                authSub.textContent = 'Создайте новый аккаунт';
-                authSubmit.textContent = 'Зарегистрироваться';
-                authPassword.setAttribute('autocomplete', 'new-password');
-            } else {
-                authTitle.textContent = 'Вход в аккаунт';
-                authSub.textContent = 'Войдите, чтобы продолжить';
-                authSubmit.textContent = 'Войти';
-                authPassword.setAttribute('autocomplete', 'current-password');
-            }
-            setAuthMsg('');
-        }
-
-        function openAuth(mode) { authModal.classList.add('open'); authModal.setAttribute('aria-hidden', 'false'); setAuthMode(mode || 'login'); setTimeout(function () { if (authEmail) authEmail.focus(); }, 60); }
-        function closeAuthModal() { authModal.classList.remove('open'); authModal.setAttribute('aria-hidden', 'true'); setAuthMsg(''); }
 
         function renderAvatar(session) {
             profileAvatar.innerHTML = '';
@@ -707,7 +527,7 @@
 
         function openProfileModal() {
             const s = getSession();
-            if (!s) return;
+            if (!s) { window.location.href = 'login.html'; return; }
             const name = s.name || s.email || 'Пользователь';
             profileName.textContent = name;
             profileEmail.textContent = s.email || '—';
@@ -730,54 +550,32 @@
             Object.keys(panes).forEach(function (k) { panes[k].classList.toggle('active', k === pane); });
         }
 
-        if (openLogin) openLogin.addEventListener('click', function () { openAuth('login'); });
-        if (closeAuth) closeAuth.addEventListener('click', closeAuthModal);
-        if (authModal) authModal.addEventListener('click', function (e) { if (e.target === authModal) closeAuthModal(); });
         if (userChip) userChip.addEventListener('click', openProfileModal);
         if (closeProfile) closeProfile.addEventListener('click', closeProfileModal);
         if (profileModal) profileModal.addEventListener('click', function (e) { if (e.target === profileModal) closeProfileModal(); });
 
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') {
-                if (authModal && authModal.classList.contains('open')) closeAuthModal();
                 if (profileModal && profileModal.classList.contains('open')) closeProfileModal();
                 var mcPanelEsc = document.getElementById('mcPanel');
                 if (mcPanelEsc && mcPanelEsc.classList.contains('open')) mcPanelEsc.classList.remove('open');
             }
         });
 
-        authTabs.forEach(function (tab) { tab.addEventListener('click', function () { setAuthMode(tab.getAttribute('data-mode')); }); });
         profileTabs.forEach(function (tab) { tab.addEventListener('click', function () { switchProfilePane(tab.getAttribute('data-pane')); }); });
 
-        if (togglePassword && authPassword) {
-            togglePassword.addEventListener('click', function () {
-                const isPass = authPassword.type === 'password';
-                authPassword.type = isPass ? 'text' : 'password';
-                togglePassword.innerHTML = isPass ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
-            });
-        }
-
-        if (forgotPassword) {
-            forgotPassword.addEventListener('click', function (e) {
-                e.preventDefault();
-                setAuthMsg('Восстановление пароля в демо-режиме недоступно.', 'err');
-            });
-        }
-
-        socialBtns.forEach(function (btn) {
-            btn.addEventListener('click', function (e) {
-                e.preventDefault();
-                const provider = btn.getAttribute('data-provider') || 'Соцсеть';
-                const email = provider.toLowerCase() + '_demo@local.demo';
-                const name = provider + ' (демо)';
-                setSession({ name: name, email: email, provider: provider, demo: true, createdAt: Date.now() });
-                bumpLoginCount(email);
-                applySessionToUI();
-                closeAuthModal();
-            });
+        if (profileLogout) profileLogout.addEventListener('click', function () {
+            setSession(null);
+            applySessionToUI();
+            closeProfileModal();
         });
 
-        if (profileLogout) profileLogout.addEventListener('click', function () {
+        if (profileDelete) profileDelete.addEventListener('click', function () {
+            const s = getSession();
+            if (!s) return;
+            if (!confirm('Удалить аккаунт без возможности восстановления?')) return;
+            const users = loadUsers().filter(function (u) { return u.email !== normEmail(s.email); });
+            saveUsers(users);
             setSession(null);
             applySessionToUI();
             closeProfileModal();
@@ -796,7 +594,7 @@
                     s.avatar = reader.result;
                     setSession(s);
                     const users = loadUsers();
-                    const u = users.find(x => x.email === normEmail(s.email));
+                    const u = users.find(function (x) { return x.email === normEmail(s.email); });
                     if (u) { u.avatar = reader.result; saveUsers(users); }
                     renderAvatar(s);
                 };
@@ -815,8 +613,8 @@
                 if (!newEmail || !newEmail.includes('@')) { setEditMsg('Введите корректный email.', 'err'); return; }
                 const users = loadUsers();
                 const oldEmail = normEmail(s.email);
-                if (newEmail !== oldEmail && users.some(u => u.email === newEmail)) { setEditMsg('Такой email уже занят.', 'err'); return; }
-                const u = users.find(x => x.email === oldEmail);
+                if (newEmail !== oldEmail && users.some(function (u) { return u.email === newEmail; })) { setEditMsg('Такой email уже занят.', 'err'); return; }
+                const u = users.find(function (x) { return x.email === oldEmail; });
                 if (u) { u.name = newName; u.email = newEmail; saveUsers(users); }
                 s.name = newName;
                 s.email = newEmail;
@@ -840,7 +638,7 @@
                 if (newVal.length < 4) { setPassMsg('Новый пароль минимум 4 символа.', 'err'); return; }
                 if (newVal !== newVal2) { setPassMsg('Пароли не совпадают.', 'err'); return; }
                 const users = loadUsers();
-                const u = users.find(x => x.email === normEmail(s.email));
+                const u = users.find(function (x) { return x.email === normEmail(s.email); });
                 if (!u) { setPassMsg('Пользователь не найден.', 'err'); return; }
                 const oldHash = await hashPassword(oldVal);
                 if (u.passHash !== oldHash) { setPassMsg('Текущий пароль неверный.', 'err'); return; }
@@ -851,63 +649,24 @@
             });
         }
 
-        if (authForm) {
-            authForm.addEventListener('submit', async function (e) {
-                e.preventDefault();
-                const mode = authCard.getAttribute('data-mode');
-                const emailVal = normEmail(authEmail.value);
-                const passVal = (authPassword.value || '');
-                const nameVal = (authName.value || '').trim();
+        applySessionToUI();
 
-                if (mode === 'register' && nameVal.length < 2) { setAuthMsg('Введите имя (минимум 2 символа).', 'err'); authName.focus(); return; }
-                if (!emailVal || !emailVal.includes('@')) { setAuthMsg('Введите корректный email.', 'err'); authEmail.focus(); return; }
-                if (passVal.length < 4) { setAuthMsg('Пароль должен быть не короче 4 символов.', 'err'); authPassword.focus(); return; }
-
-                setAuthMsg('');
-                authSubmit.disabled = true;
-                const original = authSubmit.textContent;
-                authSubmit.textContent = 'Загрузка...';
-
-                try {
-                    const users = loadUsers();
-                    const passHash = await hashPassword(passVal);
-
-                    if (mode === 'register') {
-                        const exists = users.some(u => u.email === emailVal);
-                        if (exists) { setAuthMsg('Пользователь с таким email уже зарегистрирован. Войдите.', 'err'); return; }
-                        users.push({ name: nameVal, email: emailVal, passHash: passHash, createdAt: Date.now() });
-                        saveUsers(users);
-                        setSession({ name: nameVal, email: emailVal, createdAt: Date.now(), demo: false });
-                        bumpLoginCount(emailVal);
-                        applySessionToUI();
-                        setAuthMsg('Регистрация выполнена. Вы вошли в аккаунт.', 'ok');
-                        setTimeout(closeAuthModal, 900);
-                    } else {
-                        const user = users.find(u => u.email === emailVal);
-                        if (!user) { setAuthMsg('Пользователь не найден. Сначала зарегистрируйтесь.', 'err'); return; }
-                        if (user.passHash !== passHash) { setAuthMsg('Неверный пароль.', 'err'); return; }
-                        setSession({ name: user.name, email: user.email, createdAt: user.createdAt, demo: false, avatar: user.avatar || null });
-                        bumpLoginCount(emailVal);
-                        applySessionToUI();
-                        setAuthMsg('Вход выполнен.', 'ok');
-                        setTimeout(closeAuthModal, 700);
-                    }
-                } catch (err) {
-                    setAuthMsg('Ошибка. Попробуйте ещё раз.', 'err');
-                } finally {
-                    authSubmit.disabled = false;
-                    authSubmit.textContent = original;
-                }
-            });
-        }
-
-        // ===== MINECRAFT DOCK СПРАВА =====
+        // ---------- MINECRAFT DOCK + ПАРОЛЬ (БЕЗ sessionStorage) ----------
         (function () {
             const tab = document.getElementById('mcTab');
             const panel = document.getElementById('mcPanel');
             const closeBtn = document.getElementById('mcClose');
             const copyBtn = document.getElementById('mcCopy');
             const ip = 'moon-house.mc-join.me';
+
+            const lockBox = document.getElementById('mcLock');
+            const content = document.getElementById('mcContent');
+            const passInput = document.getElementById('mcPassInput');
+            const passBtn = document.getElementById('mcPassBtn');
+            const passMsg = document.getElementById('mcPassMsg');
+
+            let expectedPass = null;
+            let unlocked = false; // сбрасывается при каждой загрузке страницы
 
             if (!tab || !panel) return;
 
@@ -965,12 +724,64 @@
                 });
             }
 
+            // Пароль берём из license.html (комментарий MC_PASS)
+            function loadPasswordFromLicense() {
+                return fetch('license.html').then(function (r) {
+                    if (!r.ok) throw new Error('license.html не найден');
+                    return r.text();
+                }).then(function (text) {
+                    var m = text.match(/MC_PASS:([^\s<]+)/);
+                    if (!m) throw new Error('Пароль не найден');
+                    expectedPass = m[1];
+                    return expectedPass;
+                });
+            }
+
+            function unlock() {
+                unlocked = true;
+                lockBox.style.display = 'none';
+                content.classList.remove('locked');
+            }
+
+            // При загрузке страницы всегда показываем замок и скрытый контент
+            lockBox.style.display = '';
+            content.classList.add('locked');
+            unlocked = false;
+            passInput.value = '';
+            passMsg.textContent = '';
+            passMsg.className = 'mc-lock-msg';
+
+            if (passBtn) {
+                passBtn.addEventListener('click', function () {
+                    const val = (passInput.value || '').trim();
+                    if (!val) { passMsg.textContent = 'Введите пароль'; passMsg.className = 'mc-lock-msg err'; return; }
+                    const check = expectedPass ? Promise.resolve(expectedPass) : loadPasswordFromLicense();
+                    check.then(function (pass) {
+                        if (val === pass) {
+                            passMsg.textContent = 'Доступ открыт';
+                            passMsg.className = 'mc-lock-msg ok';
+                            unlock();
+                        } else {
+                            passMsg.textContent = 'Неверный пароль';
+                            passMsg.className = 'mc-lock-msg err';
+                        }
+                    }).catch(function () {
+                        passMsg.textContent = 'Ошибка загрузки пароля';
+                        passMsg.className = 'mc-lock-msg err';
+                    });
+                });
+            }
+
+            if (passInput) {
+                passInput.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') { e.preventDefault(); if (passBtn) passBtn.click(); }
+                });
+            }
+
             document.addEventListener('keydown', function (e) {
                 if (e.key === 'Escape' && panel.classList.contains('open')) closePanel();
             });
         })();
-
-        applySessionToUI();
     })();
     </script>
 </body>
