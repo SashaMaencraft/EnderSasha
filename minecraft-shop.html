@@ -112,7 +112,7 @@
     /* Модальное окно */
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
     .modal.open { opacity: 1; pointer-events: auto; }
-    .modal-box { width: 100%; max-width: 460px; background: rgba(15,15,15,0.95); border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; padding: 28px; box-shadow: 0 30px 80px rgba(0,0,0,0.8); transform: translateY(20px); transition: transform 0.3s ease; }
+    .modal-box { width: 100%; max-width: 460px; background: rgba(15,15,15,0.95); border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; padding: 28px; box-shadow: 0 30px 80px rgba(0,0,0,0.8); transform: translateY(20px); transition: transform 0.3s ease; max-height: 90vh; overflow-y: auto; }
     .modal.open .modal-box { transform: translateY(0); }
     .modal-box h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 6px; }
     .modal-box p { color: rgba(255,255,255,0.55); font-size: 0.9rem; margin-bottom: 20px; line-height: 1.5; }
@@ -131,6 +131,59 @@
     .modal-success .copy-row { display: flex; gap: 8px; margin-top: 16px; }
     .modal-success .copy-row input { flex: 1; padding: 12px 14px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; color: #fff; font-size: 0.85rem; }
     .modal-success .copy-row button { padding: 12px 16px; border-radius: 10px; border: none; background: #ffd166; color: #000; font-weight: 700; cursor: pointer; }
+
+    /* ===== ЭКРАНЫ ОПЛАТЫ ===== */
+    .pay-screen { text-align: center; }
+    .pay-screen .pay-icon { font-size: 2.6rem; margin-bottom: 10px; }
+    .pay-screen h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; }
+    .pay-screen p { color: rgba(255,255,255,0.55); font-size: 0.88rem; line-height: 1.5; margin-bottom: 16px; }
+    .pay-amount { font-size: 1.6rem; font-weight: 900; color: #ffd166; margin-bottom: 18px; }
+    .pay-btn {
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        width: 100%; padding: 15px 18px; margin-bottom: 10px;
+        border-radius: 14px; border: none; cursor: pointer;
+        font-size: 0.95rem; font-weight: 800; letter-spacing: 0.5px;
+        text-transform: uppercase; text-decoration: none;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .pay-btn-primary {
+        color: #000;
+        background: linear-gradient(135deg, #ffd166 0%, #ff9f43 50%, #ff5fa8 100%);
+        background-size: 200% 200%;
+        animation: shimmer 4s ease infinite;
+        box-shadow: 0 12px 34px rgba(255,159,67,0.45);
+    }
+    .pay-btn-primary:hover { transform: translateY(-3px) scale(1.01); box-shadow: 0 18px 44px rgba(255,159,67,0.65); }
+    .pay-btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .pay-btn-secondary {
+        color: #4ade80;
+        background: rgba(74,222,128,0.12);
+        border: 1px solid rgba(74,222,128,0.4);
+    }
+    .pay-btn-secondary:hover { background: rgba(74,222,128,0.22); color: #fff; transform: translateY(-2px); }
+    .pay-btn-back {
+        color: rgba(255,255,255,0.6);
+        background: transparent;
+        border: 1px solid rgba(255,255,255,0.15);
+        font-size: 0.85rem;
+        text-transform: none;
+        letter-spacing: 0;
+    }
+    .pay-btn-back:hover { background: rgba(255,255,255,0.06); color: #fff; }
+
+    /* Загрузка чека (PDF / EML) */
+    .upload-field { margin-bottom: 14px; text-align: left; }
+    .upload-field label { display: block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 8px; }
+    .upload-field input[type="file"] {
+        width: 100%; padding: 11px 12px; background: rgba(0,0,0,0.5);
+        border: 1px dashed rgba(255,255,255,0.25); border-radius: 12px;
+        color: rgba(255,255,255,0.7); font-size: 0.82rem; cursor: pointer;
+    }
+    .upload-field input[type="file"]:focus { border-color: #ffd166; }
+    .upload-hint { font-size: 0.72rem; color: rgba(255,255,255,0.35); margin-top: 6px; line-height: 1.4; }
+    .upload-error { color: #ff5f5f; font-size: 0.78rem; text-align: center; min-height: 16px; margin-top: 4px; line-height: 1.4; }
+    .file-chosen { margin-top: 8px; font-size: 0.78rem; color: #4ade80; text-align: left; word-break: break-all; display: none; }
+    .file-chosen.show { display: block; }
 
     .site-footer { position: relative; z-index: 1; text-align: center; padding: 40px 20px; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 40px; }
     .site-footer p { color: rgba(255,255,255,0.3); font-size: 0.85rem; }
@@ -230,6 +283,8 @@
     <!-- Модальное окно оформления -->
     <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-box">
+
+            <!-- Шаг 1: ник и контакт -->
             <div id="modalForm">
                 <h2 id="modalTitle">Оформление VIP</h2>
                 <p>Укажите ваш ник в Minecraft — привилегия будет выдана именно на него.</p>
@@ -247,18 +302,63 @@
                 </div>
             </div>
 
+            <!-- Шаг 2: выбор способа оплаты -->
+            <div id="modalPay" class="pay-screen" style="display:none;">
+                <div class="pay-icon">💳</div>
+                <h3>Оплата VIP</h3>
+                <p>Нажмите «Оплатить» — откроется страница оплаты. После оплаты нажмите «Я оплатил(а)».</p>
+                <div class="pay-amount">199 ₽</div>
+
+                <a href="https://pay.cloudtips.ru/p/eaf0a4ea" target="_blank" rel="noopener" class="pay-btn pay-btn-primary">
+                    💳 Оплатить
+                </a>
+                <button type="button" class="pay-btn pay-btn-secondary" id="paidBtn">
+                    ✅ Я оплатил(а)
+                </button>
+                <button type="button" class="pay-btn pay-btn-back" id="backToFormBtn">
+                    ← Назад
+                </button>
+            </div>
+
+            <!-- Шаг 3: чек (PDF или EML) -->
+            <div id="modalScreenshot" class="pay-screen" style="display:none;">
+                <div class="pay-icon">📄</div>
+                <h3>Подтверждение оплаты</h3>
+                <p>Прикрепите <strong>чек об оплате в формате PDF или EML</strong>. Он автоматически отправится в Telegram администрации.</p>
+
+                <div class="upload-field">
+                    <label for="screenshotInput">Чек об оплате (PDF или EML)</label>
+                    <input type="file" id="screenshotInput" accept="application/pdf,.pdf,message/rfc822,.eml">
+                    <div class="upload-hint">Принимается только PDF-чек или EML-письмо с чеком. Фото, скриншоты, видео и другие файлы не принимаются. Максимум 10 МБ.</div>
+                    <div class="file-chosen" id="fileChosen"></div>
+                </div>
+                <div class="upload-error" id="uploadError"></div>
+
+                <button type="button" class="pay-btn pay-btn-primary" id="sendOrderBtn">
+                    📨 Отправить заявку в поддержку
+                </button>
+                <button type="button" class="pay-btn pay-btn-back" id="backToPayBtn">
+                    ← Назад к оплате
+                </button>
+            </div>
+
+            <!-- Шаг 4: успех -->
             <div id="modalSuccess" class="modal-success" style="display:none;">
                 <div class="big">✅</div>
-                <h2>Заявка создана</h2>
-                <p>Скопируйте текст заявки и отправьте его в поддержку — мы подтвердим оплату и выдадим VIP.</p>
+                <h2>Заявка отправлена</h2>
+                <p>Чек и данные заявки автоматически отправлены в Telegram администрации. Мы подтвердим оплату и выдадим VIP в течение 5 минут.</p>
                 <div class="copy-row">
                     <input type="text" id="orderText" readonly>
                     <button id="copyBtn" type="button">Копировать</button>
                 </div>
                 <div class="modal-actions" style="margin-top:16px;">
+                    <a href="https://t.me/HeadSupportbot" target="_blank" rel="noopener" class="btn-confirm" style="display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:12px;padding:13px 16px;font-size:0.9rem;font-weight:700;">Открыть чат поддержки</a>
+                </div>
+                <div class="modal-actions" style="margin-top:10px;">
                     <button class="btn-cancel" id="closeSuccessBtn" type="button">Закрыть</button>
                 </div>
             </div>
+
         </div>
     </div>
 
@@ -267,6 +367,10 @@
 </footer>
 
     <script>
+        // ===== НАСТРОЙКИ TELEGRAM =====
+        const TG_BOT_TOKEN = '8352923632:AAE3VSih52usyotG2agp9YbRDtyxet-a8-Y';
+        const TG_CHAT_ID   = '7809850563';
+
         // Мобильное меню
         const burger = document.getElementById('burger');
         const navMenu = document.getElementById('navMenu');
@@ -284,15 +388,33 @@
         // Модальное окно
         const modal = document.getElementById('modal');
         const modalForm = document.getElementById('modalForm');
+        const modalPay = document.getElementById('modalPay');
+        const modalScreenshot = document.getElementById('modalScreenshot');
         const modalSuccess = document.getElementById('modalSuccess');
         const nickInput = document.getElementById('nickInput');
         const contactInput = document.getElementById('contactInput');
         const orderText = document.getElementById('orderText');
+        const screenshotInput = document.getElementById('screenshotInput');
+        const fileChosen = document.getElementById('fileChosen');
+        const uploadError = document.getElementById('uploadError');
+
+        let currentNick = '';
+        let currentContact = '';
+
+        function showScreen(screen) {
+            [modalForm, modalPay, modalScreenshot, modalSuccess].forEach(el => {
+                if (el) el.style.display = 'none';
+            });
+            if (screen) screen.style.display = '';
+        }
 
         function openModal() {
             modal.classList.add('open');
-            modalForm.style.display = '';
-            modalSuccess.style.display = 'none';
+            showScreen(modalForm);
+            screenshotInput.value = '';
+            fileChosen.classList.remove('show');
+            fileChosen.textContent = '';
+            uploadError.textContent = '';
             setTimeout(() => nickInput.focus(), 200);
         }
         function closeModal() {
@@ -309,6 +431,7 @@
             if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
         });
 
+        // Шаг 1 -> Шаг 2
         document.getElementById('confirmBtn').addEventListener('click', () => {
             const nick = nickInput.value.trim();
             const contact = contactInput.value.trim();
@@ -327,13 +450,123 @@
             }
             nickInput.style.borderColor = '';
 
-            const text = `Заявка на VIP\nНик: ${nick}\nКонтакт: ${contact || 'не указан'}\nТовар: VIP — 199 ₽`;
-            orderText.value = text;
+            currentNick = nick;
+            currentContact = contact;
 
-            modalForm.style.display = 'none';
-            modalSuccess.style.display = '';
+            showScreen(modalPay);
         });
 
+        // Назад к форме
+        document.getElementById('backToFormBtn').addEventListener('click', () => {
+            showScreen(modalForm);
+        });
+
+        // Шаг 2 -> Шаг 3
+        document.getElementById('paidBtn').addEventListener('click', () => {
+            showScreen(modalScreenshot);
+        });
+
+        // Назад к оплате
+        document.getElementById('backToPayBtn').addEventListener('click', () => {
+            showScreen(modalPay);
+        });
+
+        // Разрешённые типы файлов — PDF и EML
+        const ALLOWED_CHECK_TYPES = [
+            'application/pdf',
+            'application/x-pdf',
+            'message/rfc822',
+            'application/eml',
+            'text/plain'
+        ];
+
+        function isAllowedCheck(file) {
+            if (!file) return false;
+            const name = (file.name || '').toLowerCase();
+            const extOk = name.endsWith('.pdf') || name.endsWith('.eml');
+            const typeOk = ALLOWED_CHECK_TYPES.includes(file.type);
+            return extOk || typeOk;
+        }
+
+        // Выбор файла + проверка формата чека
+        screenshotInput.addEventListener('change', () => {
+            uploadError.textContent = '';
+            fileChosen.classList.remove('show');
+            fileChosen.textContent = '';
+
+            const file = screenshotInput.files && screenshotInput.files[0];
+            if (!file) return;
+
+            if (!isAllowedCheck(file)) {
+                uploadError.textContent = 'Можно прикрепить только PDF-чек или EML-письмо с чеком. Фото, скриншоты, видео и другие файлы не принимаются.';
+                screenshotInput.value = '';
+                return;
+            }
+
+            if (file.size > 10 * 1024 * 1024) {
+                uploadError.textContent = 'Файл слишком большой (макс. 10 МБ).';
+                screenshotInput.value = '';
+                return;
+            }
+
+            fileChosen.textContent = 'Выбран файл: ' + file.name;
+            fileChosen.classList.add('show');
+        });
+
+        // Отправка заявки + чека в Telegram
+        async function sendOrderToTelegram(nick, contact, file) {
+            const caption =
+                `🛒 Заявка на VIP\n` +
+                `Ник: ${nick}\n` +
+                `Контакт: ${contact || 'не указан'}\n` +
+                `Товар: VIP — 199 ₽\n` +
+                `Оплата: CloudTips`;
+
+            const form = new FormData();
+            form.append('chat_id', TG_CHAT_ID);
+            form.append('caption', caption);
+            form.append('document', file, file.name);
+
+            const url = `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendDocument`;
+            const res = await fetch(url, { method: 'POST', body: form });
+            const data = await res.json();
+            if (!data.ok) throw new Error(data.description || 'Ошибка Telegram API');
+            return data;
+        }
+
+        // Шаг 3 -> Шаг 4 (автоотправка в Telegram)
+        document.getElementById('sendOrderBtn').addEventListener('click', async () => {
+            const file = screenshotInput.files && screenshotInput.files[0];
+            if (!file) {
+                uploadError.textContent = 'Пожалуйста, прикрепите чек (PDF или EML) — это обязательно.';
+                return;
+            }
+            if (!isAllowedCheck(file)) {
+                uploadError.textContent = 'Можно прикрепить только PDF-чек или EML-письмо с чеком. Фото, скриншоты, видео и другие файлы не принимаются.';
+                return;
+            }
+            uploadError.textContent = '';
+
+            const btn = document.getElementById('sendOrderBtn');
+            btn.disabled = true;
+            btn.textContent = 'Отправка в Telegram…';
+
+            try {
+                await sendOrderToTelegram(currentNick, currentContact, file);
+
+                const text = `Заявка на VIP\nНик: ${currentNick}\nКонтакт: ${currentContact || 'не указан'}\nТовар: VIP — 199 ₽\nОплата: CloudTips\nЧек: отправлен в Telegram`;
+                orderText.value = text;
+
+                showScreen(modalSuccess);
+            } catch (err) {
+                uploadError.textContent = 'Не удалось отправить чек в Telegram: ' + err.message + '. Откройте чат поддержки и прикрепите файл вручную.';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '📨 Отправить заявку в поддержку';
+            }
+        });
+
+        // Копирование текста заявки
         document.getElementById('copyBtn').addEventListener('click', async () => {
             try {
                 await navigator.clipboard.writeText(orderText.value);
