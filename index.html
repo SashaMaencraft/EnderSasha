@@ -88,6 +88,40 @@
         .mc-mods li small { display: block; color: rgba(255,255,255,0.35); font-size: 0.6rem; margin-top: 1px; word-break: break-all; }
         .mc-download { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 10px 12px; border-radius: 10px; background: linear-gradient(135deg, #4ade80, #22c55e 55%, #16a34a); color: #001a0a; font-weight: 800; font-size: 0.8rem; text-decoration: none; border: none; cursor: pointer; box-shadow: 0 8px 20px rgba(74,222,128,0.3); transition: transform 0.2s ease, box-shadow 0.3s ease; margin-bottom: 8px; }
         .mc-download:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(74,222,128,0.45); }
+
+        /* ===== НОВАЯ КНОПКА В МАГАЗИН ===== */
+        .mc-shop-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: #000;
+            background: linear-gradient(135deg, #ffd166 0%, #ff9f43 50%, #ff5fa8 100%);
+            background-size: 200% 200%;
+            animation: mcShopShimmer 4s ease infinite;
+            box-shadow: 0 8px 20px rgba(255,159,67,0.35);
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+            margin-bottom: 10px;
+        }
+        .mc-shop-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(255,159,67,0.55);
+        }
+        .mc-shop-btn:active { transform: translateY(0) scale(0.99); }
+        @keyframes mcShopShimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
         .mc-mods-files { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
         .mc-file-link { font-size: 0.66rem; color: #6bb5ff; text-decoration: underline; word-break: break-all; }
         .mc-file-link:hover { color: #fff; }
@@ -270,6 +304,9 @@
                 <a href="modes/Архив ZIP - WinRAR.zip" download class="mc-download">
                     ⬇️ Скачать мини-сборку (ZIP)
                 </a>
+
+                <!-- НОВАЯ КНОПКА ПЕРЕХОДА В МАГАЗИН -->
+                <a href="minecraft-shop.html" class="mc-shop-btn">🛒 Перейти в магазин Minecraft</a>
 
                 <div class="mc-mods-title" style="margin-top:0;">Скачать по отдельности</div>
                 <div class="mc-mods-files">
