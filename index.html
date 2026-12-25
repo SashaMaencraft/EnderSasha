@@ -165,6 +165,107 @@
         .site-footer a:hover { color: #fff; }
         @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
 
+        /* ===== ВИДЖЕТ ТЕХПОДДЕРЖКИ ===== */
+        .support-widget { position: fixed; right: 20px; bottom: 20px; z-index: 200; font-family: 'Segoe UI', system-ui, sans-serif; }
+        .support-fab {
+            position: relative; width: 58px; height: 58px; border-radius: 50%; border: none; cursor: pointer;
+            background: linear-gradient(135deg, #ff4f9a 0%, #a855f7 55%, #4f9bff 100%);
+            background-size: 200% 200%; animation: supGradient 5s ease infinite;
+            color: #fff; font-size: 1.5rem; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 10px 28px rgba(168,85,247,0.45), 0 4px 12px rgba(0,0,0,0.5);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .support-fab:hover { transform: translateY(-3px) scale(1.06); box-shadow: 0 14px 36px rgba(168,85,247,0.6), 0 6px 16px rgba(0,0,0,0.6); }
+        .support-fab:active { transform: scale(0.96); }
+        .support-fab .sup-badge {
+            position: absolute; top: -2px; right: -2px; min-width: 18px; height: 18px; border-radius: 50%;
+            background: #ff4f4f; color: #fff; font-size: 0.62rem; font-weight: 800;
+            display: flex; align-items: center; justify-content: center; border: 2px solid #050505;
+            padding: 0 4px; animation: supBadgePulse 1.8s ease-in-out infinite;
+        }
+        .support-fab .sup-badge.hidden { display: none; }
+        @keyframes supGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        @keyframes supBadgePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+
+        .support-panel {
+            position: absolute; right: 0; bottom: 72px; width: 340px; max-width: calc(100vw - 32px);
+            background: rgba(12, 12, 14, 0.97); border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.85);
+            display: flex; flex-direction: column; overflow: hidden;
+            transform: translateY(16px) scale(0.97); opacity: 0; pointer-events: none;
+            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease;
+            transform-origin: bottom right;
+        }
+        .support-panel.open { transform: translateY(0) scale(1); opacity: 1; pointer-events: auto; }
+        .support-header {
+            display: flex; align-items: center; gap: 10px; padding: 14px 16px;
+            background: linear-gradient(135deg, rgba(255,79,154,0.18), rgba(79,155,255,0.18));
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .support-header .sup-avatar {
+            width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+            background: linear-gradient(135deg, #ff4f9a, #a855f7 55%, #4f9bff);
+            display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+        }
+        .support-header .sup-info { flex: 1; min-width: 0; }
+        .support-header .sup-name { font-size: 0.9rem; font-weight: 800; color: #fff; }
+        .support-header .sup-status { font-size: 0.68rem; color: #4ade80; display: flex; align-items: center; gap: 5px; }
+        .support-header .sup-status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+        .support-close { background: none; border: none; color: rgba(255,255,255,0.6); font-size: 1rem; cursor: pointer; padding: 4px; border-radius: 8px; transition: all 0.2s; }
+        .support-close:hover { color: #fff; background: rgba(255,255,255,0.1); }
+
+        .support-messages { flex: 1; max-height: 300px; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.15) transparent; }
+        .support-messages::-webkit-scrollbar { width: 6px; }
+        .support-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 6px; }
+        .sup-msg { max-width: 86%; padding: 9px 12px; border-radius: 14px; font-size: 0.8rem; line-height: 1.45; word-wrap: break-word; animation: supMsgIn 0.25s ease; }
+        .sup-msg.bot { align-self: flex-start; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.08); color: rgba(255,255,255,0.9); border-bottom-left-radius: 4px; }
+        .sup-msg.user { align-self: flex-end; background: linear-gradient(135deg, #ff4f9a, #a855f7 60%, #4f9bff); color: #fff; border-bottom-right-radius: 4px; box-shadow: 0 4px 14px rgba(168,85,247,0.35); }
+        .sup-msg.bot b { color: #fff; }
+        .sup-msg.bot .sup-link { color: #6bb5ff; text-decoration: underline; cursor: pointer; }
+        .sup-msg.bot ul { margin: 6px 0 0 16px; padding: 0; }
+        .sup-msg.bot li { margin-bottom: 3px; }
+        @keyframes supMsgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        .sup-quick { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
+        .sup-quick button {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+            color: rgba(255,255,255,0.8); font-size: 0.68rem; padding: 6px 10px;
+            border-radius: 20px; cursor: pointer; font-family: inherit; transition: all 0.2s;
+        }
+        .sup-quick button:hover { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.3); }
+
+        .support-input-row { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.35); }
+        .support-input {
+            flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14);
+            background: rgba(0,0,0,0.45); color: #fff; font-size: 0.8rem; font-family: inherit; outline: none;
+        }
+        .support-input:focus { border-color: #a855f7; box-shadow: 0 0 0 3px rgba(168,85,247,0.15); }
+        .support-send {
+            width: 42px; height: 42px; border-radius: 10px; border: none; cursor: pointer;
+            background: linear-gradient(135deg, #ff4f9a, #a855f7 60%, #4f9bff);
+            color: #fff; font-size: 1rem; display: flex; align-items: center; justify-content: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease; flex-shrink: 0;
+        }
+        .support-send:hover { transform: scale(1.05); box-shadow: 0 6px 18px rgba(168,85,247,0.45); }
+        .support-send:active { transform: scale(0.95); }
+
+        /* ===== ДОПОЛНЕНИЯ ДЛЯ ЧАТА ===== */
+        .support-header .sup-clear {
+            background: none; border: none; color: rgba(255,255,255,0.5);
+            font-size: 0.85rem; cursor: pointer; padding: 4px 6px; border-radius: 8px;
+            transition: all 0.2s; margin-right: 2px;
+        }
+        .support-header .sup-clear:hover { color: #ff6b6b; background: rgba(255,107,107,0.12); }
+
+        .sup-typing-dots { display: inline-flex; gap: 3px; align-items: center; }
+        .sup-typing-dots span {
+            width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,0.6);
+            animation: supDot 1.2s infinite ease-in-out;
+        }
+        .sup-typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+        .sup-typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+        @keyframes supDot { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+
         @media (max-width: 768px) {
             .gradient-orb { display: none !important; }
             .dark-overlay { background: rgba(0,0,0,0.4); }
@@ -181,6 +282,10 @@
             .hero .cta { box-shadow: 0 4px 10px rgba(0,0,0,0.5); backdrop-filter: none; -webkit-backdrop-filter: none; }
             .mc-panel { background: rgba(12,12,12,0.98); backdrop-filter: none; -webkit-backdrop-filter: none; width: 240px; padding: 12px; }
             .mc-tab { width: 30px; height: 68px; font-size: 0.55rem; }
+            .support-widget { right: 14px; bottom: 14px; }
+            .support-fab { width: 54px; height: 54px; font-size: 1.35rem; }
+            .support-panel { bottom: 66px; width: calc(100vw - 28px); }
+            .support-messages { max-height: 260px; }
         }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
     </style>
@@ -299,6 +404,51 @@
     <footer class="site-footer">
         <p>&copy; 2026 Black Gradient Eye. Все права защищены. | <a href="license.html">Лицензия и условия использования</a></p>
     </footer>
+
+    <!-- ===== ВИДЖЕТ ТЕХПОДДЕРЖКИ ===== -->
+    <div class="support-widget" id="supportWidget">
+        <button type="button" class="support-fab" id="supportFab" aria-label="Техподдержка">
+            <i class="fa-solid fa-headset"></i>
+            <span class="sup-badge" id="supBadge">1</span>
+        </button>
+        <div class="support-panel" id="supportPanel" aria-hidden="true">
+            <div class="support-header">
+                <div class="sup-avatar">👁️</div>
+                <div class="sup-info">
+                    <div class="sup-name">Техподдержка EYE</div>
+                    <div class="sup-status">онлайн · отвечаем быстро</div>
+                </div>
+                <button type="button" class="sup-clear" id="supportClear" aria-label="Очистить чат" title="Очистить историю">
+                    <i class="fa-solid fa-broom"></i>
+                </button>
+                <button type="button" class="support-close" id="supportClose" aria-label="Закрыть чат">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="support-messages" id="supportMessages">
+                <div class="sup-msg bot">
+                    Привет! Я умный бот поддержки <b>Black Gradient Eye</b>. 👋<br>
+                    Задай вопрос или выбери тему ниже — я постараюсь помочь.
+                </div>
+            </div>
+
+            <div class="sup-quick" id="supQuick">
+                <button type="button" data-q="Как зайти на Minecraft сервер?">Minecraft сервер</button>
+                <button type="button" data-q="Как скачать моды?">Скачать моды</button>
+                <button type="button" data-q="Как войти в аккаунт?">Вход в аккаунт</button>
+                <button type="button" data-q="Как получить доступ к серверу?">Доступ к серверу</button>
+                <button type="button" data-q="Как связаться с человеком?">Связаться с человеком</button>
+            </div>
+
+            <div class="support-input-row">
+                <input type="text" class="support-input" id="supportInput" placeholder="Напишите сообщение..." autocomplete="off">
+                <button type="button" class="support-send" id="supportSend" aria-label="Отправить">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
 
     <script>
     (function () {
@@ -528,6 +678,309 @@
             document.addEventListener('keydown', function (e) {
                 if (e.key === 'Escape' && panel.classList.contains('open')) closePanel();
             });
+        })();
+
+        // ---------- ВИДЖЕТ ТЕХПОДДЕРЖКИ С ЧАТ-БОТОМ ----------
+        (function () {
+            const widget = document.getElementById('supportWidget');
+            const fab = document.getElementById('supportFab');
+            const panel = document.getElementById('supportPanel');
+            const closeBtn = document.getElementById('supportClose');
+            const messagesBox = document.getElementById('supportMessages');
+            const input = document.getElementById('supportInput');
+            const sendBtn = document.getElementById('supportSend');
+            const quickBox = document.getElementById('supQuick');
+            const badge = document.getElementById('supBadge');
+
+            if (!widget || !fab || !panel) return;
+
+            let isOpen = false;
+
+            // ---------- История чата ----------
+            const HISTORY_KEY = 'bge_support_history_v1';
+            const UNREAD_KEY  = 'bge_support_unread_v1';
+            let unreadCount = 0;
+
+            function loadHistory() {
+                try {
+                    const raw = localStorage.getItem(HISTORY_KEY);
+                    return raw ? JSON.parse(raw) : [];
+                } catch (e) { return []; }
+            }
+
+            function saveHistory() {
+                try {
+                    const items = [];
+                    messagesBox.querySelectorAll('.sup-msg').forEach(function (el) {
+                        if (el.querySelector('.sup-typing-dots')) return;
+                        items.push({ who: el.classList.contains('user') ? 'user' : 'bot', html: el.innerHTML });
+                    });
+                    localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(-60)));
+                } catch (e) {}
+            }
+
+            function renderHistory() {
+                const hist = loadHistory();
+                if (!hist.length) return;
+                messagesBox.innerHTML = '';
+                hist.forEach(function (m) {
+                    const el = document.createElement('div');
+                    el.className = 'sup-msg ' + (m.who === 'user' ? 'user' : 'bot');
+                    el.innerHTML = m.html;
+                    messagesBox.appendChild(el);
+                });
+                scrollToBottom();
+            }
+
+            function updateBadge() {
+                if (!badge) return;
+                if (unreadCount > 0) {
+                    badge.textContent = unreadCount > 9 ? '9+' : String(unreadCount);
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            }
+
+            function bumpUnread() {
+                if (isOpen) return;
+                unreadCount++;
+                updateBadge();
+            }
+
+            // ---------- Звук нового сообщения ----------
+            let audioCtx = null;
+            function playPing() {
+                try {
+                    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    const o = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    o.type = 'sine';
+                    o.frequency.setValueAtTime(880, audioCtx.currentTime);
+                    o.frequency.exponentialRampToValueAtTime(1320, audioCtx.currentTime + 0.08);
+                    g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+                    g.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.02);
+                    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.25);
+                    o.connect(g); g.connect(audioCtx.destination);
+                    o.start(); o.stop(audioCtx.currentTime + 0.3);
+                } catch (e) {}
+            }
+
+            function scrollToBottom() {
+                messagesBox.scrollTop = messagesBox.scrollHeight;
+            }
+
+            function addMessage(text, who, silent) {
+                const el = document.createElement('div');
+                el.className = 'sup-msg ' + (who === 'user' ? 'user' : 'bot');
+                el.innerHTML = text;
+                messagesBox.appendChild(el);
+                scrollToBottom();
+                saveHistory();
+                if (!silent && who === 'bot' && !isOpen) {
+                    bumpUnread();
+                    playPing();
+                }
+            }
+
+            function openChat() {
+                isOpen = true;
+                panel.classList.add('open');
+                panel.setAttribute('aria-hidden', 'false');
+                unreadCount = 0;
+                updateBadge();
+                setTimeout(function () { input.focus(); }, 250);
+            }
+
+            function closeChat() {
+                isOpen = false;
+                panel.classList.remove('open');
+                panel.setAttribute('aria-hidden', 'true');
+            }
+
+            function toggleChat() {
+                isOpen ? closeChat() : openChat();
+            }
+
+            // ----- FAQ и логика бота -----
+            const faq = [
+                {
+                    keys: ['minecraft', 'сервер', 'mc', 'зайти', 'айпи', 'ip', 'moon house', 'мун хаус'],
+                    answer: '🎮 <b>Minecraft-сервер Moon House</b><br>IP: <b>moon-house.mc-join.me</b><br>Версия: <b>1.21.4</b><br><br>Открой панель <b>MC</b> справа → введи пароль → скопируй IP и скачай моды.<br><span class="sup-link" onclick="document.getElementById(\'mcTab\').click()">Открыть панель Minecraft</span>'
+                },
+                {
+                    keys: ['мод', 'моды', 'скачать', 'сборка', 'zip', 'fabric', 'jar', 'patpat', 'voicechat'],
+                    answer: '📦 <b>Моды для сервера</b><br>Открой панель <b>MC</b> справа → введи пароль → там есть кнопка «Скачать мини-сборку (ZIP)» и ссылки на каждый мод по отдельности.<br><br>Все файлы лежат в папке <b>modes/</b> рядом с сайтом.'
+                },
+                {
+                    keys: ['пароль', 'доступ', 'код', 'замок', 'license', 'лицензия'],
+                    answer: '🔒 <b>Доступ к Minecraft-панели</b><br>Пароль от панели не разглашается. Если у тебя его нет — напиши «человек», и я передам запрос оператору.<br>Пожалуйста, не пытайся подобрать или узнать пароль — это нарушает правила.'
+                },
+                {
+                    keys: ['войти', 'вход', 'логин', 'аккаунт', 'регистрация', 'профиль', 'login', 'пароль от аккаунта'],
+                    answer: '👤 <b>Вход в аккаунт</b><br>Нажми кнопку <b>«Войти»</b> на главной странице или перейди на <a href="login.html" class="sup-link">login.html</a>.<br>После входа в шапке появится твой профиль с ником.<br><br>Если забыл пароль — напиши «человек», поможем вручную.'
+                },
+                {
+                    keys: ['человек', 'оператор', 'поддержка', 'связаться', 'контакты', 'написать', 'админ', 'живой'],
+                    answer: '🛠 <b>Связаться с человеком</b><br>Открой страницу <a href="support.html" class="sup-link">support.html</a> или <a href="contacts.html" class="sup-link">contacts.html</a>.<br>Там указаны способы связи. Опиши проблему как можно подробнее — так мы быстрее поможем.'
+                },
+                {
+                    keys: ['донат', 'донаты', 'поддержать', 'деньги', 'оплата', 'пожертвовать'],
+                    answer: '💚 <b>Донаты</b><br>Все способы поддержать проект собраны на странице <a href="donate.html" class="sup-link">donate.html</a>.<br>Спасибо, что помогаешь развитию Black Gradient Eye!'
+                },
+                {
+                    keys: ['аниме', 'anime'],
+                    answer: '🎌 <b>Аниме-раздел</b><br>У нас есть отдельная страница <a href="anime.html" class="sup-link">anime.html</a>. Загляни туда — там всё самое интересное.<br>Кстати, кнопка «Аниме» есть в меню-бургере.'
+                },
+                {
+                    keys: ['магазин', 'shop', 'купить', 'товар', 'цена', 'стоимость'],
+                    answer: '🛒 <b>Магазин Minecraft</b><br>Открой панель <b>MC</b> справа (после ввода пароля) → нажми кнопку <b>«Перейти в магазин Minecraft»</b>.<br>Или сразу перейди на <a href="minecraft-shop.html" class="sup-link">minecraft-shop.html</a>.'
+                },
+                {
+                    keys: ['ночной режим', 'глаз', 'ночь', 'eye', 'иконка'],
+                    answer: '👁 <b>Ночной режим</b><br>В 03:00 по МСК элементы сайта превращаются в глазки. Это пасхалка.<br>Если хочешь выключить — просто обнови страницу после 03:00, или напиши «человек».'
+                },
+                {
+                    keys: ['привет', 'здравствуй', 'хай', 'hello', 'hi', 'добрый'],
+                    answer: 'Привет! 👋 Чем могу помочь?<br>Напиши вопрос или выбери тему ниже. Я умею рассказывать про Minecraft-сервер, моды, пароль, вход в аккаунт, донаты и связь с оператором.'
+                },
+                {
+                    keys: ['спасибо', 'благодарю', 'thanks', 'спс'],
+                    answer: 'Всегда пожалуйста! 😊 Если появятся ещё вопросы — я здесь.'
+                },
+                {
+                    keys: ['пока', 'до свидания', 'bye'],
+                    answer: 'До встречи! Удачи и хорошего настроения. 🌙'
+                },
+                {
+                    keys: ['баг', 'ошибка', 'не работает', 'сломалось', 'глюк', 'bug', 'error', 'фикс'],
+                    answer: '🐞 <b>Нашёл баг?</b><br>Опиши, что именно не работает и на какой странице. Я передам запрос оператору.<br>Также можно написать на <a href="support.html" class="sup-link">support.html</a> — там форма обратной связи.'
+                },
+                {
+                    keys: ['идея', 'предложение', 'фича', 'добавить', 'улучшить', 'хочу'],
+                    answer: '💡 <b>Идея для сайта?</b><br>Круто! Опиши её одним сообщением — я сохраню и передам команде.<br>Или напиши на <a href="contacts.html" class="sup-link">contacts.html</a>.'
+                },
+                {
+                    keys: ['сотрудничество', 'cooperation', 'партнёр', 'партнер', 'реклама', 'коллаборация'],
+                    answer: '🤝 <b>Сотрудничество</b><br>Страница <a href="cooperation.html" class="sup-link">cooperation.html</a> — там всё про партнёрство и рекламу.<br>Если хочешь предложить что-то конкретное — напиши «человек», передам оператору.'
+                },
+                {
+                    keys: ['max', 'макс', 'мессенджер'],
+                    answer: '📡 <b>MAX</b><br>У нас есть отдельная страница <a href="max.html" class="sup-link">max.html</a>. Загляни туда — возможно, там есть ответ на твой вопрос.'
+                },
+                {
+                    keys: ['блог', 'blog', 'новости', 'статьи'],
+                    answer: '📝 <b>Блог</b><br>Все новости и статьи на <a href="blog.html" class="sup-link">blog.html</a>. Если хочешь предложить тему для статьи — напиши её сюда, я сохраню.'
+                }
+            ];
+
+            const fallback = '🤔 Хмм, я пока не понял вопрос.<br><br>Попробуй спросить про:<ul>' +
+                '<li>Minecraft-сервер и IP</li>' +
+                '<li>Моды и мини-сборку</li>' +
+                '<li>Пароль от панели MC</li>' +
+                '<li>Вход в аккаунт</li>' +
+                '<li>Донаты</li>' +
+                '<li>Связь с человеком</li>' +
+                '</ul><br>Или напиши «человек» — передам запрос оператору.';
+
+            function getBotReply(text) {
+                const q = text.toLowerCase().replace(/ё/g, 'е').trim();
+                if (!q) return fallback;
+
+                if (/^(спасибо|благодарю|thanks|спс)/.test(q)) {
+                    return 'Всегда пожалуйста! 😊 Если что — обращайся.';
+                }
+
+                let best = null;
+                let bestScore = 0;
+
+                faq.forEach(function (item) {
+                    let score = 0;
+                    item.keys.forEach(function (k) {
+                        if (q.indexOf(k) !== -1) score += k.length;
+                    });
+                    if (score > bestScore) { bestScore = score; best = item; }
+                });
+
+                return best ? best.answer : fallback;
+            }
+
+            function sendUserMessage(text) {
+                const clean = (text || '').trim();
+                if (!clean) return;
+                addMessage(clean.replace(/</g, '&lt;').replace(/>/g, '&gt;'), 'user', true);
+
+                const typingEl = document.createElement('div');
+                typingEl.className = 'sup-msg bot';
+                typingEl.innerHTML = '<span class="sup-typing-dots"><span></span><span></span><span></span></span>';
+                messagesBox.appendChild(typingEl);
+                scrollToBottom();
+
+                setTimeout(function () {
+                    if (typingEl.parentNode) typingEl.parentNode.removeChild(typingEl);
+                    const reply = getBotReply(clean);
+                    addMessage(reply, 'bot');
+                }, 550 + Math.random() * 450);
+            }
+
+            // ----- Обработчики -----
+            fab.addEventListener('click', toggleChat);
+            if (closeBtn) closeBtn.addEventListener('click', closeChat);
+
+            sendBtn.addEventListener('click', function () {
+                const v = input.value;
+                input.value = '';
+                sendUserMessage(v);
+            });
+
+            input.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const v = input.value;
+                    input.value = '';
+                    sendUserMessage(v);
+                }
+            });
+
+            if (quickBox) {
+                quickBox.addEventListener('click', function (e) {
+                    const btn = e.target.closest('button[data-q]');
+                    if (!btn) return;
+                    const q = btn.getAttribute('data-q');
+                    sendUserMessage(q);
+                });
+            }
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && isOpen) closeChat();
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!isOpen) return;
+                if (!widget.contains(e.target)) closeChat();
+            });
+
+            // ---------- Инициализация ----------
+            renderHistory();
+            const savedUnread = parseInt(localStorage.getItem(UNREAD_KEY) || '0', 10);
+            unreadCount = isNaN(savedUnread) ? 0 : savedUnread;
+            updateBadge();
+
+            window.addEventListener('beforeunload', function () {
+                try { localStorage.setItem(UNREAD_KEY, String(unreadCount)); } catch (e) {}
+            });
+
+            const clearBtn = document.getElementById('supportClear');
+            if (clearBtn) {
+                clearBtn.addEventListener('click', function () {
+                    if (!confirm('Очистить историю чата?')) return;
+                    try { localStorage.removeItem(HISTORY_KEY); } catch (e) {}
+                    messagesBox.innerHTML =
+                        '<div class="sup-msg bot">Привет! Я умный бот поддержки <b>Black Gradient Eye</b>. 👋<br>Задай вопрос или выбери тему ниже — я постараюсь помочь.</div>';
+                    unreadCount = 0;
+                    updateBadge();
+                });
+            }
         })();
     })();
     </script>
