@@ -439,6 +439,8 @@
                 <button type="button" data-q="Как войти в аккаунт?">Вход в аккаунт</button>
                 <button type="button" data-q="Как получить доступ к серверу?">Доступ к серверу</button>
                 <button type="button" data-q="Как связаться с человеком?">Связаться с человеком</button>
+                <button type="button" data-q="Какие страницы есть на сайте?">Все страницы</button>
+                <button type="button" data-q="Расскажи про проекты">Проекты</button>
             </div>
 
             <div class="support-input-row">
@@ -803,7 +805,7 @@
             }
 
             // ----- FAQ и логика бота -----
-            const faq = [
+                        const faq = [
                 {
                     keys: ['minecraft', 'сервер', 'mc', 'зайти', 'айпи', 'ip', 'moon house', 'мун хаус'],
                     answer: '🎮 <b>Minecraft-сервер Moon House</b><br>IP: <b>moon-house.mc-join.me</b><br>Версия: <b>1.21.4</b><br><br>Открой панель <b>MC</b> справа → введи пароль → скопируй IP и скачай моды.<br><span class="sup-link" onclick="document.getElementById(\'mcTab\').click()">Открыть панель Minecraft</span>'
@@ -871,16 +873,56 @@
                 {
                     keys: ['блог', 'blog', 'новости', 'статьи'],
                     answer: '📝 <b>Блог</b><br>Все новости и статьи на <a href="blog.html" class="sup-link">blog.html</a>. Если хочешь предложить тему для статьи — напиши её сюда, я сохраню.'
+                },
+                {
+                    keys: ['о нас', 'about', 'проект', 'проекты', 'projects', 'кто вы', 'чем занимаетесь'],
+                    answer: '👁 <b>О нас и проекты</b><br>Про команду и идею — на <a href="about.html" class="sup-link">about.html</a>.<br>Наши проекты — на <a href="projects.html" class="sup-link">projects.html</a>.<br>Там же можно найти ссылки на Minecraft-сервер и другие штуки.'
+                },
+                {
+                    keys: ['контакты', 'contacts', 'связь', 'телефон', 'почта', 'email'],
+                    answer: '📇 <b>Контакты</b><br>Все способы связи собраны на <a href="contacts.html" class="sup-link">contacts.html</a>.<br>Если хочешь быстрее — напиши «человек», и я передам запрос оператору.'
+                },
+                {
+                    keys: ['поддержка', 'support', 'помощь', 'help'],
+                    answer: '🛟 <b>Поддержка</b><br>Страница <a href="support.html" class="sup-link">support.html</a> — там форма обратной связи и ответы на частые вопросы.<br>Я тоже могу помочь — просто напиши вопрос.'
+                },
+                {
+                    keys: ['лицензия', 'условия', 'правила', 'license', 'соглашение'],
+                    answer: '📜 <b>Лицензия и условия</b><br>Все правила и условия использования — на <a href="license.html" class="sup-link">license.html</a>.<br>Там же можно найти служебную информацию.'
+                },
+                {
+                    keys: ['профиль', 'profile', 'личный кабинет', 'настройки'],
+                    answer: '⚙️ <b>Профиль</b><br>После входа в шапке появится твой ник — нажми на него, чтобы открыть <a href="profile.html" class="sup-link">profile.html</a>.<br>Там можно посмотреть данные аккаунта.'
+                },
+                {
+                    keys: ['страниц', 'страницы', 'раздел', 'разделы', 'что есть', 'навигация', 'меню', 'сайт', 'куда'],
+                    answer: '🗺 <b>Все страницы сайта</b><br><ul>' +
+                        '<li><a href="index.html" class="sup-link">Главная</a> — глаз и вход</li>' +
+                        '<li><a href="about.html" class="sup-link">О нас</a> — команда и идея</li>' +
+                        '<li><a href="projects.html" class="sup-link">Проекты</a> — наши работы</li>' +
+                        '<li><a href="contacts.html" class="sup-link">Контакты</a> — связь</li>' +
+                        '<li><a href="donate.html" class="sup-link">Донаты</a> — поддержать проект</li>' +
+                        '<li><a href="blog.html" class="sup-link">Блог</a> — новости и статьи</li>' +
+                        '<li><a href="support.html" class="sup-link">Поддержка</a> — помощь</li>' +
+                        '<li><a href="max.html" class="sup-link">MAX</a> — мессенджер</li>' +
+                        '<li><a href="cooperation.html" class="sup-link">Сотрудничество</a> — партнёрство</li>' +
+                        '<li><a href="anime.html" class="sup-link">Аниме</a> — тематический раздел</li>' +
+                        '<li><a href="login.html" class="sup-link">Вход</a> — логин</li>' +
+                        '<li><a href="profile.html" class="sup-link">Профиль</a> — личный кабинет</li>' +
+                        '<li><a href="license.html" class="sup-link">Лицензия</a> — правила</li>' +
+                        '<li><a href="minecraft-shop.html" class="sup-link">Магазин Minecraft</a> — товары</li>' +
+                        '</ul>'
                 }
             ];
 
             const fallback = '🤔 Хмм, я пока не понял вопрос.<br><br>Попробуй спросить про:<ul>' +
                 '<li>Minecraft-сервер и IP</li>' +
                 '<li>Моды и мини-сборку</li>' +
-                '<li>Пароль от панели MC</li>' +
+                '<li>Доступ к панели MC</li>' +
                 '<li>Вход в аккаунт</li>' +
                 '<li>Донаты</li>' +
                 '<li>Связь с человеком</li>' +
+                '<li>Любую страницу сайта</li>' +
                 '</ul><br>Или напиши «человек» — передам запрос оператору.';
 
             function getBotReply(text) {
