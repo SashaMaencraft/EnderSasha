@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>Профиль — Black Gradient Eye</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { background: #000; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            min-height: 100vh; overflow-x: hidden; color: #fff;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(255,79,154,0.22), transparent 42%),
+                radial-gradient(circle at 85% 80%, rgba(79,155,255,0.22), transparent 42%),
+                radial-gradient(circle at 55% 45%, rgba(168,85,247,0.16), transparent 45%),
+                #050505;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        @media (max-width: 768px) { body { background-attachment: scroll; background-size: 150%; } }
+
+        .dark-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.28); pointer-events: none; z-index: 0; }
+        .gradient-orb { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0; }
+        .orb1 { width: 500px; height: 500px; background: radial-gradient(circle, #2a2a2a 0%, #0a0a0a 70%); top: -150px; left: -150px; animation: float1 18s infinite alternate; opacity: 0.45; }
+        .orb2 { width: 450px; height: 450px; background: radial-gradient(circle, #3a3a3a 0%, #0d0d0d 70%); bottom: -150px; right: -100px; animation: float2 22s infinite alternate; opacity: 0.4; }
+        .orb3 { width: 400px; height: 400px; background: radial-gradient(circle, #1f1f1f 0%, #000 70%); top: 40%; left: 60%; animation: float3 20s infinite alternate; opacity: 0.35; }
+        @keyframes float1 { to { transform: translate(120px, 100px) scale(1.2); } }
+        @keyframes float2 { to { transform: translate(-100px, -80px) scale(1.3); } }
+        @keyframes float3 { to { transform: translate(-140px, 120px) scale(0.9); } }
+
+        .topbar { position: fixed; top: 0; left: 0; width: 100%; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 100%); }
+        .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+        .logo img { height: 42px; width: auto; display: block; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6)); transition: transform 0.3s ease; }
+        .logo:hover img { transform: scale(1.06) rotate(-2deg); }
+        .logo .logo-text { font-size: 1.1rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; background: linear-gradient(135deg, #fff 0%, #888 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .nav-desktop { display: flex; align-items: center; gap: 30px; }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.95rem; font-weight: 400; letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s; position: relative; }
+        .nav-links a:hover, .nav-links a.active { color: #fff; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 1px; background: #fff; transition: width 0.3s; }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a.locked { opacity: 0.35; pointer-events: none; cursor: not-allowed; }
+        .nav-links a.locked::after { display: none; }
+        .burger { width: 48px; height: 48px; background: rgba(20, 20, 20, 0.7); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; transition: all 0.3s ease; }
+        .burger:hover { background: rgba(40, 40, 40, 0.9); transform: scale(1.05); border-color: rgba(255,255,255,0.25); }
+        .burger span { width: 22px; height: 2px; background: #fff; border-radius: 2px; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); }
+        .burger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .burger.open span:nth-child(2) { opacity: 0; transform: translateX(20px); }
+        .burger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+        .nav-menu { position: fixed; top: 90px; right: 40px; width: 280px; background: rgba(10, 10, 10, 0.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; display: flex; flex-direction: column; padding: 20px; gap: 10px; transform: translateY(-20px); opacity: 0; pointer-events: none; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); z-index: 99; box-shadow: 0 20px 60px rgba(0,0,0,0.8); }
+        .nav-menu.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+        .nav-menu a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 1rem; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; padding: 12px 16px; border-radius: 8px; transition: all 0.3s; display: block; }
+        .nav-menu a:hover, .nav-menu a.active { background: rgba(255,255,255,0.08); color: #fff; padding-left: 24px; }
+        .nav-menu a.locked { opacity: 0.35; pointer-events: none; cursor: not-allowed; }
+        .nav-menu .anime-btn { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; padding: 14px 16px; border-radius: 12px; text-decoration: none; font-size: 1rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #fff; background: linear-gradient(135deg, #ff4f9a 0%, #a855f7 50%, #4f9bff 100%); background-size: 200% 200%; animation: animeGradient 4s ease infinite; border: 1px solid rgba(255,255,255,0.35); box-shadow: 0 0 14px rgba(255,79,154,0.55), 0 0 28px rgba(168,85,247,0.35); overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .nav-menu .anime-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 0 22px rgba(255,79,154,0.9), 0 0 44px rgba(168,85,247,0.6); padding-left: 16px; }
+        .nav-menu .anime-btn.locked { opacity: 0.4; filter: grayscale(0.7); pointer-events: none; }
+        @keyframes animeGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        .profile-page { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; padding: 140px 24px 80px; }
+        .profile-card {
+            width: 100%;
+            background: rgba(12,12,12,0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 24px;
+            padding: 32px 28px 28px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.95);
+            animation: fadeUp 0.8s ease-out;
+        }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        .profile-header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 18px; }
+        .avatar-wrap { position: relative; }
+        .profile-avatar { position: relative; width: 96px; height: 96px; border-radius: 50%; background: linear-gradient(135deg, #ff4f9a, #a855f7 55%, #4f9bff); display: flex; align-items: center; justify-content: center; font-size: 2.2rem; font-weight: 800; margin-bottom: 14px; box-shadow: 0 10px 30px rgba(255,79,154,0.35); overflow: hidden; }
+        .profile-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .avatar-edit { position: absolute; right: -2px; bottom: 10px; width: 32px; height: 32px; border-radius: 50%; border: 2px solid #000; background: #1c1c1c; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; }
+        .avatar-edit:hover { background: #333; }
+        .profile-name-row { display: inline-flex; align-items: center; gap: 8px; justify-content: center; flex-wrap: wrap; }
+        .profile-name { font-size: 1.4rem; font-weight: 700; }
+        .profile-email { font-size: 0.9rem; color: rgba(255,255,255,0.45); margin-top: 4px; }
+
+        .status-badge { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; color: #fff; font-size: 0.8rem; font-weight: 900; flex-shrink: 0; line-height: 1; }
+        .status-badge.verified { background: linear-gradient(135deg, #4f9bff, #a855f7); box-shadow: 0 0 12px rgba(79,155,255,0.6); font-size: 0.75rem; }
+        .status-badge.admin { background: linear-gradient(135deg, #2e96d8, #4f9bff); box-shadow: 0 0 12px rgba(46,150,216,0.65); font-size: 0.75rem; }
+        .status-badge.owner { background: linear-gradient(135deg, #ffd166, #ff9f43); box-shadow: 0 0 14px rgba(255,159,67,0.7); font-size: 0.85rem; }
+        .status-badge.hidden { display: none; }
+
+        .profile-tabs { display: flex; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 4px; margin: 18px 0 18px; flex-wrap: wrap; }
+        .profile-tab { flex: 1; padding: 10px 10px; border-radius: 9px; border: none; background: transparent; color: rgba(255,255,255,0.55); font-family: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.25s; white-space: nowrap; }
+        .profile-tab.active { background: rgba(255,255,255,0.12); color: #fff; }
+        .profile-pane { display: none; }
+        .profile-pane.active { display: block; }
+
+        .profile-rows { display: flex; flex-direction: column; gap: 10px; }
+        .profile-row { display: flex; justify-content: space-between; gap: 12px; padding: 13px 15px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; font-size: 0.88rem; }
+        .profile-row span:first-child { color: rgba(255,255,255,0.45); }
+        .profile-row span:last-child { color: #fff; font-weight: 600; text-align: right; }
+        .profile-row .demo-tag { font-size: 0.65rem; padding: 2px 6px; border-radius: 6px; background: rgba(255,179,71,0.15); border: 1px solid rgba(255,179,71,0.35); color: #ffb347; }
+
+        .profile-form { display: flex; flex-direction: column; gap: 10px; }
+        .profile-form label { font-size: 0.75rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.5px; }
+        .profile-form input { width: 100%; padding: 12px 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; color: #fff; font-size: 0.92rem; font-family: inherit; outline: none; transition: all 0.25s; }
+        .profile-form input:focus { border-color: #ff4f9a; box-shadow: 0 0 0 3px rgba(255,79,154,0.18); }
+        .profile-btn { width: 100%; padding: 12px; border: none; border-radius: 10px; background: linear-gradient(135deg, #ff4f9a, #a855f7 55%, #4f9bff); color: #fff; font-weight: 700; font-size: 0.9rem; font-family: inherit; cursor: pointer; transition: transform 0.2s, box-shadow 0.3s; box-shadow: 0 8px 22px rgba(255,79,154,0.3); }
+        .profile-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255,79,154,0.45); }
+        .profile-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        .profile-msg { min-height: 16px; font-size: 0.78rem; text-align: center; }
+        .profile-msg.ok { color: #4ade80; }
+        .profile-msg.err { color: #ff5f5f; }
+        .profile-logout { width: 100%; margin-top: 16px; padding: 13px; border: 1px solid rgba(255,95,95,0.4); border-radius: 10px; background: rgba(255,95,95,0.1); color: #ff8a8a; font-family: inherit; font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: all 0.25s; }
+        .profile-logout:hover { background: rgba(255,95,95,0.2); color: #fff; }
+        .profile-delete { width: 100%; margin-top: 10px; padding: 13px; border: 1px solid rgba(255,60,60,0.5); border-radius: 10px; background: rgba(255,60,60,0.14); color: #ff9b9b; font-family: inherit; font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: all 0.25s; }
+        .profile-delete:hover { background: rgba(255,60,60,0.28); color: #fff; }
+
+        .purchases-list { display: flex; flex-direction: column; gap: 10px; }
+        .purchase-item { display: flex; align-items: center; gap: 12px; padding: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; }
+        .purchase-icon { width: 42px; height: 42px; border-radius: 10px; background: rgba(255,209,102,0.12); border: 1px solid rgba(255,209,102,0.35); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+        .purchase-info { flex: 1; min-width: 0; }
+        .purchase-title { font-size: 0.92rem; font-weight: 700; }
+        .purchase-meta { font-size: 0.75rem; color: rgba(255,255,255,0.45); margin-top: 3px; word-break: break-all; }
+        .purchase-status { font-size: 0.7rem; font-weight: 700; padding: 4px 9px; border-radius: 50px; white-space: nowrap; }
+        .purchase-status.paid { background: rgba(74,222,128,0.12); border: 1px solid rgba(74,222,128,0.4); color: #4ade80; }
+        .purchase-status.pending { background: rgba(255,179,71,0.12); border: 1px solid rgba(255,179,71,0.35); color: #ffb347; }
+        .purchases-empty { text-align: center; color: rgba(255,255,255,0.4); font-size: 0.88rem; padding: 24px 10px; line-height: 1.5; }
+        .purchases-empty a { color: #ffd166; text-decoration: underline; }
+
+        .purchases-lock { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
+        .purchases-lock-title { font-size: 0.82rem; font-weight: 700; color: rgba(255,255,255,0.75); display: flex; align-items: center; gap: 6px; text-align: center; justify-content: center; }
+        .purchases-lock-input { width: 100%; padding: 11px 12px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.14); background: rgba(0,0,0,0.45); color: #fff; font-size: 0.85rem; font-family: inherit; outline: none; }
+        .purchases-lock-input:focus { border-color: #4ade80; box-shadow: 0 0 0 3px rgba(74,222,128,0.15); }
+        .purchases-lock-btn { width: 100%; padding: 11px 12px; border-radius: 9px; border: 1px solid rgba(74,222,128,0.45); background: rgba(74,222,128,0.14); color: #4ade80; font-weight: 700; font-size: 0.85rem; cursor: pointer; font-family: inherit; transition: all 0.25s; }
+        .purchases-lock-btn:hover { background: rgba(74,222,128,0.26); color: #fff; }
+        .purchases-lock-msg { min-height: 16px; font-size: 0.75rem; text-align: center; }
+        .purchases-lock-msg.err { color: #ff5f5f; }
+        .purchases-lock-msg.ok { color: #4ade80; }
+        .purchases-content.locked { display: none; }
+
+        .friends-add { display: flex; gap: 8px; margin-bottom: 14px; }
+        .friends-add input { flex: 1; padding: 12px 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; color: #fff; font-size: 0.9rem; font-family: inherit; outline: none; }
+        .friends-add input:focus { border-color: #4f9bff; box-shadow: 0 0 0 3px rgba(79,155,255,0.18); }
+        .friends-add button { padding: 0 18px; border: none; border-radius: 10px; background: linear-gradient(135deg, #4f9bff, #a855f7); color: #fff; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.25s; }
+        .friends-add button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(79,155,255,0.35); }
+        .friends-msg { min-height: 16px; font-size: 0.78rem; text-align: center; margin-bottom: 8px; }
+        .friends-msg.err { color: #ff5f5f; }
+        .friends-msg.ok { color: #4ade80; }
+
+        .friends-section-title { font-size: 0.72rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin: 14px 0 8px; display: flex; align-items: center; gap: 6px; }
+        .friends-section-title .count { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 50px; background: rgba(255,179,71,0.18); border: 1px solid rgba(255,179,71,0.4); color: #ffb347; font-size: 0.65rem; font-weight: 800; }
+        .friends-list { display: flex; flex-direction: column; gap: 8px; }
+        .friend-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; }
+        .friend-item.request { border-color: rgba(255,179,71,0.3); background: rgba(255,179,71,0.04); }
+        .friend-item.outgoing { border-color: rgba(79,155,255,0.25); background: rgba(79,155,255,0.04); }
+        .friend-avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #4f9bff, #a855f7); display: flex; align-items: center; justify-content: center; font-size: 0.95rem; font-weight: 800; flex-shrink: 0; overflow: hidden; }
+        .friend-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .friend-info { flex: 1; min-width: 0; }
+        .friend-name { font-size: 0.9rem; font-weight: 600; word-break: break-all; display: inline-flex; align-items: center; gap: 6px; }
+        .friend-email { font-size: 0.72rem; color: rgba(255,255,255,0.4); word-break: break-all; }
+        .friend-remove { background: none; border: 1px solid rgba(255,95,95,0.4); color: #ff8a8a; border-radius: 8px; padding: 6px 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: all 0.25s; flex-shrink: 0; }
+        .friend-remove:hover { background: rgba(255,95,95,0.15); color: #fff; }
+        .friend-actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .friend-btn-accept { background: rgba(74,222,128,0.14); border: 1px solid rgba(74,222,128,0.45); color: #4ade80; border-radius: 8px; padding: 6px 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: all 0.25s; }
+        .friend-btn-accept:hover { background: rgba(74,222,128,0.26); color: #fff; }
+        .friend-btn-decline { background: rgba(255,95,95,0.12); border: 1px solid rgba(255,95,95,0.4); color: #ff8a8a; border-radius: 8px; padding: 6px 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: all 0.25s; }
+        .friend-btn-decline:hover { background: rgba(255,95,95,0.24); color: #fff; }
+        .friend-btn-cancel { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16); color: rgba(255,255,255,0.7); border-radius: 8px; padding: 6px 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: all 0.25s; }
+        .friend-btn-cancel:hover { background: rgba(255,255,255,0.12); color: #fff; }
+        .friends-empty { text-align: center; color: rgba(255,255,255,0.4); font-size: 0.88rem; padding: 20px 10px; line-height: 1.5; }
+
+        .admin-verify-box { margin-top: 16px; padding: 16px; border-radius: 12px; background: rgba(79,155,255,0.08); border: 1px solid rgba(79,155,255,0.3); display: none; }
+        .admin-verify-box.show { display: block; }
+        .admin-verify-title { font-size: 0.82rem; font-weight: 700; color: #6bb5ff; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+        .admin-verify-row { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+        .admin-verify-row input { flex: 1; min-width: 140px; padding: 10px 12px; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.14); border-radius: 9px; color: #fff; font-size: 0.85rem; font-family: inherit; outline: none; }
+        .admin-verify-row input:focus { border-color: #6bb5ff; }
+        .admin-verify-row button { padding: 9px 14px; border: none; border-radius: 9px; color: #fff; font-weight: 700; font-size: 0.78rem; cursor: pointer; transition: all 0.2s; }
+        .admin-verify-row button:hover { transform: translateY(-2px); }
+        .btn-verify-grant { background: linear-gradient(135deg, #4f9bff, #a855f7); }
+        .btn-verify-revoke { background: linear-gradient(135deg, #6b7280, #4b5563); }
+        .btn-admin-grant { background: linear-gradient(135deg, #2e96d8, #4f9bff); }
+        .btn-admin-revoke { background: linear-gradient(135deg, #6b7280, #4b5563); }
+        .btn-owner-grant { background: linear-gradient(135deg, #ffd166, #ff9f43); color: #000 !important; }
+        .btn-owner-revoke { background: linear-gradient(135deg, #6b7280, #4b5563); }
+        .admin-verify-msg { min-height: 16px; font-size: 0.75rem; text-align: center; margin-top: 6px; }
+        .admin-verify-msg.ok { color: #4ade80; }
+        .admin-verify-msg.err { color: #ff5f5f; }
+        .admin-verify-note { font-size: 0.7rem; color: rgba(255,255,255,0.4); margin-top: 8px; line-height: 1.4; }
+
+        .site-footer { position: relative; z-index: 1; text-align: center; padding: 40px 20px; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 40px; }
+        .site-footer p { color: rgba(255,255,255,0.3); font-size: 0.85rem; }
+        .site-footer a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.3s; }
+        .site-footer a:hover { color: #fff; }
+
+        @media (max-width: 768px) {
+            .gradient-orb { display: none !important; }
+            .dark-overlay { background: rgba(0,0,0,0.45); }
+            .nav-links { display: none; }
+            .topbar { padding: 16px 20px; }
+            .nav-menu { right: 20px; top: 80px; width: calc(100% - 40px); background: rgba(10,10,10,0.96); backdrop-filter: none; -webkit-backdrop-filter: none; }
+            .profile-page { padding-top: 110px; padding-left: 14px; padding-right: 14px; }
+            .profile-card { padding: 22px 18px; background: rgba(15,15,15,0.88); backdrop-filter: none; -webkit-backdrop-filter: none; }
+            .profile-tab { font-size: 0.74rem; padding: 8px 6px; }
+            .logo img { height: 34px; }
+            .logo .logo-text { display: none; }
+            .friend-actions { flex-direction: column; }
+        }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+    </style>
+</head>
+<body>
+    <div class="dark-overlay"></div>
+    <div class="gradient-orb orb1"></div>
+    <div class="gradient-orb orb2"></div>
+    <div class="gradient-orb orb3"></div>
+
+    <header class="topbar">
+        <a href="index.html" class="logo" aria-label="Black Gradient Eye — на главную">
+            <img src="logo.png" alt="Black Gradient Eye">
+            <span class="logo-text">EYE</span>
+        </a>
+        <div class="nav-desktop">
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="anime.html">Аниме</a></li>
+                <li><a href="projects.html">Проекты</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+                <li><a href="donate.html">Донаты</a></li>
+                <li><a href="blog.html">Блог</a></li>
+                <li><a href="support.html">Поддержка</a></li>
+                <li><a href="max.html">MAX</a></li>
+                <li><a href="cooperation.html">Сотрудничество</a></li>
+            </ul>
+            <div class="burger" id="burger"><span></span><span></span><span></span></div>
+        </div>
+    </header>
+
+    <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Главная</a>
+        <a href="about.html">О нас</a>
+        <a href="anime.html">Аниме</a>
+        <a href="projects.html">Проекты</a>
+        <a href="contacts.html">Контакты</a>
+        <a href="donate.html">Донаты</a>
+        <a href="blog.html">Блог</a>
+        <a href="support.html">Поддержка</a>
+        <a href="max.html">MAX</a>
+        <a href="cooperation.html">Сотрудничество</a>
+    </nav>
+
+    <main class="profile-page">
+        <div class="profile-card" role="region" aria-labelledby="profileName">
+            <div class="profile-header">
+                <div class="avatar-wrap">
+                    <div class="profile-avatar" id="profileAvatar">?</div>
+                    <button type="button" class="avatar-edit" id="avatarEdit" title="Сменить аватар"><i class="fas fa-camera"></i></button>
+                    <input type="file" id="avatarInput" accept="image/*" style="display:none;">
+                </div>
+                <div class="profile-name-row">
+                    <div class="profile-name" id="profileName">—</div>
+                    <span class="status-badge verified hidden" id="profileVerifiedBadge" title="Верифицированный аккаунт">✓</span>
+                    <span class="status-badge admin hidden" id="profileAdminBadge" title="Администратор">🛡️</span>
+                    <span class="status-badge owner hidden" id="profileOwnerBadge" title="Владелец сайта">👑</span>
+                </div>
+                <div class="profile-email" id="profileEmail">—</div>
+            </div>
+
+            <div class="profile-tabs">
+                <button type="button" class="profile-tab active" data-pane="info">Информация</button>
+                <button type="button" class="profile-tab" data-pane="purchases">Покупки</button>
+                <button type="button" class="profile-tab" data-pane="friends">Друзья</button>
+                <button type="button" class="profile-tab" data-pane="edit">Редактировать</button>
+                <button type="button" class="profile-tab" data-pane="password">Пароль</button>
+            </div>
+
+            <div class="profile-pane active" id="pane-info">
+                <div class="profile-rows">
+                    <div class="profile-row"><span>Дата регистрации</span><span id="profileCreated">—</span></div>
+                    <div class="profile-row"><span>Тип входа</span><span id="profileProvider">Локальный</span></div>
+                    <div class="profile-row"><span>Входов выполнено</span><span id="profileLogins">0</span></div>
+                    <div class="profile-row"><span>Статус</span><span id="profileStatus">Обычный</span></div>
+                </div>
+
+                <div class="admin-verify-box" id="adminVerifyBox">
+                    <div class="admin-verify-title">🛡️ Панель управления статусами</div>
+                    <div class="admin-verify-row">
+                        <input type="text" id="verifyEmailInput" placeholder="Email пользователя">
+                    </div>
+                    <div class="admin-verify-row">
+                        <button type="button" class="btn-verify-grant" id="verifyGrantBtn">Выдать ✓</button>
+                        <button type="button" class="btn-verify-revoke" id="verifyRevokeBtn">Снять ✓</button>
+                    </div>
+                    <div class="admin-verify-row">
+                        <button type="button" class="btn-admin-grant" id="adminGrantBtn">Выдать 🛡️</button>
+                        <button type="button" class="btn-admin-revoke" id="adminRevokeBtn">Снять 🛡️</button>
+                    </div>
+                    <div class="admin-verify-row">
+                        <button type="button" class="btn-owner-grant" id="ownerGrantBtn">Выдать 👑</button>
+                        <button type="button" class="btn-owner-revoke" id="ownerRevokeBtn">Снять 👑</button>
+                    </div>
+                    <div class="admin-verify-msg" id="adminVerifyMsg"></div>
+                    <div class="admin-verify-note">Владелец может выдавать все статусы. Администратор — только ✓ верификацию.</div>
+                </div>
+            </div>
+
+            <div class="profile-pane" id="pane-purchases">
+                <div class="purchases-lock" id="purchasesLock">
+                    <div class="purchases-lock-title">🔒 Раздел покупок защищён паролем</div>
+                    <input type="password" class="purchases-lock-input" id="purchasesPassInput" placeholder="Введите пароль..." autocomplete="off">
+                    <button type="button" class="purchases-lock-btn" id="purchasesPassBtn">Открыть</button>
+                    <div class="purchases-lock-msg" id="purchasesPassMsg"></div>
+                </div>
+                <div class="purchases-content locked" id="purchasesContent">
+                    <div class="purchases-list" id="purchasesList"></div>
+                </div>
+            </div>
+
+            <div class="profile-pane" id="pane-friends">
+                <div class="friends-add">
+                    <input type="text" id="friendInput" placeholder="Имя или email пользователя" maxlength="64" autocomplete="off">
+                    <button type="button" id="addFriendBtn">Отправить заявку</button>
+                </div>
+                <div class="friends-msg" id="friendsMsg"></div>
+
+                <div class="friends-section-title" id="incomingTitle" style="display:none;">
+                    📥 Входящие заявки <span class="count" id="incomingCount">0</span>
+                </div>
+                <div class="friends-list" id="incomingList"></div>
+
+                <div class="friends-section-title" id="outgoingTitle" style="display:none;">
+                    📤 Исходящие заявки <span class="count" id="outgoingCount">0</span>
+                </div>
+                <div class="friends-list" id="outgoingList"></div>
+
+                <div class="friends-section-title" id="friendsTitle" style="display:none;">
+                    👥 Мои друзья <span class="count" id="friendsCount">0</span>
+                </div>
+                <div class="friends-list" id="friendsList"></div>
+            </div>
+
+            <div class="profile-pane" id="pane-edit">
+                <form class="profile-form" id="editForm" novalidate>
+                    <label for="editName">Имя</label>
+                    <input type="text" id="editName" placeholder="Ваше имя">
+                    <label for="editEmail">Email</label>
+                    <input type="email" id="editEmail" placeholder="Email">
+                    <button type="submit" class="profile-btn" id="editSubmit">Сохранить изменения</button>
+                    <div class="profile-msg" id="editMsg"></div>
+                </form>
+            </div>
+
+            <div class="profile-pane" id="pane-password">
+                <form class="profile-form" id="passForm" novalidate>
+                    <label for="oldPass">Текущий пароль</label>
+                    <input type="password" id="oldPass" placeholder="Текущий пароль" autocomplete="current-password">
+                    <label for="newPass">Новый пароль</label>
+                    <input type="password" id="newPass" placeholder="Минимум 4 символа" autocomplete="new-password">
+                    <label for="newPass2">Повторите новый пароль</label>
+                    <input type="password" id="newPass2" placeholder="Повторите пароль" autocomplete="new-password">
+                    <button type="submit" class="profile-btn" id="passSubmit">Сменить пароль</button>
+                    <div class="profile-msg" id="passMsg"></div>
+                </form>
+            </div>
+
+            <button type="button" class="profile-logout" id="profileLogout">Выйти из аккаунта</button>
+            <button type="button" class="profile-delete" id="profileDelete">Удалить аккаунт</button>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Black Gradient Eye. Все права защищены. | <a href="license.html">Лицензия</a></p>
+    </footer>
+
+    <script>
+    (function () {
+        'use strict';
+
+        const burger = document.getElementById('burger');
+        const navMenu = document.getElementById('navMenu');
+        if (burger && navMenu) {
+            function closeMenu() { burger.classList.remove('open'); navMenu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
+            function toggleMenu() { burger.classList.contains('open') ? closeMenu() : (burger.classList.add('open'), navMenu.classList.add('open'), burger.setAttribute('aria-expanded', 'true')); }
+            burger.setAttribute('role', 'button'); burger.setAttribute('tabindex', '0'); burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-controls', 'navMenu');
+            burger.addEventListener('click', function (e) { e.preventDefault(); toggleMenu(); });
+            document.addEventListener('click', function (e) { if (!navMenu.contains(e.target) && !burger.contains(e.target)) closeMenu(); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && navMenu.classList.contains('open')) { closeMenu(); burger.focus(); } });
+            navMenu.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', function () { setTimeout(closeMenu, 50); }); });
+        }
+
+        const USERS_KEY = 'bge_users_v1';
+        const SESSION_KEY = 'bge_session_v1';
+        const LOGINS_KEY = 'bge_logins_v1';
+        const PURCHASES_KEY = 'bge_purchases_v1';
+        const FRIENDS_KEY = 'bge_friends_v1';
+        const FRIEND_REQUESTS_KEY = 'bge_friend_requests_v1';
+
+        const OWNER_EMAILS = ['drakon.karol@yandex.ru'];
+        const ADMIN_EMAILS = ['drakon.karol@yandex.ru'];
+
+        function loadUsers() { try { const raw = localStorage.getItem(USERS_KEY); const arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr : []; } catch (e) { return []; } }
+        function saveUsers(users) { try { localStorage.setItem(USERS_KEY, JSON.stringify(users)); } catch (e) {} }
+        function normEmail(e) { return (e || '').trim().toLowerCase(); }
+
+        function loadPurchases() { try { const raw = localStorage.getItem(PURCHASES_KEY); const arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr : []; } catch (e) { return []; } }
+        function savePurchases(arr) { try { localStorage.setItem(PURCHASES_KEY, JSON.stringify(arr)); } catch (e) {} }
+        function loadFriends() { try { const raw = localStorage.getItem(FRIENDS_KEY); const arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr : []; } catch (e) { return []; } }
+        function saveFriends(arr) { try { localStorage.setItem(FRIENDS_KEY, JSON.stringify(arr)); } catch (e) {} }
+        function loadRequests() { try { const raw = localStorage.getItem(FRIEND_REQUESTS_KEY); const arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr : []; } catch (e) { return []; } }
+        function saveRequests(arr) { try { localStorage.setItem(FRIEND_REQUESTS_KEY, JSON.stringify(arr)); } catch (e) {} }
+
+        async function hashPassword(password) {
+            try {
+                if (window.crypto && crypto.subtle && window.TextEncoder) {
+                    const data = new TextEncoder().encode('bge_salt_v1:' + password);
+                    const buf = await crypto.subtle.digest('SHA-256', data);
+                    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+                }
+            } catch (e) {}
+            let h = 0;
+            const s = 'bge_salt_v1:' + password;
+            for (let i = 0; i < s.length; i++) { h = ((h << 5) - h) + s.charCodeAt(i); h |= 0; }
+            return 'fallback_' + Math.abs(h).toString(16);
+        }
+
+        function getSession() { try { const raw = localStorage.getItem(SESSION_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
+        function setSession(session) { try { if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session)); else localStorage.removeItem(SESSION_KEY); } catch (e) {} }
+        function getLoginCount(email) { try { const raw = localStorage.getItem(LOGINS_KEY); const map = raw ? JSON.parse(raw) : {}; return map[email] || 0; } catch (e) { return 0; } }
+
+        function findUser(query) {
+            const q = (query || '').trim().toLowerCase();
+            if (!q) return null;
+            const users = loadUsers();
+            return users.find(function (u) {
+                return (u.email || '').toLowerCase() === q || (u.name || '').toLowerCase() === q;
+            }) || null;
+        }
+
+        function isOwner(session) {
+            if (!session) return false;
+            if (session.role === 'owner') return true;
+            const email = normEmail(session.email);
+            if (!email) return false;
+            const users = loadUsers();
+            const u = users.find(function (x) { return normEmail(x.email) === email; });
+            if (u && u.role === 'owner') return true;
+            return OWNER_EMAILS.includes(email);
+        }
+
+        function isAdmin(session) {
+            if (!session) return false;
+            if (session.role === 'admin' || session.role === 'owner') return true;
+            const email = normEmail(session.email);
+            if (!email) return false;
+            const users = loadUsers();
+            const u = users.find(function (x) { return normEmail(x.email) === email; });
+            if (u && (u.role === 'admin' || u.role === 'owner')) return true;
+            return ADMIN_EMAILS.includes(email);
+        }
+
+        // ===== БЛОКИРОВКА НАВИГАЦИИ ДО РЕГИСТРАЦИИ =====
+        function isRegisteredUser() {
+            const s = getSession();
+            if (!s) return false;
+            const u = findUser(s.email);
+            return !!u;
+        }
+
+        function applyNavLock() {
+            const locked = !isRegisteredUser();
+            const targets = document.querySelectorAll('a[href="anime.html"], a[href="donate.html"], a[href="projects.html"]');
+            targets.forEach(function (el) {
+                el.classList.toggle('locked', locked);
+                if (locked) {
+                    el.setAttribute('aria-disabled', 'true');
+                    el.setAttribute('title', 'Доступно после регистрации');
+                    el.addEventListener('click', lockHandler);
+                } else {
+                    el.removeAttribute('aria-disabled');
+                    el.removeAttribute('title');
+                    el.removeEventListener('click', lockHandler);
+                }
+            });
+        }
+        function lockHandler(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            alert('Доступно только после регистрации.');
+        }
+        applyNavLock();
+
+        const profileAvatar = document.getElementById('profileAvatar');
+        const profileName = document.getElementById('profileName');
+        const profileEmail = document.getElementById('profileEmail');
+        const profileCreated = document.getElementById('profileCreated');
+        const profileProvider = document.getElementById('profileProvider');
+        const profileLogins = document.getElementById('profileLogins');
+        const profileStatus = document.getElementById('profileStatus');
+        const profileVerifiedBadge = document.getElementById('profileVerifiedBadge');
+        const profileAdminBadge = document.getElementById('profileAdminBadge');
+        const profileOwnerBadge = document.getElementById('profileOwnerBadge');
+        const profileLogout = document.getElementById('profileLogout');
+        const profileDelete = document.getElementById('profileDelete');
+
+        const adminVerifyBox = document.getElementById('adminVerifyBox');
+        const verifyEmailInput = document.getElementById('verifyEmailInput');
+        const verifyGrantBtn = document.getElementById('verifyGrantBtn');
+        const verifyRevokeBtn = document.getElementById('verifyRevokeBtn');
+        const adminGrantBtn = document.getElementById('adminGrantBtn');
+        const adminRevokeBtn = document.getElementById('adminRevokeBtn');
+        const ownerGrantBtn = document.getElementById('ownerGrantBtn');
+        const ownerRevokeBtn = document.getElementById('ownerRevokeBtn');
+        const adminVerifyMsg = document.getElementById('adminVerifyMsg');
+
+        const profileTabs = document.querySelectorAll('.profile-tab');
+        const panes = {
+            info: document.getElementById('pane-info'),
+            purchases: document.getElementById('pane-purchases'),
+            friends: document.getElementById('pane-friends'),
+            edit: document.getElementById('pane-edit'),
+            password: document.getElementById('pane-password')
+        };
+
+        const purchasesList = document.getElementById('purchasesList');
+        const purchasesLock = document.getElementById('purchasesLock');
+        const purchasesContent = document.getElementById('purchasesContent');
+        const purchasesPassInput = document.getElementById('purchasesPassInput');
+        const purchasesPassBtn = document.getElementById('purchasesPassBtn');
+        const purchasesPassMsg = document.getElementById('purchasesPassMsg');
+
+        const friendsList = document.getElementById('friendsList');
+        const incomingList = document.getElementById('incomingList');
+        const outgoingList = document.getElementById('outgoingList');
+        const incomingTitle = document.getElementById('incomingTitle');
+        const outgoingTitle = document.getElementById('outgoingTitle');
+        const friendsTitle = document.getElementById('friendsTitle');
+        const incomingCount = document.getElementById('incomingCount');
+        const outgoingCount = document.getElementById('outgoingCount');
+        const friendsCount = document.getElementById('friendsCount');
+        const friendInput = document.getElementById('friendInput');
+        const addFriendBtn = document.getElementById('addFriendBtn');
+        const friendsMsg = document.getElementById('friendsMsg');
+
+        const editForm = document.getElementById('editForm');
+        const editName = document.getElementById('editName');
+        const editEmail = document.getElementById('editEmail');
+        const editMsg = document.getElementById('editMsg');
+        const passForm = document.getElementById('passForm');
+        const oldPass = document.getElementById('oldPass');
+        const newPass = document.getElementById('newPass');
+        const newPass2 = document.getElementById('newPass2');
+        const passMsg = document.getElementById('passMsg');
+        const avatarEdit = document.getElementById('avatarEdit');
+        const avatarInput = document.getElementById('avatarInput');
+
+        function setEditMsg(text, type) { editMsg.textContent = text || ''; editMsg.className = 'profile-msg' + (type ? ' ' + type : ''); }
+        function setPassMsg(text, type) { passMsg.textContent = text || ''; passMsg.className = 'profile-msg' + (type ? ' ' + type : ''); }
+        function setFriendsMsg(text, type) { friendsMsg.textContent = text || ''; friendsMsg.className = 'friends-msg' + (type ? ' ' + type : ''); }
+        function setAdminVerifyMsg(text, type) { adminVerifyMsg.textContent = text || ''; adminVerifyMsg.className = 'admin-verify-msg' + (type ? ' ' + type : ''); }
+
+        function renderAvatar(session) {
+            profileAvatar.innerHTML = '';
+            if (session && session.avatar) {
+                const img = document.createElement('img');
+                img.src = session.avatar;
+                img.alt = 'Аватар';
+                profileAvatar.appendChild(img);
+            } else {
+                const name = (session && (session.name || session.email)) || '?';
+                profileAvatar.textContent = name.charAt(0).toUpperCase();
+            }
+        }
+
+        function switchProfilePane(pane) {
+            profileTabs.forEach(function (t) { t.classList.toggle('active', t.getAttribute('data-pane') === pane); });
+            Object.keys(panes).forEach(function (k) { panes[k].classList.toggle('active', k === pane); });
+        }
+
+        const SHOP_PASS_FALLBACK = 'rAA-mA3-x4b-kuy';
+        let expectedShopPass = SHOP_PASS_FALLBACK;
+        let purchasesUnlocked = false;
+
+        function loadShopPasswordFromLicense() {
+            return fetch('license.html').then(function (r) {
+                if (!r.ok) throw new Error('license.html не найден');
+                return r.text();
+            }).then(function (text) {
+                var m = text.match(/MC_PASS:([^\s<]+)/);
+                if (!m) throw new Error('Пароль не найден');
+                expectedShopPass = m[1];
+                return expectedShopPass;
+            });
+        }
+
+        function unlockPurchases() {
+            purchasesUnlocked = true;
+            purchasesLock.style.display = 'none';
+            purchasesContent.classList.remove('locked');
+            renderPurchases();
+        }
+
+        purchasesLock.style.display = '';
+        purchasesContent.classList.add('locked');
+        purchasesUnlocked = false;
+        if (purchasesPassInput) purchasesPassInput.value = '';
+        if (purchasesPassMsg) { purchasesPassMsg.textContent = ''; purchasesPassMsg.className = 'purchases-lock-msg'; }
+
+        if (purchasesPassBtn) {
+            purchasesPassBtn.addEventListener('click', function () {
+                const val = (purchasesPassInput.value || '').trim();
+                if (!val) { purchasesPassMsg.textContent = 'Введите пароль'; purchasesPassMsg.className = 'purchases-lock-msg err'; return; }
+                const check = expectedShopPass ? Promise.resolve(expectedShopPass) : loadShopPasswordFromLicense();
+                check.then(function (pass) {
+                    if (val === pass) {
+                        purchasesPassMsg.textContent = 'Доступ открыт';
+                        purchasesPassMsg.className = 'purchases-lock-msg ok';
+                        unlockPurchases();
+                    } else {
+                        purchasesPassMsg.textContent = 'Неверный пароль';
+                        purchasesPassMsg.className = 'purchases-lock-msg err';
+                    }
+                }).catch(function () {
+                    purchasesPassMsg.textContent = 'Ошибка загрузки пароля';
+                    purchasesPassMsg.className = 'purchases-lock-msg err';
+                });
+            });
+        }
+
+        if (purchasesPassInput) {
+            purchasesPassInput.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') { e.preventDefault(); if (purchasesPassBtn) purchasesPassBtn.click(); }
+            });
+        }
+
+        function renderPurchases() {
+            if (!purchasesUnlocked) return;
+            const s = getSession();
+            const email = normEmail(s && s.email);
+            const all = loadPurchases();
+            const mine = all.filter(function (p) { return normEmail(p.email) === email; });
+
+            purchasesList.innerHTML = '';
+            if (mine.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'purchases-empty';
+                empty.innerHTML = 'Покупок пока нет.<br><a href="minecraft-shop.html">Перейти в магазин Minecraft →</a>';
+                purchasesList.appendChild(empty);
+                return;
+            }
+            mine.slice().reverse().forEach(function (p) {
+                const item = document.createElement('div');
+                item.className = 'purchase-item';
+                const icon = document.createElement('div');
+                icon.className = 'purchase-icon';
+                icon.textContent = '👑';
+                const info = document.createElement('div');
+                info.className = 'purchase-info';
+                const title = document.createElement('div');
+                title.className = 'purchase-title';
+                title.textContent = p.title || 'VIP';
+                const meta = document.createElement('div');
+                meta.className = 'purchase-meta';
+                meta.textContent = 'Ник: ' + (p.nick || '—') + ' · ' + (p.date || '');
+                info.appendChild(title); info.appendChild(meta);
+                const status = document.createElement('span');
+                status.className = 'purchase-status ' + (p.status === 'paid' ? 'paid' : 'pending');
+                status.textContent = p.status === 'paid' ? 'Оплачено' : 'Ожидает';
+                item.appendChild(icon); item.appendChild(info); item.appendChild(status);
+                purchasesList.appendChild(item);
+            });
+        }
+
+        function appendStatusBadges(container, u) {
+            if (!u) return;
+            if (u.role === 'owner') {
+                const b = document.createElement('span');
+                b.className = 'status-badge owner';
+                b.title = 'Владелец сайта';
+                b.textContent = '👑';
+                container.appendChild(b);
+                return;
+            }
+            if (u.role === 'admin') {
+                const b = document.createElement('span');
+                b.className = 'status-badge admin';
+                b.title = 'Администратор';
+                b.textContent = '🛡️';
+                container.appendChild(b);
+            }
+            if (u.verified) {
+                const b = document.createElement('span');
+                b.className = 'status-badge verified';
+                b.title = 'Верифицированный аккаунт';
+                b.textContent = '✓';
+                container.appendChild(b);
+            }
+        }
+
+        // ===== ИСПРАВЛЕНО: корона только владельцу =====
+        function updateOwnStatusBadges() {
+            const s = getSession();
+            if (!s) return;
+            const u = findUser(s.email) || {};
+            const email = normEmail(s.email);
+            let role = u.role || '';
+            if (!role && OWNER_EMAILS.includes(email)) role = 'owner';
+            if (!role && ADMIN_EMAILS.includes(email)) role = 'admin';
+            const verified = !!u.verified;
+
+            profileOwnerBadge.classList.toggle('hidden', role !== 'owner');
+            profileAdminBadge.classList.toggle('hidden', role !== 'admin');
+            profileVerifiedBadge.classList.toggle('hidden', !verified);
+
+            let statusText = 'Обычный';
+            if (role === 'owner') statusText = 'Владелец 👑';
+            else if (role === 'admin') statusText = 'Администратор 🛡️';
+            else if (verified) statusText = 'Верифицирован ✓';
+            if (profileStatus) profileStatus.textContent = statusText;
+        }
+
+        function makeFriendItem(f, opts) {
+            opts = opts || {};
+            const item = document.createElement('div');
+            item.className = 'friend-item' + (opts.extraClass ? ' ' + opts.extraClass : '');
+
+            const av = document.createElement('div');
+            av.className = 'friend-avatar';
+            if (f.avatar) {
+                const img = document.createElement('img');
+                img.src = f.avatar;
+                img.alt = f.name || '';
+                av.appendChild(img);
+            } else {
+                av.textContent = (f.name || '?').charAt(0).toUpperCase();
+            }
+
+            const info = document.createElement('div');
+            info.className = 'friend-info';
+            const nameRow = document.createElement('div');
+            nameRow.className = 'friend-name';
+            nameRow.textContent = f.name || f.email || '—';
+            appendStatusBadges(nameRow, f);
+            const emailEl = document.createElement('div');
+            emailEl.className = 'friend-email';
+            emailEl.textContent = f.email || '';
+            info.appendChild(nameRow); info.appendChild(emailEl);
+            item.appendChild(av); item.appendChild(info);
+
+            if (opts.actions) {
+                const actions = document.createElement('div');
+                actions.className = 'friend-actions';
+                opts.actions.forEach(function (a) {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = a.className;
+                    btn.textContent = a.text;
+                    btn.addEventListener('click', a.onClick);
+                    actions.appendChild(btn);
+                });
+                item.appendChild(actions);
+            }
+            return item;
+        }
+
+        function userToFriendObj(u) {
+            if (!u) return null;
+            const role = u.role || (OWNER_EMAILS.includes(normEmail(u.email)) ? 'owner' : (ADMIN_EMAILS.includes(normEmail(u.email)) ? 'admin' : ''));
+            return { email: u.email, name: u.name || u.email, avatar: u.avatar || '', verified: !!u.verified, role: role };
+        }
+
+        function renderFriends() {
+            const s = getSession();
+            if (!s) return;
+            const me = normEmail(s.email);
+            const requests = loadRequests();
+            const incoming = requests.filter(function (r) { return normEmail(r.to) === me && r.status === 'pending'; });
+            const outgoing = requests.filter(function (r) { return normEmail(r.from) === me && r.status === 'pending'; });
+            const allFriends = loadFriends();
+            const mineFriends = allFriends.filter(function (f) { return normEmail(f.owner) === me; });
+
+            incomingList.innerHTML = '';
+            if (incoming.length > 0) {
+                incomingTitle.style.display = 'flex';
+                incomingCount.textContent = incoming.length;
+                incoming.forEach(function (r) {
+                    const senderUser = findUser(r.from);
+                    const sender = userToFriendObj(senderUser) || { email: r.from, name: r.from, avatar: '', verified: false, role: '' };
+                    incomingList.appendChild(makeFriendItem(sender, {
+                        extraClass: 'request',
+                        actions: [
+                            { text: 'Принять', className: 'friend-btn-accept', onClick: function () { acceptRequest(r); } },
+                            { text: 'Отклонить', className: 'friend-btn-decline', onClick: function () { declineRequest(r); } }
+                        ]
+                    }));
+                });
+            } else { incomingTitle.style.display = 'none'; incomingCount.textContent = '0'; }
+
+            outgoingList.innerHTML = '';
+            if (outgoing.length > 0) {
+                outgoingTitle.style.display = 'flex';
+                outgoingCount.textContent = outgoing.length;
+                outgoing.forEach(function (r) {
+                    const targetUser = findUser(r.to);
+                    const target = userToFriendObj(targetUser) || { email: r.to, name: r.to, avatar: '', verified: false, role: '' };
+                    outgoingList.appendChild(makeFriendItem(target, {
+                        extraClass: 'outgoing',
+                        actions: [{ text: 'Отменить', className: 'friend-btn-cancel', onClick: function () { cancelRequest(r); } }]
+                    }));
+                });
+            } else { outgoingTitle.style.display = 'none'; outgoingCount.textContent = '0'; }
+
+            friendsList.innerHTML = '';
+            if (mineFriends.length > 0) {
+                friendsTitle.style.display = 'flex';
+                friendsCount.textContent = mineFriends.length;
+                mineFriends.forEach(function (f) {
+                    const u = findUser(f.email);
+                    const actual = userToFriendObj(u) || { email: f.email, name: f.name || f.email, avatar: f.avatar || '', verified: !!f.verified, role: f.role || '' };
+                    friendsList.appendChild(makeFriendItem(actual, {
+                        actions: [{ text: 'Удалить', className: 'friend-remove', onClick: function () {
+                            const arr = loadFriends().filter(function (x) {
+                                return !(normEmail(x.owner) === me && normEmail(x.email) === normEmail(f.email));
+                            });
+                            saveFriends(arr); renderFriends();
+                        } }]
+                    }));
+                });
+            } else {
+                friendsTitle.style.display = 'none';
+                friendsCount.textContent = '0';
+                const empty = document.createElement('div');
+                empty.className = 'friends-empty';
+                empty.textContent = 'Друзей пока нет. Отправьте заявку по имени или email.';
+                friendsList.appendChild(empty);
+            }
+        }
+
+        function acceptRequest(r) {
+            const me = normEmail(getSession().email);
+            const from = normEmail(r.from);
+            const to = normEmail(r.to);
+            const friends = loadFriends();
+            if (!friends.some(function (f) { return normEmail(f.owner) === me && normEmail(f.email) === from; })) friends.push({ owner: me, email: from });
+            if (!friends.some(function (f) { return normEmail(f.owner) === from && normEmail(f.email) === to; })) friends.push({ owner: from, email: to });
+            saveFriends(friends);
+            const reqs = loadRequests().filter(function (x) { return !(normEmail(x.from) === from && normEmail(x.to) === to); });
+            saveRequests(reqs); renderFriends();
+        }
+        function declineRequest(r) {
+            const from = normEmail(r.from); const to = normEmail(r.to);
+            const reqs = loadRequests().filter(function (x) { return !(normEmail(x.from) === from && normEmail(x.to) === to); });
+            saveRequests(reqs); renderFriends();
+        }
+        function cancelRequest(r) {
+            const from = normEmail(r.from); const to = normEmail(r.to);
+            const reqs = loadRequests().filter(function (x) { return !(normEmail(x.from) === from && normEmail(x.to) === to); });
+            saveRequests(reqs); renderFriends();
+        }
+
+        if (addFriendBtn && friendInput) {
+            addFriendBtn.addEventListener('click', function () {
+                const s = getSession(); if (!s) return;
+                const q = friendInput.value.trim();
+                if (!q) { setFriendsMsg('Введите имя или email.', 'err'); friendInput.focus(); return; }
+                const target = findUser(q);
+                if (!target) { setFriendsMsg('Пользователь не найден. Проверьте имя или email.', 'err'); return; }
+                const myEmail = normEmail(s.email);
+                const targetEmail = normEmail(target.email);
+                if (targetEmail === myEmail) { setFriendsMsg('Нельзя добавить самого себя.', 'err'); return; }
+                const allFriends = loadFriends();
+                if (allFriends.some(function (f) { return normEmail(f.owner) === myEmail && normEmail(f.email) === targetEmail; })) { setFriendsMsg('Этот пользователь уже у вас в друзьях.', 'err'); return; }
+                const reqs = loadRequests();
+                if (reqs.some(function (r) { return normEmail(r.from) === myEmail && normEmail(r.to) === targetEmail && r.status === 'pending'; })) { setFriendsMsg('Вы уже отправили заявку этому пользователю.', 'err'); return; }
+                if (reqs.some(function (r) { return normEmail(r.from) === targetEmail && normEmail(r.to) === myEmail && r.status === 'pending'; })) { setFriendsMsg('У вас есть входящая заявка от этого пользователя. Примите её во входящих.', 'err'); return; }
+                reqs.push({ from: myEmail, to: targetEmail, createdAt: Date.now(), status: 'pending' });
+                saveRequests(reqs); friendInput.value = '';
+                setFriendsMsg('Заявка отправлена. Ожидайте подтверждения.', 'ok');
+                renderFriends();
+            });
+        }
+
+        function setupAdminVerify() {
+            const s = getSession(); if (!s) return;
+            if (isAdmin(s) || isOwner(s)) adminVerifyBox.classList.add('show');
+            else adminVerifyBox.classList.remove('show');
+            const ownerOnly = isOwner(s);
+            [adminGrantBtn, adminRevokeBtn, ownerGrantBtn, ownerRevokeBtn].forEach(function (btn) {
+                if (btn) btn.style.display = ownerOnly ? '' : 'none';
+            });
+        }
+
+        function applyRoleChange(emailQuery, field, value, successText) {
+            const s = getSession(); if (!s) return;
+            const users = loadUsers();
+            const u = users.find(function (x) { return normEmail(x.email) === normEmail(emailQuery); });
+            if (!u) { setAdminVerifyMsg('Пользователь не найден.', 'err'); return; }
+            u[field] = value;
+            saveUsers(users);
+            setAdminVerifyMsg(successText + ': ' + (u.name || u.email), 'ok');
+            updateOwnStatusBadges(); renderFriends();
+        }
+
+        if (verifyGrantBtn) verifyGrantBtn.addEventListener('click', function () {
+            const s = getSession(); if (!s || !(isAdmin(s) || isOwner(s))) { setAdminVerifyMsg('Недостаточно прав.', 'err'); return; }
+            const q = verifyEmailInput.value.trim(); if (!q) { setAdminVerifyMsg('Введите email пользователя.', 'err'); return; }
+            applyRoleChange(q, 'verified', true, 'Верификация выдана');
+        });
+        if (verifyRevokeBtn) verifyRevokeBtn.addEventListener('click', function () {
+            const s = getSession(); if (!s || !(isAdmin(s) || isOwner(s))) { setAdminVerifyMsg('Недостаточно прав.', 'err'); return; }
+            const q = verifyEmailInput.value.trim(); if (!q) { setAdminVerifyMsg('Введите email пользователя.', 'err'); return; }
+            applyRoleChange(q, 'verified', false, 'Верификация снята');
+        });
+        if (adminGrantBtn) adminGrantBtn.addEventListener('click', function () {
+            const s = getSession(); if (!s || !isOwner(s)) { setAdminVerifyMsg('Только владелец может выдавать роль администратора.', 'err'); return; }
+            const q = verifyEmailInput.value.trim(); if (!q) { setAdminVerifyMsg('Введите email пользователя.', 'err'); return; }
+            applyRoleChange(q, 'role', 'admin', 'Роль администратора выдана');
+        });
+        if (adminRevokeBtn) adminRevokeBtn.addEventListener('click', function () {
+            const s = getSession(); if (!s || !isOwner(s)) { setAdminVerifyMsg('Только владелец может снимать роль администратора.', 'err'); return; }
+            const q = verifyEmailInput.value.trim(); if (!q) { setAdminVerifyMsg('Введите email пользователя.', 'err'); return; }
+            applyRoleChange(q, 'role', '', 'Роль администратора снята');
+        });
+        if (ownerGrantBtn) ownerGrantBtn.addEventListener('click', function () {
+            const s = getSession(); if (!s || !isOwner(s)) { setAdminVerifyMsg('Только владелец может выдавать роль владельца.', 'err'); return; }
+            const q = verifyEmailInput.value.trim(); if (!q) { setAdminVerifyMsg('Введите email пользователя.', 'err'); return; }
+            applyRoleChange(q, 'role', 'owner', 'Роль владельца выдана');
+        });
+        if (ownerRevokeBtn) ownerRevokeBtn.addEventListener('click', function () {
+            const s = getSession(); if (!s || !isOwner(s)) { setAdminVerifyMsg('Только владелец может снимать роль владельца.', 'err'); return; }
+            const q = verifyEmailInput.value.trim(); if (!q) { setAdminVerifyMsg('Введите email пользователя.', 'err'); return; }
+            applyRoleChange(q, 'role', '', 'Роль владельца снята');
+        });
+
+        function initProfile() {
+            const s = getSession();
+            if (!s) { window.location.href = 'login.html'; return; }
+            const u = findUser(s.email);
+            const name = s.name || s.email || 'Пользователь';
+            profileName.textContent = name;
+            profileEmail.textContent = s.email || '—';
+            profileCreated.textContent = s.createdAt ? new Date(s.createdAt).toLocaleString('ru-RU') : '—';
+            profileProvider.innerHTML = s.demo ? (s.provider || 'Соцсеть') + ' <span class="demo-tag">Демо</span>' : 'Локальный аккаунт';
+            profileLogins.textContent = getLoginCount(s.email || '');
+            renderAvatar(s);
+            editName.value = s.name || '';
+            editEmail.value = s.email || '';
+            setEditMsg(''); setPassMsg(''); setFriendsMsg('');
+            oldPass.value = ''; newPass.value = ''; newPass2.value = '';
+            updateOwnStatusBadges();
+            setupAdminVerify();
+            renderFriends();
+            switchProfilePane('info');
+        }
+
+        profileTabs.forEach(function (tab) { tab.addEventListener('click', function () { switchProfilePane(tab.getAttribute('data-pane')); }); });
+
+        if (profileLogout) profileLogout.addEventListener('click', function () { setSession(null); window.location.href = 'index.html'; });
+
+        if (profileDelete) profileDelete.addEventListener('click', function () {
+            const s = getSession(); if (!s) return;
+            if (!confirm('Удалить аккаунт без возможности восстановления?')) return;
+            const email = normEmail(s.email);
+            saveUsers(loadUsers().filter(function (u) { return u.email !== email; }));
+            savePurchases(loadPurchases().filter(function (p) { return normEmail(p.email) !== email; }));
+            saveFriends(loadFriends().filter(function (f) { return normEmail(f.owner) !== email && normEmail(f.email) !== email; }));
+            saveRequests(loadRequests().filter(function (r) { return normEmail(r.from) !== email && normEmail(r.to) !== email; }));
+            setSession(null); window.location.href = 'index.html';
+        });
+
+        if (avatarEdit && avatarInput) {
+            avatarEdit.addEventListener('click', function () { avatarInput.click(); });
+            avatarInput.addEventListener('change', function () {
+                const file = avatarInput.files && avatarInput.files[0];
+                if (!file) return;
+                if (file.size > 2 * 1024 * 1024) { alert('Файл слишком большой (макс. 2 МБ).'); return; }
+                const reader = new FileReader();
+                reader.onload = function () {
+                    const s = getSession(); if (!s) return;
+                    s.avatar = reader.result; setSession(s);
+                    const users = loadUsers();
+                    const u = users.find(function (x) { return x.email === normEmail(s.email); });
+                    if (u) { u.avatar = reader.result; saveUsers(users); }
+                    renderAvatar(s);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        if (editForm) {
+            editForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const s = getSession(); if (!s) return;
+                const newName = editName.value.trim();
+                const newEmail = normEmail(editEmail.value);
+                if (newName.length < 2) { setEditMsg('Имя минимум 2 символа.', 'err'); return; }
+                if (!newEmail || !newEmail.includes('@')) { setEditMsg('Введите корректный email.', 'err'); return; }
+                const users = loadUsers();
+                const oldEmail = normEmail(s.email);
+                if (newEmail !== oldEmail && users.some(function (u) { return u.email === newEmail; })) { setEditMsg('Такой email уже занят.', 'err'); return; }
+                const u = users.find(function (x) { return x.email === oldEmail; });
+                if (u) { u.name = newName; u.email = newEmail; saveUsers(users); }
+                s.name = newName; s.email = newEmail; setSession(s);
+                profileName.textContent = newName; profileEmail.textContent = newEmail;
+                setEditMsg('Сохранено.', 'ok');
+            });
+        }
+
+        if (passForm) {
+            passForm.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                const s = getSession(); if (!s) return;
+                if (s.demo) { setPassMsg('Для демо-аккаунта пароль не используется.', 'err'); return; }
+                const oldVal = oldPass.value; const newVal = newPass.value; const newVal2 = newPass2.value;
+                if (newVal.length < 4) { setPassMsg('Новый пароль минимум 4 символа.', 'err'); return; }
+                if (newVal !== newVal2) { setPassMsg('Пароли не совпадают.', 'err'); return; }
+                const users = loadUsers();
+                const u = users.find(function (x) { return x.email === normEmail(s.email); });
+                if (!u) { setPassMsg('Пользователь не найден.', 'err'); return; }
+                const oldHash = await hashPassword(oldVal);
+                if (u.passHash !== oldHash) { setPassMsg('Текущий пароль неверный.', 'err'); return; }
+                u.passHash = await hashPassword(newVal); saveUsers(users);
+                oldPass.value = ''; newPass.value = ''; newPass2.value = '';
+                setPassMsg('Пароль успешно изменён.', 'ok');
+            });
+        }
+
+        initProfile();
+    })();
+    </script>
+</body>
+</html>
