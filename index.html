@@ -67,7 +67,6 @@
         @keyframes animeBounce { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-4px) rotate(8deg); } }
         @keyframes animePulse { 0%, 100% { transform: translateY(-50%) scale(1); opacity: 0.7; } 50% { transform: translateY(-50%) scale(1.35); opacity: 1; } }
 
-        /* ===== MINECRAFT DOCK СПРАВА ===== */
         .mc-dock { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 110; display: flex; align-items: center; justify-content: flex-end; flex-direction: row-reverse; }
         .mc-tab { width: 34px; height: 76px; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, #3b7a2e, #1f4a1a); border: 1px solid rgba(255,255,255,0.18); border-right: none; color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-shadow: -4px 0 14px rgba(0,0,0,0.5); transition: all 0.3s ease; font-size: 0.6rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; writing-mode: vertical-rl; text-orientation: mixed; }
         .mc-tab:hover { background: linear-gradient(180deg, #4f9a3f, #2a6022); box-shadow: -6px 0 18px rgba(0,0,0,0.65); }
@@ -89,38 +88,18 @@
         .mc-download { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 10px 12px; border-radius: 10px; background: linear-gradient(135deg, #4ade80, #22c55e 55%, #16a34a); color: #001a0a; font-weight: 800; font-size: 0.8rem; text-decoration: none; border: none; cursor: pointer; box-shadow: 0 8px 20px rgba(74,222,128,0.3); transition: transform 0.2s ease, box-shadow 0.3s ease; margin-bottom: 8px; }
         .mc-download:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(74,222,128,0.45); }
 
-        /* ===== НОВАЯ КНОПКА В МАГАЗИН ===== */
         .mc-shop-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-size: 0.8rem;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            color: #000;
-            background: linear-gradient(135deg, #ffd166 0%, #ff9f43 50%, #ff5fa8 100%);
-            background-size: 200% 200%;
-            animation: mcShopShimmer 4s ease infinite;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            width: 100%; padding: 10px 12px; border-radius: 10px; text-decoration: none;
+            font-size: 0.8rem; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
+            color: #000; background: linear-gradient(135deg, #ffd166 0%, #ff9f43 50%, #ff5fa8 100%);
+            background-size: 200% 200%; animation: mcShopShimmer 4s ease infinite;
             box-shadow: 0 8px 20px rgba(255,159,67,0.35);
-            transition: transform 0.2s ease, box-shadow 0.3s ease;
-            margin-bottom: 10px;
+            transition: transform 0.2s ease, box-shadow 0.3s ease; margin-bottom: 10px;
         }
-        .mc-shop-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 28px rgba(255,159,67,0.55);
-        }
+        .mc-shop-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(255,159,67,0.55); }
         .mc-shop-btn:active { transform: translateY(0) scale(0.99); }
-        @keyframes mcShopShimmer {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+        @keyframes mcShopShimmer { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
 
         .mc-mods-files { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
         .mc-file-link { font-size: 0.66rem; color: #6bb5ff; text-decoration: underline; word-break: break-all; }
@@ -129,7 +108,6 @@
         .mc-close { position: absolute; top: 8px; left: 8px; width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.12); background: rgba(20,20,20,0.85); color: #fff; cursor: pointer; font-size: 0.75rem; display: flex; align-items: center; justify-content: center; }
         .mc-close:hover { background: rgba(255,255,255,0.14); }
 
-        /* ===== ЗАМОК ПАРОЛЯ ===== */
         .mc-lock { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
         .mc-lock-title { font-size: 0.75rem; font-weight: 700; color: rgba(255,255,255,0.75); display: flex; align-items: center; gap: 6px; }
         .mc-lock-input { width: 100%; padding: 9px 10px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.14); background: rgba(0,0,0,0.45); color: #fff; font-size: 0.8rem; font-family: inherit; outline: none; }
@@ -234,6 +212,27 @@
         }
         .sup-quick button:hover { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.3); }
 
+        .sup-quick button.sup-more-btn {
+            background: linear-gradient(135deg, rgba(255,79,154,0.18), rgba(168,85,247,0.18));
+            border-color: rgba(168,85,247,0.45);
+            color: #fff;
+            font-weight: 700;
+        }
+        .sup-quick button.sup-more-btn:hover {
+            background: linear-gradient(135deg, rgba(255,79,154,0.3), rgba(168,85,247,0.3));
+            border-color: rgba(168,85,247,0.7);
+        }
+        .sup-quick button.sup-back-btn {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.2);
+            color: rgba(255,255,255,0.9);
+            font-weight: 700;
+        }
+        .sup-quick button.sup-back-btn:hover {
+            background: rgba(255,255,255,0.16);
+            color: #fff;
+        }
+
         .support-input-row { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.35); }
         .support-input {
             flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14);
@@ -249,7 +248,6 @@
         .support-send:hover { transform: scale(1.05); box-shadow: 0 6px 18px rgba(168,85,247,0.45); }
         .support-send:active { transform: scale(0.95); }
 
-        /* ===== ДОПОЛНЕНИЯ ДЛЯ ЧАТА ===== */
         .support-header .sup-clear {
             background: none; border: none; color: rgba(255,255,255,0.5);
             font-size: 0.85rem; cursor: pointer; padding: 4px 6px; border-radius: 8px;
@@ -334,7 +332,6 @@
         </a>
     </nav>
 
-    <!-- Minecraft выдвижное окно СПРАВА -->
     <div class="mc-dock">
         <button type="button" class="mc-tab" id="mcTab" aria-label="Minecraft сервер">MC</button>
         <div class="mc-panel" id="mcPanel" aria-hidden="true">
@@ -342,7 +339,6 @@
             <div class="mc-title"><span class="mc-ico">⛏️</span> Moon House</div>
             <div class="mc-sub">Наш Minecraft-сервер. Заходи, играй с нами!</div>
 
-            <!-- Замок -->
             <div class="mc-lock" id="mcLock">
                 <div class="mc-lock-title">🔒 Доступ по паролю</div>
                 <input type="password" class="mc-lock-input" id="mcPassInput" placeholder="Введите пароль..." autocomplete="off">
@@ -350,7 +346,6 @@
                 <div class="mc-lock-msg" id="mcPassMsg"></div>
             </div>
 
-            <!-- Контент (скрыт до ввода пароля) -->
             <div class="mc-content locked" id="mcContent">
                 <div class="mc-row"><span>IP</span><span>moon-house.mc-join.me <button type="button" class="mc-copy" id="mcCopy">копировать</button></span></div>
                 <div class="mc-row"><span>Версия</span><span>1.21.4</span></div>
@@ -367,7 +362,6 @@
                     ⬇️ Скачать мини-сборку (ZIP)
                 </a>
 
-                <!-- НОВАЯ КНОПКА ПЕРЕХОДА В МАГАЗИН -->
                 <a href="minecraft-shop.html" class="mc-shop-btn">🛒 Перейти в магазин Minecraft</a>
 
                 <div class="mc-mods-title" style="margin-top:0;">Скачать по отдельности</div>
@@ -405,7 +399,6 @@
         <p>&copy; 2026 Black Gradient Eye. Все права защищены. | <a href="license.html">Лицензия и условия использования</a></p>
     </footer>
 
-    <!-- ===== ВИДЖЕТ ТЕХПОДДЕРЖКИ ===== -->
     <div class="support-widget" id="supportWidget">
         <button type="button" class="support-fab" id="supportFab" aria-label="Техподдержка">
             <i class="fa-solid fa-headset"></i>
@@ -433,15 +426,7 @@
                 </div>
             </div>
 
-            <div class="sup-quick" id="supQuick">
-                <button type="button" data-q="Как зайти на Minecraft сервер?">Minecraft сервер</button>
-                <button type="button" data-q="Как скачать моды?">Скачать моды</button>
-                <button type="button" data-q="Как войти в аккаунт?">Вход в аккаунт</button>
-                <button type="button" data-q="Как получить доступ к серверу?">Доступ к серверу</button>
-                <button type="button" data-q="Как связаться с человеком?">Связаться с человеком</button>
-                <button type="button" data-q="Какие страницы есть на сайте?">Все страницы</button>
-                <button type="button" data-q="Расскажи про проекты">Проекты</button>
-            </div>
+            <div class="sup-quick" id="supQuick"></div>
 
             <div class="support-input-row">
                 <input type="text" class="support-input" id="supportInput" placeholder="Напишите сообщение..." autocomplete="off">
@@ -698,16 +683,13 @@
 
             let isOpen = false;
 
-            // ---------- История чата ----------
             const HISTORY_KEY = 'bge_support_history_v1';
             const UNREAD_KEY  = 'bge_support_unread_v1';
             let unreadCount = 0;
 
             function loadHistory() {
-                try {
-                    const raw = localStorage.getItem(HISTORY_KEY);
-                    return raw ? JSON.parse(raw) : [];
-                } catch (e) { return []; }
+                try { const raw = localStorage.getItem(HISTORY_KEY); return raw ? JSON.parse(raw) : []; }
+                catch (e) { return []; }
             }
 
             function saveHistory() {
@@ -750,7 +732,6 @@
                 updateBadge();
             }
 
-            // ---------- Звук нового сообщения ----------
             let audioCtx = null;
             function playPing() {
                 try {
@@ -768,9 +749,7 @@
                 } catch (e) {}
             }
 
-            function scrollToBottom() {
-                messagesBox.scrollTop = messagesBox.scrollHeight;
-            }
+            function scrollToBottom() { messagesBox.scrollTop = messagesBox.scrollHeight; }
 
             function addMessage(text, who, silent) {
                 const el = document.createElement('div');
@@ -800,132 +779,112 @@
                 panel.setAttribute('aria-hidden', 'true');
             }
 
-            function toggleChat() {
-                isOpen ? closeChat() : openChat();
-            }
+            function toggleChat() { isOpen ? closeChat() : openChat(); }
 
-            // ----- FAQ и логика бота -----
+            // ----- FAQ: текстовые ответы, без HTML-ссылок -----
             const faq = [
                 {
-                    keys: ['minecraft', 'сервер', 'mc', 'зайти', 'айпи', 'ip', 'moon house', 'мун хаус', 'поиграть'],
-                    answer: '🎮 <b>Minecraft-сервер Moon House</b><br><br>Это наш собственный сервер, где можно играть вместе с нами. Он работает на версии <b>1.21.4</b>.<br><br><b>Как зайти:</b><br>1. Открой панель <b>MC</b> справа.<br>2. Введи пароль (его выдаёт оператор, я его не разглашаю).<br>3. Скопируй IP: <b>moon-house.mc-join.me</b>.<br>4. В лаунчере Minecraft добавь сервер с этим IP и заходи.<br><br>Если что-то не получается — напиши «человек», передам оператору.<br><span class="sup-link" onclick="document.getElementById(\'mcTab\').click()">Открыть панель Minecraft</span>'
+                    keys: ['главная', 'index', 'глаз', 'живой глаз', 'начало', 'старт'],
+                    answer: 'Главная страница (index.html) — это визитная карточка сайта. Здесь находится живой глаз, который следит за курсором на ПК и реагирует на касания на телефоне. Ещё тут есть кнопки «Начать» (ведёт на страницу «О нас») и «Войти» (ведёт на страницу входа). Если ты уже вошёл в аккаунт, в шапке появляется твой ник — по нему можно открыть профиль. Это точка входа на сайт, с неё удобно начинать знакомство.'
                 },
                 {
-                    keys: ['мод', 'моды', 'скачать', 'сборка', 'zip', 'fabric', 'jar', 'patpat', 'voicechat', 'установить'],
-                    answer: '📦 <b>Моды для сервера</b><br><br>Чтобы играть с нами, нужна мини-сборка модов. Она уже собрана — тебе не придётся искать всё по отдельности.<br><br><b>Как скачать:</b><br>1. Открой панель <b>MC</b> справа и введи пароль.<br>2. Нажми «Скачать мини-сборку (ZIP)» — это готовый набор.<br>3. Если хочешь ставить по отдельности — ниже есть ссылки на каждый мод.<br>4. Распакуй архив в папку <b>mods</b> твоего Minecraft (Fabric).<br><br>Все файлы лежат в папке <b>modes/</b> рядом с сайтом. Если не уверен, какой мод за что отвечает — спроси, объясню.'
+                    keys: ['о нас', 'about', 'биография', 'кто вы', 'команда', 'чем занимаетесь'],
+                    answer: 'Страница «О нас» (about.html) рассказывает о команде и идее проекта. Там есть биография EnderSasha (Александр Константинович), хронология: первый контакт, работа над плагинами для сервера tube-based, разработка VK EnderSas для YouTube-канала, выпуск DragonCorp. Также там собраны факты: игровой стаж, количество проектов, страны, кофе в день — и контакты: GitHub, Telegram, Twitch, YouTube, Я.Музыка, AniLiberty, Instagram, сайт и Telegram-сервер художника. Это страница о том, кто мы и чем живём.'
                 },
                 {
-                    keys: ['пароль', 'доступ', 'код', 'замок', 'license', 'лицензия', 'не пускает', 'не могу войти'],
-                    answer: '🔒 <b>Доступ к Minecraft-панели</b><br><br>Пароль от панели MC — служебный, я его не разглашаю и не подсказываю, где искать. Так задумано.<br><br>Если у тебя его нет — напиши «человек», и я передам запрос оператору. Он решит, можно ли тебе выдать доступ.<br><br>Пожалуйста, не пытайся подобрать пароль — это нарушает правила сайта.'
+                    keys: ['проекты', 'projects', 'dragoncorp', 'wi-fi', 'chernovik', 'endersasha'],
+                    answer: 'Страница «Проекты» (projects.html) — это каталог наших работ. Там карточки: DragonCorp (официальный источник компании), Wi-Fi (засекреченный проект, доступ ограничен), Chernovik (черновик заметки, рабочие материалы) и EnderSasha (личная страница с профилем и ссылками). У каждой карточки есть статус — официальный, засекреченный, черновик или личный — и ссылка «Открыть». Это удобная витрина всего, что мы делаем.'
+                },
+                {
+                    keys: ['контакты', 'contacts', 'связь', 'почта', 'email', 'телефон', 'написать вам'],
+                    answer: 'Страница «Контакты» (contacts.html) — все способы связи с нами. Там есть электронная почта для официальных запросов и предложений, кнопка «Написать в Telegram» для быстрых ответов, блок «Локация» (Санкт-Петербург, Россия, работаем удалённо по всему миру) и блок «Статус» (открыты к предложениям, среднее время ответа — около 2 часов). Если хочешь связаться — начни с этой страницы.'
+                },
+                {
+                    keys: ['донаты', 'donate', 'поддержать', 'деньги', 'оплата', 'пожертвовать', 'tips', 'cloudtips', 'т-банк', 'втб', 'сбербанк'],
+                    answer: 'Страница «Донаты» (donate.html) — способы поддержать проект. Вверху профиль автора: Александр Константинович, блогер и автор подкастов, статистика: подписчики, донаты, сумма в месяц. Ниже список способов: tips.tips, Donation Alerts, Cloudtips, Т-Банк (СБП), ВТБ, СберБанк (временно недоступен). Внизу — другие способы: YouTube, Telegram, ВКонтакте. Деньги идут на сервер, сайт и новые штуки. Спасибо, что помогаешь развитию!'
+                },
+                {
+                    keys: ['блог', 'blog', 'новости', 'статьи', 'почитать', 'заметки'],
+                    answer: 'Страница «Блог» (blog.html) — заметки о разработке, дизайне и экспериментах. Там статьи: «Как работает живой глаз на главной» (про курсор и касания), «Секретные режимы: ночной и красный» (что происходит в 3:00 по Москве), «Избранное в аниме-разделе» (про сохранение тайтлов в localStorage). У каждой статьи есть дата и теги. Это место, где мы делимся тем, как всё устроено.'
+                },
+                {
+    keys: ['поддержка', 'support', 'помощь', 'help', 'не могу разобраться', 'faq', 'расскажи про поддержку'],
+    answer: 'Страница «Поддержка» — помощь по сайту, ботам и проектам. Там есть карточки «Бот поддержки» (быстрые ответы 24/7, написать в Telegram) и «Электронная почта» (для подробных запросов), а также раскрывающиеся вопросы: как работает живой глаз, что за секретные режимы, почему нас нет в MAX, как поддержать проект. Если не нашёл ответ — напиши мне, я подскажу.'
+     },
+                {
+                    keys: ['max', 'макс', 'мессенджер', 'фейк', 'мошенник'],
+                    answer: 'Страница MAX (max.html) — официальное заявление о том, что нас нет в мессенджере MAX. Там написано: у организации никогда не было аккаунтов, групп, каналов и ботов в MAX; любые найденные профили — фейковые. Есть блоки «Нет аккаунтов в MAX», «Нет групп и каналов», «Нет ботов в MAX», «Не ведитесь на обман» и история нарушений: фейковый канал EnderSasha-YT MAX, мошеннический бот HeadSupport MAX, группа DragonCorp в MAX. Это страница-предупреждение, чтобы никто не попался на обман.'
+                },
+                {
+                    keys: ['сотрудничество', 'cooperation', 'партнёр', 'партнер', 'реклама', 'коллаборация', 'спонсор', 'размещение'],
+                    answer: 'Страница «Сотрудничество» (cooperation.html) — партнёрство, реклама, интеграции, совместные проекты и медиа-поддержка. Там есть блок «Партнёрские размещения» (например, Turbo VPN), блок «Что мы предлагаем от Black Gradient Eye»: размещение мест на страницах, виджеты и сервисы на сайте, коллаборации в контенте, информационная поддержка. Также раздел «Студии и тайтлы» (Redus Veka, artlibrary) и контакты напрямую: Telegram-бот, email, локация. Если хочешь предложить сотрудничество — эта страница для тебя.'
+                },
+                {
+                    keys: ['аниме', 'anime', 'тайтлы', 'избранное', 'любимые аниме'],
+                    answer: 'Страница «Аниме» (anime.html) — личная коллекция любимых тайтлов. Там есть поиск по названию, фильтры по статусу (всё, просмотрено, смотрю, в планах), сортировка, вкладки «Топ», «Всё», «Избранное», а также карточки аниме с постерами, рейтингом, статусом, описанием и кнопками «Анимедб» и «Кинопоиск». Избранное сохраняется в localStorage и не теряется после перезагрузки. Это тематический раздел для тех, кто любит аниме.'
                 },
                 {
                     keys: ['войти', 'вход', 'логин', 'аккаунт', 'регистрация', 'профиль', 'login', 'забыл пароль'],
-                    answer: '👤 <b>Вход в аккаунт</b><br><br>Аккаунт нужен, чтобы сайт помнил тебя: в шапке появится ник, откроется профиль.<br><br><b>Как войти:</b><br>1. Нажми кнопку <b>«Войти»</b> на главной.<br>2. Или перейди на <a href="login.html" class="sup-link">login.html</a>.<br>3. После входа в шапке появится твой профиль — нажми на него, чтобы открыть <a href="profile.html" class="sup-link">profile.html</a>.<br><br>Забыл пароль? Напиши «человек» — поможем вручную.'
-                },
-                {
-                    keys: ['человек', 'оператор', 'поддержка', 'связаться', 'контакты', 'написать', 'админ', 'живой', 'помогите'],
-                    answer: '🛠 <b>Связаться с человеком</b><br><br>Я бот, но если вопрос сложный — передам оператору.<br><br><b>Куда писать:</b><br>• <a href="support.html" class="sup-link">support.html</a> — форма обратной связи.<br>• <a href="contacts.html" class="sup-link">contacts.html</a> — все контакты.<br><br>Опиши проблему как можно подробнее: что делал, что случилось, на какой странице. Так мы быстрее поможем.'
-                },
-                {
-                    keys: ['донат', 'донаты', 'поддержать', 'деньги', 'оплата', 'пожертвовать', 'скинуть'],
-                    answer: '💚 <b>Донаты</b><br><br>Донат — это добровольная поддержка проекта. Деньги идут на сервер, сайт и новые штуки.<br><br>Все способы поддержать собраны на странице <a href="donate.html" class="sup-link">donate.html</a>.<br><br>Спасибо, что помогаешь развитию Black Gradient Eye!'
-                },
-                {
-                    keys: ['аниме', 'anime', 'анимешк'],
-                    answer: '🎌 <b>Аниме-раздел</b><br><br>У нас есть отдельная страница <a href="anime.html" class="sup-link">anime.html</a> — там всё самое интересное по этой теме.<br><br>Кстати, кнопка «Аниме» есть в меню-бургере (три полоски справа вверху). Она с анимацией и сердечком.'
-                },
-                {
-                    keys: ['ночной режим', 'глаз', 'ночь', 'eye', 'иконка', 'пасхалка'],
-                    answer: '👁 <b>Ночной режим</b><br><br>Это пасхалка: в 03:00 по МСК элементы сайта превращаются в глазки. Так задумано.<br><br>Если хочешь выключить — просто обнови страницу после 03:00. Или напиши «человек», если что-то пошло не так.'
-                },
-                {
-                    keys: ['привет', 'здравствуй', 'хай', 'hello', 'hi', 'добрый', 'здарова'],
-                    answer: 'Привет! 👋<br><br>Я бот поддержки Black Gradient Eye. Могу рассказать про Minecraft-сервер, моды, вход в аккаунт, донаты, страницы сайта и многое другое.<br><br>Просто напиши вопрос или выбери тему ниже — объясню по-человечески.'
-                },
-                {
-                    keys: ['спасибо', 'благодарю', 'thanks', 'спс', 'от души'],
-                    answer: 'Всегда пожалуйста! 😊 Если появятся ещё вопросы — я здесь, обращайся.'
-                },
-                {
-                    keys: ['пока', 'до свидания', 'bye', 'прощай'],
-                    answer: 'До встречи! Удачи и хорошего настроения. 🌙'
-                },
-                {
-                    keys: ['баг', 'ошибка', 'не работает', 'сломалось', 'глюк', 'bug', 'error', 'фикс', 'лагает'],
-                    answer: '🐞 <b>Нашёл баг?</b><br><br>Спасибо, что сообщил — это важно.<br><br><b>Что сделать:</b><br>1. Опиши, что именно не работает.<br>2. На какой странице это происходит.<br>3. Что ты делал перед этим.<br><br>Я передам запрос оператору. Также можно написать на <a href="support.html" class="sup-link">support.html</a> — там форма обратной связи.'
-                },
-                {
-                    keys: ['идея', 'предложение', 'фича', 'добавить', 'улучшить', 'хочу', 'можно ли'],
-                    answer: '💡 <b>Идея для сайта?</b><br><br>Круто! Мы любим идеи.<br><br>Опиши её одним сообщением: что добавить и зачем. Я сохраню и передам команде.<br><br>Или напиши на <a href="contacts.html" class="sup-link">contacts.html</a> — там тоже читают.'
-                },
-                {
-                    keys: ['сотрудничество', 'cooperation', 'партнёр', 'партнер', 'реклама', 'коллаборация', 'спонсор'],
-                    answer: '🤝 <b>Сотрудничество</b><br><br>Страница <a href="cooperation.html" class="sup-link">cooperation.html</a> — там всё про партнёрство и рекламу.<br><br>Если хочешь предложить что-то конкретное — напиши «человек», передам оператору, он свяжется.'
-                },
-                {
-                    keys: ['max', 'макс', 'мессенджер'],
-                    answer: '📡 <b>MAX</b><br><br>У нас есть отдельная страница <a href="max.html" class="sup-link">max.html</a> — там про наш мессенджер/канал.<br><br>Загляни туда, возможно, там есть ответ на твой вопрос. Если нет — напиши «человек».'
-                },
-                {
-                    keys: ['блог', 'blog', 'новости', 'статьи', 'почитать'],
-                    answer: '📝 <b>Блог</b><br><br>Все новости и статьи на <a href="blog.html" class="sup-link">blog.html</a>.<br><br>Если хочешь предложить тему для статьи — напиши её сюда, я сохраню и передам команде.'
-                },
-                {
-                    keys: ['о нас', 'about', 'проект', 'проекты', 'projects', 'кто вы', 'чем занимаетесь', 'команда'],
-                    answer: '👁 <b>О нас и проекты</b><br><br>Про команду и идею — на <a href="about.html" class="sup-link">about.html</a>.<br>Наши проекты — на <a href="projects.html" class="sup-link">projects.html</a>.<br><br>Там же можно найти ссылки на Minecraft-сервер и другие штуки. Если хочешь узнать что-то конкретное — спроси.'
-                },
-                {
-                    keys: ['контакты', 'contacts', 'связь', 'телефон', 'почта', 'email', 'написать вам'],
-                    answer: '📇 <b>Контакты</b><br><br>Все способы связи собраны на <a href="contacts.html" class="sup-link">contacts.html</a>.<br><br>Если хочешь быстрее — напиши «человек», и я передам запрос оператору.'
-                },
-                {
-                    keys: ['поддержка', 'support', 'помощь', 'help', 'не могу разобраться'],
-                    answer: '🛟 <b>Поддержка</b><br><br>Страница <a href="support.html" class="sup-link">support.html</a> — там форма обратной связи и ответы на частые вопросы.<br><br>Я тоже могу помочь — просто напиши вопрос своими словами, я объясню. Если не пойму — позову человека.'
-                },
-                {
-                    keys: ['лицензия', 'условия', 'правила', 'license', 'соглашение'],
-                    answer: '📜 <b>Лицензия и условия</b><br><br>Все правила и условия использования — на <a href="license.html" class="sup-link">license.html</a>.<br><br>Там же можно найти служебную информацию. Если что-то непонятно — спроси, объясню.'
+                    answer: 'Вход в аккаунт: нажмите на кнопку входа или регистрации и регистрируйтесь. После входа сайт запоминает тебя: в шапке появляется ник, открывается профиль. Важно: регистрация локальная — она хранится только в твоём браузере (в localStorage), а не на сервере и не глобально. Это значит, что аккаунт действует только в этом браузере и на этом устройстве: если зайти с другого браузера или устройства, аккаунта там не будет. Если забыл пароль — напишите на почту drakon.karol@yandex.ru, поможем вручную.'
                 },
                 {
                     keys: ['профиль', 'profile', 'личный кабинет', 'настройки', 'сменить ник'],
-                    answer: '⚙️ <b>Профиль</b><br><br>После входа в шапке появится твой ник — нажми на него, чтобы открыть <a href="profile.html" class="sup-link">profile.html</a>.<br><br>Там можно посмотреть данные аккаунта. Если хочешь что-то изменить — напиши «человек».'
+                    answer: 'Страница «Профиль» (profile.html) — личный кабинет. Сюда можно попасть после входа: в шапке появится твой ник, нажми на него. Там хранятся данные аккаунта. Если хочешь что-то изменить — напиши «человек», передам оператору.'
                 },
                 {
-                    keys: ['страниц', 'страницы', 'раздел', 'разделы', 'что есть', 'навигация', 'меню', 'сайт', 'куда', 'где найти'],
-                    answer: '🗺 <b>Все страницы сайта</b><br><br>Вот что у нас есть — выбирай, что интересно:<br><ul>' +
-                        '<li><a href="index.html" class="sup-link">Главная</a> — глаз и вход</li>' +
-                        '<li><a href="about.html" class="sup-link">О нас</a> — команда и идея</li>' +
-                        '<li><a href="projects.html" class="sup-link">Проекты</a> — наши работы</li>' +
-                        '<li><a href="contacts.html" class="sup-link">Контакты</a> — связь</li>' +
-                        '<li><a href="donate.html" class="sup-link">Донаты</a> — поддержать проект</li>' +
-                        '<li><a href="blog.html" class="sup-link">Блог</a> — новости и статьи</li>' +
-                        '<li><a href="support.html" class="sup-link">Поддержка</a> — помощь</li>' +
-                        '<li><a href="max.html" class="sup-link">MAX</a> — мессенджер</li>' +
-                        '<li><a href="cooperation.html" class="sup-link">Сотрудничество</a> — партнёрство</li>' +
-                        '<li><a href="anime.html" class="sup-link">Аниме</a> — тематический раздел</li>' +
-                        '<li><a href="login.html" class="sup-link">Вход</a> — логин</li>' +
-                        '<li><a href="profile.html" class="sup-link">Профиль</a> — личный кабинет</li>' +
-                        '<li><a href="license.html" class="sup-link">Лицензия</a> — правила</li>' +
-                        '</ul><br>Спроси про любую — расскажу подробнее.'
-                }
+    keys: ['лицензи', 'условия', 'правила', 'license', 'соглашение'],
+    answer: 'Страница «Лицензия» — это три раздела, переключаемые кнопками сверху. Первый раздел «Для сайта (РФ)» — пользовательское соглашение сайта Black Gradient Eye: предмет соглашения, интеллектуальная собственность, ограничение ответственности, сторонние ресурсы. Второй раздел «Для кода (GitHub)» — лицензионное соглашение на исходный код (EnderSasha / iio / DragonCorp / MAX), версия 2.1 Extended, срок действия с 2017 по 2030 год; там прямо запрещено брать любой скрипт из репозитория и использовать его в своих проектах, сайтах, приложениях или других цифровых продуктах. Третий раздел «Магазин Minecraft» — политика покупки цифрового товара: VIP на сервере, цена 199 ₽, выдача в течение 5 минут после оплаты, возврат и отказ от покупки. Если нужен какой-то конкретный раздел — скажи, расскажу подробнее.'
+                },
+                {
+                    keys: ['minecraft', 'сервер', 'mc', 'зайти', 'айпи', 'ip', 'moon house', 'мун хаус', 'поиграть'],
+                    answer: 'Minecraft-сервер Moon House — наш собственный сервер, где можно играть вместе с нами. Версия 1.21.4. Как зайти: открой панель MC справа, введи пароль (его выдаёт оператор, я его не разглашаю), скопируй IP moon-house.mc-join.me, добавь сервер в лаунчере и заходи. Если что-то не получается — напиши «человек», передам оператору.'
+                },
+                {
+                    keys: ['мод', 'моды', 'скачать', 'сборка', 'zip', 'fabric', 'jar', 'patpat', 'voicechat', 'установить'],
+                    answer: 'Моды для сервера: чтобы играть с нами, нужна мини-сборка. Как скачать: открой панель MC справа и введи пароль, нажми «Скачать мини-сборку (ZIP)» — это готовый набор. Если хочешь ставить по отдельности — ниже есть ссылки на каждый мод. Распакуй архив в папку mods твоего Minecraft (Fabric). Все файлы лежат в папке modes/ рядом с сайтом. Если не уверен, какой мод за что отвечает — спроси, объясню.'
+                },
+                {
+                    keys: ['пароль', 'доступ', 'код', 'замок', 'не пускает', 'не могу войти в mc'],
+                    answer: 'Доступ к Minecraft-панели: пароль служебный, я его не разглашаю и не подсказываю, где искать. Так задумано. Если у тебя его нет — напиши «человек», передам запрос оператору. Он решит, можно ли выдать доступ. Пожалуйста, не пытайся подобрать пароль — это нарушает правила сайта.'
+                },
+                {
+                    keys: ['человек', 'оператор', 'связаться', 'админ', 'живой', 'помогите', 'написать', 'связь'],
+                    answer: 'Связаться с человеком: я бот, но если вопрос сложный — напишите на почту drakon.karol@yandex.ru. Опишите проблему подробно: что делал, что случилось, на какой странице. Так мы быстрее поможем. Также можно воспользоваться страницей «Поддержка» (support.html) — там форма обратной связи, и страницей «Контакты» (contacts.html) — там все контакты. Но самый надёжный способ — письмо на почту.'
+                },
+                {
+                    keys: ['привет', 'здравствуй', 'хай', 'hello', 'hi', 'добрый', 'здарова'],
+                    answer: 'Привет! Я бот поддержки Black Gradient Eye. Могу рассказать про любую страницу сайта, Minecraft-сервер, моды, вход в аккаунт, донаты и многое другое. Просто напиши вопрос или выбери тему ниже — объясню по-человечески.'
+                },
+                {
+                    keys: ['спасибо', 'благодарю', 'thanks', 'спс', 'от души'],
+                    answer: 'Всегда пожалуйста! Если появятся ещё вопросы — я здесь, обращайся.'
+                },
+                {
+                    keys: ['пока', 'до свидания', 'bye', 'прощай'],
+                    answer: 'До встречи! Удачи и хорошего настроения.'
+                },
+                {
+                    keys: ['баг', 'ошибка', 'не работает', 'сломалось', 'глюк', 'bug', 'error', 'лагает'],
+                    answer: 'Нашёл баг? Спасибо, что сообщил — это важно. Что сделать: опиши, что именно не работает; на какой странице это происходит; что ты делал перед этим. Я передам запрос оператору. Также можно написать на страницу «Поддержка» (support.html) — там форма обратной связи.'
+                },
+                {
+                    keys: ['идея', 'предложение', 'фича', 'добавить', 'улучшить', 'хочу', 'можно ли'],
+                    answer: 'Идея для сайта? Круто! Мы любим идеи. Опиши её одним сообщением: что добавить и зачем. Я сохраню и передам команде. Или напиши на страницу «Контакты» (contacts.html) — там тоже читают.'
+                },
+                {
+    keys: ['страниц', 'страницы', 'раздел', 'разделы', 'что есть', 'навигация', 'меню', 'сайт', 'куда', 'где найти'],
+    answer: 'Все страницы сайта: Главная — глаз и вход; О нас — команда и идея; Проекты — наши работы; Контакты — связь; Донаты — поддержать проект; Блог — новости и статьи; Поддержка — помощь; MAX — заявление о мессенджере; Сотрудничество — партнёрство; Аниме — тематический раздел; Вход — логин; Профиль — личный кабинет; Лицензия — правила. Спроси про любую — расскажу подробнее.'
+            }
             ];
 
-            const fallback = '🤔 Хмм, я пока не понял вопрос.<br><br>Давай попробуем так — спроси про:<ul>' +
-                '<li>Minecraft-сервер и IP</li>' +
-                '<li>Моды и мини-сборку</li>' +
-                '<li>Доступ к панели MC</li>' +
-                '<li>Вход в аккаунт</li>' +
-                '<li>Донаты</li>' +
-                '<li>Связь с человеком</li>' +
-                '<li>Любую страницу сайта</li>' +
-                '</ul><br>Или опиши проблему своими словами — я постараюсь объяснить. Если совсем непонятно — напиши «человек», передам оператору.';
+            const fallback = 'Хмм, я пока не понял вопрос. Давай попробуем так — спроси про: Minecraft-сервер и IP; моды и мини-сборку; доступ к панели MC; вход в аккаунт; донаты; связь с человеком; любую страницу сайта. Или опиши проблему своими словами — я постараюсь объяснить. Если совсем непонятно — напиши «человек», передам оператору.';
 
             function getBotReply(text) {
                 const q = text.toLowerCase().replace(/ё/g, 'е').trim();
                 if (!q) return fallback;
 
                 if (/^(спасибо|благодарю|thanks|спс)/.test(q)) {
-                    return 'Всегда пожалуйста! 😊 Если что — обращайся.';
+                    return 'Всегда пожалуйста! Если что — обращайся.';
                 }
 
                 let best = null;
@@ -960,7 +919,78 @@
                 }, 550 + Math.random() * 450);
             }
 
-            // ----- Обработчики -----
+            // ----- КНОПКИ БЫСТРЫХ ОТВЕТОВ + «ПРОЧЕЕ» / «НАЗАД» -----
+            const MAIN_QUICK = [
+                { q: 'Как зайти на Minecraft сервер?', label: 'Minecraft сервер' },
+                { q: 'Как скачать моды?', label: 'Скачать моды' },
+                { q: 'Как войти в аккаунт?', label: 'Вход в аккаунт' },
+                { q: 'Как получить доступ к серверу?', label: 'Доступ к серверу' },
+                { q: 'Как связаться с человеком?', label: 'Связаться с человеком' }
+            ];
+
+            const MORE_QUICK = [
+                { q: 'Какие страницы есть на сайте?', label: 'Все страницы' },
+                { q: 'Расскажи про проекты', label: 'Проекты' },
+                { q: 'Расскажи про донаты', label: 'Донаты' },
+                { q: 'Расскажи про блог', label: 'Блог' },
+                { q: 'Расскажи про аниме', label: 'Аниме' },
+                { q: 'Расскажи про MAX', label: 'MAX' },
+                { q: 'Расскажи про сотрудничество', label: 'Сотрудничество' },
+                { q: 'Расскажи про поддержку', label: 'Поддержка' },
+                { q: 'Расскажи про лицензию', label: 'Лицензия' },
+                { q: 'Расскажи про профиль', label: 'Профиль' }
+            ];
+
+            let quickMode = 'main';
+
+            function renderQuick() {
+                if (!quickBox) return;
+                quickBox.innerHTML = '';
+
+                if (quickMode === 'main') {
+                    MAIN_QUICK.forEach(function (item) {
+                        const b = document.createElement('button');
+                        b.type = 'button';
+                        b.setAttribute('data-q', item.q);
+                        b.textContent = item.label;
+                        quickBox.appendChild(b);
+                    });
+                    const moreBtn = document.createElement('button');
+                    moreBtn.type = 'button';
+                    moreBtn.className = 'sup-more-btn';
+                    moreBtn.textContent = 'Прочее ▾';
+                    moreBtn.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        quickMode = 'more';
+                        renderQuick();
+                    });
+                    quickBox.appendChild(moreBtn);
+                } else {
+                    const backBtn = document.createElement('button');
+                    backBtn.type = 'button';
+                    backBtn.className = 'sup-back-btn';
+                    backBtn.textContent = '← Назад';
+                    backBtn.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        quickMode = 'main';
+                        renderQuick();
+                    });
+                    quickBox.appendChild(backBtn);
+
+                    MORE_QUICK.forEach(function (item) {
+                        const b = document.createElement('button');
+                        b.type = 'button';
+                        b.setAttribute('data-q', item.q);
+                        b.textContent = item.label;
+                        quickBox.appendChild(b);
+                    });
+                }
+            }
+
+            renderQuick();
+
             fab.addEventListener('click', toggleChat);
             if (closeBtn) closeBtn.addEventListener('click', closeChat);
 
@@ -983,6 +1013,8 @@
                 quickBox.addEventListener('click', function (e) {
                     const btn = e.target.closest('button[data-q]');
                     if (!btn) return;
+                    e.preventDefault();
+                    e.stopPropagation();
                     const q = btn.getAttribute('data-q');
                     sendUserMessage(q);
                 });
@@ -992,12 +1024,13 @@
                 if (e.key === 'Escape' && isOpen) closeChat();
             });
 
+            // Клик вне виджета закрывает чат, но НЕ трогает клики внутри панели и по FAB
             document.addEventListener('click', function (e) {
                 if (!isOpen) return;
+                if (e.target.closest('#supportPanel') || e.target.closest('#supportFab')) return;
                 if (!widget.contains(e.target)) closeChat();
             });
 
-            // ---------- Инициализация ----------
             renderHistory();
             const savedUnread = parseInt(localStorage.getItem(UNREAD_KEY) || '0', 10);
             unreadCount = isNaN(savedUnread) ? 0 : savedUnread;
