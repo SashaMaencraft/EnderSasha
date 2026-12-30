@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>Black Gradient Eye</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { background: #000; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            min-height: 100vh; overflow-x: hidden; color: #fff;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(255,79,154,0.22), transparent 42%),
+                radial-gradient(circle at 85% 80%, rgba(79,155,255,0.22), transparent 42%),
+                radial-gradient(circle at 55% 45%, rgba(168,85,247,0.16), transparent 45%),
+                #050505;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        @media (max-width: 768px) { body { background-attachment: scroll; background-size: 150%; } }
+
+        .dark-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.25); pointer-events: none; z-index: 0; }
+        .gradient-orb { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0; }
+        .orb1 { width: 500px; height: 500px; background: radial-gradient(circle, #2a2a2a 0%, #0a0a0a 70%); top: -150px; left: -150px; animation: float1 18s infinite alternate; opacity: 0.6; }
+        .orb2 { width: 450px; height: 450px; background: radial-gradient(circle, #3a3a3a 0%, #0d0d0d 70%); bottom: -150px; right: -100px; animation: float2 22s infinite alternate; opacity: 0.5; }
+        .orb3 { width: 400px; height: 400px; background: radial-gradient(circle, #1f1f1f 0%, #000 70%); top: 40%; left: 60%; animation: float3 20s infinite alternate; opacity: 0.4; }
+        @keyframes float1 { to { transform: translate(120px, 100px) scale(1.2); } }
+        @keyframes float2 { to { transform: translate(-100px, -80px) scale(1.3); } }
+        @keyframes float3 { to { transform: translate(-140px, 120px) scale(0.9); } }
+
+        .topbar { position: fixed; top: 0; left: 0; width: 100%; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%); }
+        .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+        .logo img { height: 42px; width: auto; display: block; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6)); transition: transform 0.3s ease; }
+        .logo:hover img { transform: scale(1.06) rotate(-2deg); }
+        .logo .logo-text { font-size: 1.1rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; background: linear-gradient(135deg, #fff 0%, #888 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.8)); transition: all 1s ease; }
+
+        .nav-desktop { display: flex; align-items: center; gap: 30px; }
+        .nav-links { display: flex; gap: 30px; list-style: none; transition: opacity 0.3s; }
+        .nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.95rem; font-weight: 400; letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s; position: relative; text-shadow: 1px 2px 4px rgba(0,0,0,0.9); }
+        .nav-links a:hover { color: #fff; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 1px; background: #fff; transition: width 0.3s; }
+        .nav-links a:hover::after { width: 100%; }
+        .burger { width: 48px; height: 48px; background: rgba(20, 20, 20, 0.7); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; transition: all 0.3s ease; }
+        .burger:hover { background: rgba(40, 40, 40, 0.9); transform: scale(1.05); border-color: rgba(255,255,255,0.25); }
+        .burger span { width: 22px; height: 2px; background: #fff; border-radius: 2px; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); }
+        .burger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .burger.open span:nth-child(2) { opacity: 0; transform: translateX(20px); }
+        .burger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+        .nav-menu { position: fixed; top: 90px; right: 40px; width: 280px; background: rgba(10, 10, 10, 0.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; display: flex; flex-direction: column; padding: 20px; gap: 10px; transform: translateY(-20px); opacity: 0; pointer-events: none; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); z-index: 99; box-shadow: 0 20px 60px rgba(0,0,0,0.8); }
+        .nav-menu.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+        .nav-menu a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 1rem; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; padding: 12px 16px; border-radius: 8px; transition: all 0.3s; display: block; }
+        .nav-menu a:hover { background: rgba(255,255,255,0.08); color: #fff; padding-left: 24px; }
+        .nav-menu .anime-btn { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; padding: 14px 16px; border-radius: 12px; text-decoration: none; font-size: 1rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #fff; background: linear-gradient(135deg, #ff4f9a 0%, #a855f7 50%, #4f9bff 100%); background-size: 200% 200%; animation: animeGradient 4s ease infinite; border: 1px solid rgba(255,255,255,0.35); box-shadow: 0 0 14px rgba(255,79,154,0.55), 0 0 28px rgba(168,85,247,0.35); overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .nav-menu .anime-btn::before { content: ''; position: absolute; top: 0; left: -120%; width: 60%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255,255,255,0.7), transparent); transform: skewX(-25deg); animation: animeShine 3s infinite; }
+        .nav-menu .anime-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 0 22px rgba(255,79,154,0.9), 0 0 44px rgba(168,85,247,0.6); padding-left: 16px; }
+        .nav-menu .anime-btn .anime-icon { display: inline-block; font-size: 1.15rem; animation: animeBounce 1.6s ease-in-out infinite; }
+        .nav-menu .anime-btn .anime-heart { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 0.8rem; opacity: 0.85; animation: animePulse 1.2s ease-in-out infinite; }
+        @keyframes animeGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        @keyframes animeShine { 0% { left: -120%; } 60% { left: 160%; } 100% { left: 160%; } }
+        @keyframes animeBounce { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-4px) rotate(8deg); } }
+        @keyframes animePulse { 0%, 100% { transform: translateY(-50%) scale(1); opacity: 0.7; } 50% { transform: translateY(-50%) scale(1.35); opacity: 1; } }
+
+        .mc-dock { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 110; display: flex; align-items: center; justify-content: flex-end; flex-direction: row-reverse; }
+        .mc-tab { width: 34px; height: 76px; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, #3b7a2e, #1f4a1a); border: 1px solid rgba(255,255,255,0.18); border-right: none; color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-shadow: -4px 0 14px rgba(0,0,0,0.5); transition: all 0.3s ease; font-size: 0.6rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; writing-mode: vertical-rl; text-orientation: mixed; }
+        .mc-tab:hover { background: linear-gradient(180deg, #4f9a3f, #2a6022); box-shadow: -6px 0 18px rgba(0,0,0,0.65); }
+        .mc-panel { position: fixed; right: 0; top: 50%; transform: translate(110%, -50%); width: 270px; max-width: 84vw; background: rgba(12, 12, 12, 0.95); border: 1px solid rgba(255,255,255,0.12); border-right: none; border-radius: 16px 0 0 16px; padding: 14px; box-shadow: -10px 0 34px rgba(0,0,0,0.8); transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease; opacity: 0; pointer-events: none; z-index: 111; }
+        .mc-panel.open { transform: translate(0, -50%); opacity: 1; pointer-events: auto; }
+        .mc-panel::before { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 3px; border-radius: 0 16px 16px 0; background: linear-gradient(180deg, #ff4f9a, #a855f7 50%, #4f9bff); }
+        .mc-title { display: flex; align-items: center; gap: 8px; font-size: 0.98rem; font-weight: 800; margin-bottom: 4px; }
+        .mc-sub { font-size: 0.7rem; color: rgba(255,255,255,0.45); margin-bottom: 10px; line-height: 1.4; }
+        .mc-row { display: flex; justify-content: space-between; gap: 8px; padding: 7px 9px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; font-size: 0.75rem; margin-bottom: 7px; }
+        .mc-row span:first-child { color: rgba(255,255,255,0.45); }
+        .mc-row span:last-child { color: #fff; font-weight: 700; text-align: right; word-break: break-all; }
+        .mc-copy { background: none; border: none; color: #6bb5ff; cursor: pointer; font-family: inherit; font-size: 0.68rem; text-decoration: underline; margin-left: 4px; }
+        .mc-copy:hover { color: #fff; }
+        .mc-mods-title { font-size: 0.68rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.55); margin: 10px 0 5px; }
+        .mc-mods { list-style: none; display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+        .mc-mods li { display: flex; align-items: flex-start; gap: 6px; font-size: 0.72rem; color: rgba(255,255,255,0.75); background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 7px; padding: 5px 7px; line-height: 1.3; }
+        .mc-mods li::before { content: '▹'; color: #4ade80; flex-shrink: 0; }
+        .mc-mods li small { display: block; color: rgba(255,255,255,0.35); font-size: 0.6rem; margin-top: 1px; word-break: break-all; }
+        .mc-download { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 10px 12px; border-radius: 10px; background: linear-gradient(135deg, #4ade80, #22c55e 55%, #16a34a); color: #001a0a; font-weight: 800; font-size: 0.8rem; text-decoration: none; border: none; cursor: pointer; box-shadow: 0 8px 20px rgba(74,222,128,0.3); transition: transform 0.2s ease, box-shadow 0.3s ease; margin-bottom: 8px; }
+        .mc-download:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(74,222,128,0.45); }
+
+        .mc-shop-btn {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            width: 100%; padding: 10px 12px; border-radius: 10px; text-decoration: none;
+            font-size: 0.8rem; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
+            color: #fff; background: linear-gradient(135deg, #ff4f9a 0%, #a855f7 50%, #4f9bff 100%);
+            background-size: 200% 200%; animation: mcShopShimmer 4s ease infinite;
+            box-shadow: 0 8px 20px rgba(168,85,247,0.35);
+            transition: transform 0.2s ease, box-shadow 0.3s ease; margin-bottom: 10px;
+        }
+        .mc-shop-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(168,85,247,0.55); }
+        .mc-shop-btn:active { transform: translateY(0) scale(0.99); }
+        @keyframes mcShopShimmer { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        .mc-mods-files { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+        .mc-file-link { font-size: 0.66rem; color: #6bb5ff; text-decoration: underline; word-break: break-all; }
+        .mc-file-link:hover { color: #fff; }
+        .mc-note { font-size: 0.62rem; color: rgba(255,255,255,0.35); line-height: 1.4; }
+        .mc-close { position: absolute; top: 8px; left: 8px; width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.12); background: rgba(20,20,20,0.85); color: #fff; cursor: pointer; font-size: 0.75rem; display: flex; align-items: center; justify-content: center; }
+        .mc-close:hover { background: rgba(255,255,255,0.14); }
+
+        .mc-lock { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
+        .mc-lock-title { font-size: 0.75rem; font-weight: 700; color: rgba(255,255,255,0.75); display: flex; align-items: center; gap: 6px; }
+        .mc-lock-input { width: 100%; padding: 9px 10px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.14); background: rgba(0,0,0,0.45); color: #fff; font-size: 0.8rem; font-family: inherit; outline: none; }
+        .mc-lock-input:focus { border-color: #4ade80; box-shadow: 0 0 0 3px rgba(74,222,128,0.15); }
+        .mc-lock-btn { width: 100%; padding: 9px 10px; border-radius: 9px; border: 1px solid rgba(74,222,128,0.45); background: rgba(74,222,128,0.14); color: #4ade80; font-weight: 700; font-size: 0.8rem; cursor: pointer; font-family: inherit; transition: all 0.25s; }
+        .mc-lock-btn:hover { background: rgba(74,222,128,0.26); color: #fff; }
+        .mc-lock-msg { min-height: 14px; font-size: 0.68rem; text-align: center; }
+        .mc-lock-msg.err { color: #ff5f5f; }
+        .mc-lock-msg.ok { color: #4ade80; }
+        .mc-content.locked { display: none; }
+
+        .hero { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 20px 40px; }
+
+        /* ===== MINECRAFT ПЕРСОНАЖ ВМЕСТО ГЛАЗА ===== */
+        .hero-skin-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 36px;
+            perspective: 900px;
+        }
+        .hero-skin-glow {
+            position: absolute;
+            inset: 8%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(168,85,247,0.45), rgba(79,155,255,0.18) 45%, transparent 70%);
+            filter: blur(34px);
+            pointer-events: none;
+            animation: skinGlowPulse 4.5s ease-in-out infinite;
+        }
+        .hero-skin {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 26px;
+            filter: drop-shadow(0 18px 36px rgba(0,0,0,0.85)) drop-shadow(0 0 18px rgba(168,85,247,0.35));
+            transition: transform 0.2s ease-out;
+            will-change: transform;
+            animation: skinFloat 5s ease-in-out infinite;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+        @keyframes skinFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(-1.2deg); }
+        }
+        @keyframes skinGlowPulse {
+            0%, 100% { opacity: 0.55; transform: scale(0.96); }
+            50% { opacity: 0.95; transform: scale(1.06); }
+        }
+
+        .hero h1 { font-size: clamp(2rem, 6vw, 4.5rem); font-weight: 800; background: linear-gradient(180deg, #ffffff 0%, #555555 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px; letter-spacing: -1px; animation: fadeUp 1s ease-out; filter: drop-shadow(3px 6px 12px rgba(0, 0, 0, 0.9)); }
+        .hero p { font-size: clamp(1rem, 2vw, 1.2rem); color: rgba(255,255,255,0.5); max-width: 600px; line-height: 1.6; animation: fadeUp 1s ease-out 0.2s both; font-weight: 300; text-shadow: 1px 2px 6px rgba(0, 0, 0, 0.9); }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 40px; }
+        .hero .cta { padding: 16px 48px; background: rgba(25,25,25,0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.15); border-radius: 50px; color: #fff; font-size: 1rem; font-weight: 600; letter-spacing: 2px; cursor: pointer; transition: all 0.3s; animation: fadeUp 1s ease-out 0.4s both; text-transform: uppercase; text-decoration: none; display: inline-block; text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.8); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), inset 0 2px 4px rgba(255, 255, 255, 0.1); }
+        .hero .cta:hover { transform: translateY(-3px) scale(1.05); border-color: rgba(255,255,255,0.4); box-shadow: 0 10px 40px rgba(255,255,255,0.1), 0 12px 30px rgba(0,0,0,0.8); }
+        .hero .cta.secondary { background: linear-gradient(135deg, #ff4f9a, #a855f7 55%, #4f9bff); border-color: rgba(255,255,255,0.35); box-shadow: 0 10px 30px rgba(255,79,154,0.35); }
+
+        .user-chip { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 8px 16px; border-radius: 50px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); font-size: 0.85rem; color: rgba(255,255,255,0.8); cursor: pointer; transition: all 0.25s; text-decoration: none; }
+        .user-chip:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.25); }
+        .user-chip b { color: #fff; }
+        .user-chip .demo-tag { font-size: 0.65rem; padding: 2px 6px; border-radius: 6px; background: rgba(255,179,71,0.15); border: 1px solid rgba(255,179,71,0.35); color: #ffb347; }
+
+        .site-footer { position: relative; z-index: 1; text-align: center; padding: 40px 20px; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 40px; }
+        .site-footer p { color: rgba(255,255,255,0.3); font-size: 0.85rem; }
+        .site-footer a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.3s; }
+        .site-footer a:hover { color: #fff; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ===== ВИДЖЕТ ТЕХПОДДЕРЖКИ ===== */
+        .support-widget { position: fixed; right: 20px; bottom: 20px; z-index: 200; font-family: 'Segoe UI', system-ui, sans-serif; }
+        .support-fab {
+            position: relative; width: 58px; height: 58px; border-radius: 50%; border: none; cursor: pointer;
+            background: linear-gradient(135deg, #ff4f9a 0%, #a855f7 55%, #4f9bff 100%);
+            background-size: 200% 200%; animation: supGradient 5s ease infinite;
+            color: #fff; font-size: 1.5rem; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 10px 28px rgba(168,85,247,0.45), 0 4px 12px rgba(0,0,0,0.5);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .support-fab:hover { transform: translateY(-3px) scale(1.06); box-shadow: 0 14px 36px rgba(168,85,247,0.6), 0 6px 16px rgba(0,0,0,0.6); }
+        .support-fab:active { transform: scale(0.96); }
+        .support-fab .sup-badge {
+            position: absolute; top: -2px; right: -2px; min-width: 18px; height: 18px; border-radius: 50%;
+            background: #ff4f4f; color: #fff; font-size: 0.62rem; font-weight: 800;
+            display: flex; align-items: center; justify-content: center; border: 2px solid #050505;
+            padding: 0 4px; animation: supBadgePulse 1.8s ease-in-out infinite;
+        }
+        .support-fab .sup-badge.hidden { display: none; }
+        @keyframes supGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        @keyframes supBadgePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+
+        .support-panel {
+            position: absolute; right: 0; bottom: 72px; width: 340px; max-width: calc(100vw - 32px);
+            background: rgba(12, 12, 14, 0.97); border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.85);
+            display: flex; flex-direction: column; overflow: hidden;
+            transform: translateY(16px) scale(0.97); opacity: 0; pointer-events: none;
+            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease;
+            transform-origin: bottom right;
+        }
+        .support-panel.open { transform: translateY(0) scale(1); opacity: 1; pointer-events: auto; }
+        .support-header {
+            display: flex; align-items: center; gap: 10px; padding: 14px 16px;
+            background: linear-gradient(135deg, rgba(255,79,154,0.18), rgba(79,155,255,0.18));
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .support-header .sup-avatar {
+            width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+            overflow: hidden; padding: 0;
+            background: linear-gradient(135deg, #ff4f9a, #a855f7 55%, #4f9bff);
+            display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+        }
+        .support-header .sup-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
+        .support-header .sup-avatar.sup-avatar-fallback::after { content: '🎧'; }
+        .support-header .sup-info { flex: 1; min-width: 0; }
+        .support-header .sup-name { font-size: 0.9rem; font-weight: 800; color: #fff; }
+        .support-header .sup-status { font-size: 0.68rem; color: #4ade80; display: flex; align-items: center; gap: 5px; }
+        .support-header .sup-status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+        .support-close { background: none; border: none; color: rgba(255,255,255,0.6); font-size: 1rem; cursor: pointer; padding: 4px; border-radius: 8px; transition: all 0.2s; }
+        .support-close:hover { color: #fff; background: rgba(255,255,255,0.1); }
+
+        .support-messages { flex: 1; max-height: 300px; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.15) transparent; }
+        .support-messages::-webkit-scrollbar { width: 6px; }
+        .support-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 6px; }
+        .sup-msg { max-width: 86%; padding: 9px 12px; border-radius: 14px; font-size: 0.8rem; line-height: 1.45; word-wrap: break-word; animation: supMsgIn 0.25s ease; }
+        .sup-msg.bot { align-self: flex-start; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.08); color: rgba(255,255,255,0.9); border-bottom-left-radius: 4px; }
+        .sup-msg.user { align-self: flex-end; background: linear-gradient(135deg, #ff4f9a, #a855f7 60%, #4f9bff); color: #fff; border-bottom-right-radius: 4px; box-shadow: 0 4px 14px rgba(168,85,247,0.35); }
+        .sup-msg.admin { align-self: flex-start; background: rgba(74,222,128,0.12); border: 1px solid rgba(74,222,128,0.35); color: #d6ffe4; border-bottom-left-radius: 4px; }
+        .sup-msg.admin::before { content: '👤 Администратор: '; font-weight: 800; color: #4ade80; }
+        .sup-msg.bot b { color: #fff; }
+        .sup-msg.bot .sup-link { color: #6bb5ff; text-decoration: underline; cursor: pointer; }
+        .sup-msg.bot ul { margin: 6px 0 0 16px; padding: 0; }
+        .sup-msg.bot li { margin-bottom: 3px; }
+        @keyframes supMsgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        .sup-quick { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
+        .sup-quick button {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+            color: rgba(255,255,255,0.8); font-size: 0.68rem; padding: 6px 10px;
+            border-radius: 20px; cursor: pointer; font-family: inherit; transition: all 0.2s;
+        }
+        .sup-quick button:hover { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.3); }
+        .sup-quick button.sup-more-btn { background: linear-gradient(135deg, rgba(255,79,154,0.18), rgba(168,85,247,0.18)); border-color: rgba(168,85,247,0.45); color: #fff; font-weight: 700; }
+        .sup-quick button.sup-more-btn:hover { background: linear-gradient(135deg, rgba(255,79,154,0.3), rgba(168,85,247,0.3)); border-color: rgba(168,85,247,0.7); }
+        .sup-quick button.sup-back-btn { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: rgba(255,255,255,0.9); font-weight: 700; }
+        .sup-quick button.sup-back-btn:hover { background: rgba(255,255,255,0.16); color: #fff; }
+
+        .support-input-row { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.35); }
+        .support-input { flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); background: rgba(0,0,0,0.45); color: #fff; font-size: 0.8rem; font-family: inherit; outline: none; }
+        .support-input:focus { border-color: #a855f7; box-shadow: 0 0 0 3px rgba(168,85,247,0.15); }
+        .support-send { width: 42px; height: 42px; border-radius: 10px; border: none; cursor: pointer; background: linear-gradient(135deg, #ff4f9a, #a855f7 60%, #4f9bff); color: #fff; font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: transform 0.2s ease, box-shadow 0.2s ease; flex-shrink: 0; }
+        .support-send:hover { transform: scale(1.05); box-shadow: 0 6px 18px rgba(168,85,247,0.45); }
+        .support-send:active { transform: scale(0.95); }
+
+        .support-header .sup-clear { background: none; border: none; color: rgba(255,255,255,0.5); font-size: 0.85rem; cursor: pointer; padding: 4px 6px; border-radius: 8px; transition: all 0.2s; margin-right: 2px; }
+        .support-header .sup-clear:hover { color: #ff6b6b; background: rgba(255,107,107,0.12); }
+
+        .sup-typing-dots { display: inline-flex; gap: 3px; align-items: center; }
+        .sup-typing-dots span { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,0.6); animation: supDot 1.2s infinite ease-in-out; }
+        .sup-typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+        .sup-typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+        @keyframes supDot { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+
+        @media (max-width: 768px) {
+            .gradient-orb { display: none !important; }
+            .dark-overlay { background: rgba(0,0,0,0.4); }
+            .nav-links { display: none; }
+            .topbar { padding: 16px 20px; }
+            .nav-menu { right: 20px; top: 80px; width: calc(100% - 40px); background: rgba(10, 10, 10, 0.96); backdrop-filter: none; -webkit-backdrop-filter: none; }
+            .hero-skin-container { width: 210px; height: 210px; margin-bottom: 24px; }
+            .hero-skin-glow { filter: blur(24px); }
+            .hero-skin { animation: none; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.8)); }
+            .hero h1 { filter: none; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); }
+            .hero p { text-shadow: 1px 1px 3px rgba(0,0,0,0.8); }
+            .logo img { height: 34px; }
+            .logo .logo-text { display: none; }
+            .hero .cta { box-shadow: 0 4px 10px rgba(0,0,0,0.5); backdrop-filter: none; -webkit-backdrop-filter: none; }
+            .mc-panel { background: rgba(12,12,12,0.98); backdrop-filter: none; -webkit-backdrop-filter: none; width: 240px; padding: 12px; }
+            .mc-tab { width: 30px; height: 68px; font-size: 0.55rem; }
+            .support-widget { right: 14px; bottom: 14px; }
+            .support-fab { width: 54px; height: 54px; font-size: 1.35rem; }
+            .support-panel { bottom: 66px; width: calc(100vw - 28px); }
+            .support-messages { max-height: 260px; }
+        }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+    </style>
+</head>
+<body>
+    <div class="dark-overlay"></div>
+    <div class="gradient-orb orb1"></div>
+    <div class="gradient-orb orb2"></div>
+    <div class="gradient-orb orb3"></div>
+
+    <header class="topbar">
+        <a href="index.html" class="logo" aria-label="Black Gradient Eye — на главную">
+            <img src="logo.png" alt="Black Gradient Eye">
+            <span class="logo-text">EYE</span>
+        </a>
+        <div class="nav-desktop">
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="projects.html">Проекты</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+                <li><a href="donate.html">Донаты</a></li>
+                <li><a href="blog.html">Добавление-изменение</a></li>
+                <li><a href="support.html">Поддержка</a></li>
+                <li><a href="max.html">MAX</a></li>
+                <li><a href="cooperation.html">Сотрудничество</a></li>
+            </ul>
+            <div class="burger" id="burger"><span></span><span></span><span></span></div>
+        </div>
+    </header>
+
+    <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Главная</a>
+        <a href="about.html">О нас</a>
+        <a href="projects.html">Проекты</a>
+        <a href="contacts.html">Контакты</a>
+        <a href="donate.html">Донаты</a>
+        <a href="blog.html">Добавление-изменение</a>
+        <a href="support.html">Поддержка</a>
+        <a href="max.html">MAX</a>
+        <a href="cooperation.html">Сотрудничество</a>
+        <a href="anime.html" class="anime-btn">
+            <span class="anime-icon">🎌</span>
+            <span>Аниме</span>
+            <span class="anime-heart">💖</span>
+        </a>
+    </nav>
+
+    <div class="mc-dock">
+        <button type="button" class="mc-tab" id="mcTab" aria-label="Minecraft сервер">MC</button>
+        <div class="mc-panel" id="mcPanel" aria-hidden="true">
+            <button type="button" class="mc-close" id="mcClose" aria-label="Закрыть">✕</button>
+            <div class="mc-title"><span class="mc-ico">⛏️</span> Moon House</div>
+            <div class="mc-sub">Наш Minecraft-сервер. Заходи, играй с нами!</div>
+
+            <div class="mc-lock" id="mcLock">
+                <div class="mc-lock-title">🔒 Доступ по паролю</div>
+                <input type="password" class="mc-lock-input" id="mcPassInput" placeholder="Введите пароль..." autocomplete="off">
+                <button type="button" class="mc-lock-btn" id="mcPassBtn">Открыть</button>
+                <div class="mc-lock-msg" id="mcPassMsg"></div>
+            </div>
+
+            <div class="mc-content locked" id="mcContent">
+                <div class="mc-row"><span>IP</span><span>moon-house.mc-join.me <button type="button" class="mc-copy" id="mcCopy">копировать</button></span></div>
+                <div class="mc-row"><span>Версия</span><span>1.21.4</span></div>
+                <div class="mc-mods-title">Моды (мини-сборка)</div>
+                <ul class="mc-mods">
+                    <li><div>PatPat [Mod &amp; Plugin]<small>PatPat-1.3.1+1.21.4+fabric.jar</small></div></li>
+                    <li><div>Simple Voice Chat<small>voicechat-fabric-1.21.4-2.6.21.jar</small></div></li>
+                    <li><div>Fabric API<small>fabric-api-0.119.4+1.21.4.jar</small></div></li>
+                    <li><div>Mod Menu + Fabric API + Text Placeholder API<small>modmenu-13.0.4.jar · fabric-api · placeholder-api-2.5.2+1.21.3.jar</small></div></li>
+                    <li><div>3D Skin Layers + Fabric API<small>skinlayers3d-fabric-1.12.0-mc1.21.4.jar</small></div></li>
+                </ul>
+
+                <a href="modes/Архив ZIP - WinRAR.zip" download class="mc-download">
+                    ⬇️ Скачать мини-сборку (ZIP)
+                </a>
+
+                <a href="minecraft-shop.html" class="mc-shop-btn">🛒 Перейти в магазин Minecraft</a>
+
+                <div class="mc-mods-title" style="margin-top:0;">Скачать по отдельности</div>
+                <div class="mc-mods-files">
+                    <a class="mc-file-link" href="modes/fabric-api-0.119.4+1.21.4.jar" download>fabric-api-0.119.4+1.21.4.jar</a>
+                    <a class="mc-file-link" href="modes/modmenu-13.0.4.jar" download>modmenu-13.0.4.jar</a>
+                    <a class="mc-file-link" href="modes/PatPat-1.3.1+1.21.4+fabric.jar" download>PatPat-1.3.1+1.21.4+fabric.jar</a>
+                    <a class="mc-file-link" href="modes/placeholder-api-2.5.2+1.21.3.jar" download>placeholder-api-2.5.2+1.21.3.jar</a>
+                    <a class="mc-file-link" href="modes/skinlayers3d-fabric-1.12.0-mc1.21.4.jar" download>skinlayers3d-fabric-1.12.0-mc1.21.4.jar</a>
+                    <a class="mc-file-link" href="modes/voicechat-fabric-1.21.4-2.6.21.jar" download>voicechat-fabric-1.21.4-2.6.21.jar</a>
+                </div>
+
+                <div class="mc-note">ZIP и моды лежат в папке <b>modes/</b> рядом с сайтом.</div>
+            </div>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="hero-skin-container" id="heroSkinWrap">
+            <div class="hero-skin-glow"></div>
+            <img src="skin.png" alt="Minecraft персонаж Black Gradient Eye" class="hero-skin" id="heroSkin" draggable="false">
+        </div>
+        <h1>Смотри в будущее</h1>
+        <p>Наш Minecraft-персонаж следит за курсором на ПК и реагирует на касания на телефоне.</p>
+        <div class="hero-actions">
+            <a href="about.html" class="cta" id="mainCta">Начать</a>
+            <a href="login.html" class="cta secondary" id="openLogin">Войти</a>
+        </div>
+        <a href="profile.html" class="user-chip" id="userChip" style="display:none; text-decoration:none;" title="Открыть профиль">
+            <span>👤 <b id="userChipName"></b></span>
+            <span class="demo-tag" id="userChipDemo" style="display:none;">Демо</span>
+        </a>
+    </section>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Black Gradient Eye. Все права защищены. | <a href="license.html">Лицензия и условия использования</a></p>
+    </footer>
+
+    <div class="support-widget" id="supportWidget">
+        <button type="button" class="support-fab" id="supportFab" aria-label="Техподдержка">
+            <i class="fa-solid fa-headset"></i>
+            <span class="sup-badge" id="supBadge">1</span>
+        </button>
+        <div class="support-panel" id="supportPanel" aria-hidden="true">
+            <div class="support-header">
+                <div class="sup-avatar">
+                    <img src="support-avatar.png" alt="Оператор поддержки" onerror="this.style.display='none'; this.parentElement.classList.add('sup-avatar-fallback');">
+                </div>
+                <div class="sup-info">
+                    <div class="sup-name">Техподдержка EYE</div>
+                    <div class="sup-status">онлайн · отвечаем быстро</div>
+                </div>
+                <button type="button" class="sup-clear" id="supportClear" aria-label="Очистить чат" title="Очистить историю">
+                    <i class="fa-solid fa-broom"></i>
+                </button>
+                <button type="button" class="support-close" id="supportClose" aria-label="Закрыть чат">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="support-messages" id="supportMessages">
+                <div class="sup-msg bot">
+                    Привет! Я умный бот поддержки <b>Black Gradient Eye</b>. 👋<br>
+                    Спроси про любую страницу сайта, Minecraft-сервер, моды, вход в аккаунт, донаты, <b>обновления и планы</b> — я постараюсь помочь.<br>
+                    <span style="color:#ff5f5f; font-weight:700;">Я не настоящий оператор, а бот. Настоящего оператора в данном чате нет.</span>
+                </div>
+            </div>
+
+            <div class="sup-quick" id="supQuick"></div>
+
+            <div class="support-input-row">
+                <input type="text" class="support-input" id="supportInput" placeholder="Напишите сообщение..." autocomplete="off">
+                <button type="button" class="support-send" id="supportSend" aria-label="Отправить">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (function () {
+        'use strict';
+
+        // ---------- Бургер ----------
+        const burger = document.getElementById('burger');
+        const navMenu = document.getElementById('navMenu');
+        if (burger && navMenu) {
+            function closeMenu() { burger.classList.remove('open'); navMenu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
+            function toggleMenu() { burger.classList.contains('open') ? closeMenu() : (burger.classList.add('open'), navMenu.classList.add('open'), burger.setAttribute('aria-expanded', 'true')); }
+            burger.setAttribute('role', 'button'); burger.setAttribute('tabindex', '0'); burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-controls', 'navMenu');
+            burger.addEventListener('click', function (e) { e.preventDefault(); toggleMenu(); });
+            document.addEventListener('click', function (e) { if (!navMenu.contains(e.target) && !burger.contains(e.target)) closeMenu(); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && navMenu.classList.contains('open')) { closeMenu(); burger.focus(); } });
+            navMenu.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', function () { setTimeout(closeMenu, 50); }); });
+        }
+
+        // ---------- Аниме-иконка ----------
+        const animeBtn = document.querySelector('.anime-btn');
+        if (animeBtn) {
+            const icons = ['🎌', '🌸', '⛩️', '🍥', '🎴', '🐉', '✨', '💮'];
+            const iconEl = animeBtn.querySelector('.anime-icon');
+            if (iconEl) animeBtn.addEventListener('mouseenter', function () { iconEl.textContent = icons[Math.floor(Math.random() * icons.length)]; });
+        }
+
+        // ---------- Minecraft-персонаж (реакция на курсор/касание) ----------
+        const heroSkinWrap = document.getElementById('heroSkinWrap');
+        const heroSkin = document.getElementById('heroSkin');
+        if (heroSkinWrap && heroSkin) {
+            let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2, isTouching = false;
+            document.addEventListener('mousemove', function (e) { if (!isTouching) { mouseX = e.clientX; mouseY = e.clientY; } });
+            document.addEventListener('touchstart', function (e) { isTouching = true; if (e.touches.length > 0) { mouseX = e.touches[0].clientX; mouseY = e.touches[0].clientY; } }, { passive: true });
+            document.addEventListener('touchmove', function (e) { if (e.touches.length > 0) { mouseX = e.touches[0].clientX; mouseY = e.touches[0].clientY; } }, { passive: true });
+            document.addEventListener('touchend', function () { isTouching = false; });
+
+            let curX = 0, curY = 0, curRotY = 0, curRotX = 0;
+
+            function animateSkin() {
+                const rect = heroSkinWrap.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+                const dx = mouseX - cx;
+                const dy = mouseY - cy;
+
+                const maxShift = rect.width * 0.06;
+                const dist = Math.min(Math.hypot(dx, dy), maxShift * 4);
+                const angle = Math.atan2(dy, dx);
+                const targetX = Math.cos(angle) * Math.min(dist, maxShift);
+                const targetY = Math.sin(angle) * Math.min(dist, maxShift);
+
+                const rotY = Math.max(-14, Math.min(14, (dx / (rect.width / 2)) * 10));
+                const rotX = Math.max(-10, Math.min(10, -(dy / (rect.height / 2)) * 8));
+
+                curX += (targetX - curX) * 0.12;
+                curY += (targetY - curY) * 0.12;
+                curRotY += (rotY - curRotY) * 0.12;
+                curRotX += (rotX - curRotX) * 0.12;
+
+                heroSkin.style.transform =
+                    'translate(' + curX.toFixed(2) + 'px, ' + curY.toFixed(2) + 'px) ' +
+                    'rotateY(' + curRotY.toFixed(2) + 'deg) ' +
+                    'rotateX(' + curRotX.toFixed(2) + 'deg)';
+
+                requestAnimationFrame(animateSkin);
+            }
+            animateSkin();
+        }
+
+        // ---------- Ночной режим ----------
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const navMenuLinks = document.querySelectorAll('.nav-menu a');
+        const mainCta = document.getElementById('mainCta');
+        const logo = document.querySelector('.logo');
+        let isNightModeOn = false;
+        function toggleNightMode() {
+            isNightModeOn = !isNightModeOn;
+            if (isNightModeOn) {
+                logo.innerHTML = '<span class="eye-replacement glazik-move">👁️</span>';
+                navLinks.forEach(function (el) { el.innerHTML = '<span class="eye-replacement glazik-move" style="animation-delay: ' + Math.random() + 's;">👁️</span>'; });
+                navMenuLinks.forEach(function (el) { if (!el.classList.contains('anime-btn')) el.innerHTML = '<span class="eye-replacement glazik-move" style="animation-delay: ' + Math.random() + 's;">👁️</span>'; });
+                if (mainCta) mainCta.innerHTML = '<span class="eye-replacement glazik-move">👁️</span>';
+            } else {
+                logo.innerHTML = '<img src="logo.png" alt="Black Gradient Eye"><span class="logo-text">EYE</span>';
+                const names = ["Главная", "О нас", "Проекты", "Контакты", "Донаты", "Добавление-изменение", "Поддержка", "MAX", "Сотрудничество"];
+                navLinks.forEach(function (el, i) { el.innerHTML = names[i]; });
+                let idx = 0;
+                navMenuLinks.forEach(function (el) { if (!el.classList.contains('anime-btn')) { el.innerHTML = names[idx] || ''; idx++; } });
+                if (mainCta) mainCta.innerHTML = 'Начать';
+            }
+        }
+        function checkNightTime() {
+            const now = new Date(), mskHours = (now.getUTCHours() + 3) % 24;
+            if (mskHours === 3 && !isNightModeOn) toggleNightMode();
+        }
+        checkNightTime();
+        setInterval(checkNightTime, 100);
+
+        // ---------- AUTH ----------
+        const SESSION_KEY = 'bge_session_v1';
+        const userChip = document.getElementById('userChip');
+        const userChipName = document.getElementById('userChipName');
+        const userChipDemo = document.getElementById('userChipDemo');
+        const openLogin = document.getElementById('openLogin');
+
+        function getSession() { try { const raw = localStorage.getItem(SESSION_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
+
+        function applySessionToUI() {
+            const s = getSession();
+            if (s && (s.email || s.name)) {
+                userChip.style.display = 'inline-flex';
+                userChipName.textContent = s.name || s.email;
+                if (s.demo) userChipDemo.style.display = 'inline-block';
+                else userChipDemo.style.display = 'none';
+                if (openLogin) openLogin.style.display = 'none';
+            } else {
+                userChip.style.display = 'none';
+                if (openLogin) openLogin.style.display = '';
+            }
+        }
+
+        applySessionToUI();
+
+        // ---------- MINECRAFT DOCK + ПАРОЛЬ ----------
+        (function () {
+            const tab = document.getElementById('mcTab');
+            const panel = document.getElementById('mcPanel');
+            const closeBtn = document.getElementById('mcClose');
+            const copyBtn = document.getElementById('mcCopy');
+            const ip = 'moon-house.mc-join.me';
+
+            const lockBox = document.getElementById('mcLock');
+            const content = document.getElementById('mcContent');
+            const passInput = document.getElementById('mcPassInput');
+            const passBtn = document.getElementById('mcPassBtn');
+            const passMsg = document.getElementById('mcPassMsg');
+
+            let expectedPass = null;
+            let unlocked = false;
+
+            if (!tab || !panel) return;
+
+            let hoverTimer = null;
+            function openPanel() { panel.classList.add('open'); panel.setAttribute('aria-hidden', 'false'); }
+            function closePanel() { panel.classList.remove('open'); panel.setAttribute('aria-hidden', 'true'); }
+
+            tab.addEventListener('mouseenter', function () {
+                if (window.matchMedia('(hover: hover)').matches) {
+                    clearTimeout(hoverTimer);
+                    openPanel();
+                }
+            });
+            function scheduleClose() {
+                if (!window.matchMedia('(hover: hover)').matches) return;
+                clearTimeout(hoverTimer);
+                hoverTimer = setTimeout(function () {
+                    if (!panel.matches(':hover')) closePanel();
+                }, 260);
+            }
+            tab.addEventListener('mouseleave', scheduleClose);
+            panel.addEventListener('mouseenter', function () { clearTimeout(hoverTimer); });
+            panel.addEventListener('mouseleave', scheduleClose);
+
+            tab.addEventListener('click', function (e) {
+                e.preventDefault();
+                if (panel.classList.contains('open')) closePanel(); else openPanel();
+            });
+
+            if (closeBtn) closeBtn.addEventListener('click', closePanel);
+
+            document.addEventListener('click', function (e) {
+                if (!panel.classList.contains('open')) return;
+                if (!panel.contains(e.target) && !tab.contains(e.target)) closePanel();
+            });
+
+            if (copyBtn) {
+                copyBtn.addEventListener('click', function () {
+                    function done() {
+                        const old = copyBtn.textContent;
+                        copyBtn.textContent = 'скопировано';
+                        setTimeout(function () { copyBtn.textContent = old; }, 1400);
+                    }
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(ip).then(done).catch(function () {});
+                    } else {
+                        const ta = document.createElement('textarea');
+                        ta.value = ip;
+                        document.body.appendChild(ta);
+                        ta.select();
+                        try { document.execCommand('copy'); } catch (e) {}
+                        document.body.removeChild(ta);
+                        done();
+                    }
+                });
+            }
+
+            function loadPasswordFromLicense() {
+                return fetch('license.html').then(function (r) {
+                    if (!r.ok) throw new Error('license.html не найден');
+                    return r.text();
+                }).then(function (text) {
+                    var m = text.match(/MC_PASS:([^\s<]+)/);
+                    if (!m) throw new Error('Пароль не найден');
+                    expectedPass = m[1];
+                    return expectedPass;
+                });
+            }
+
+            function unlock() {
+                unlocked = true;
+                lockBox.style.display = 'none';
+                content.classList.remove('locked');
+            }
+
+            lockBox.style.display = '';
+            content.classList.add('locked');
+            unlocked = false;
+            passInput.value = '';
+            passMsg.textContent = '';
+            passMsg.className = 'mc-lock-msg';
+
+            if (passBtn) {
+                passBtn.addEventListener('click', function () {
+                    const val = (passInput.value || '').trim();
+                    if (!val) { passMsg.textContent = 'Введите пароль'; passMsg.className = 'mc-lock-msg err'; return; }
+                    const check = expectedPass ? Promise.resolve(expectedPass) : loadPasswordFromLicense();
+                    check.then(function (pass) {
+                        if (val === pass) {
+                            passMsg.textContent = 'Доступ открыт';
+                            passMsg.className = 'mc-lock-msg ok';
+                            unlock();
+                        } else {
+                            passMsg.textContent = 'Неверный пароль';
+                            passMsg.className = 'mc-lock-msg err';
+                        }
+                    }).catch(function () {
+                        passMsg.textContent = 'Ошибка загрузки пароля';
+                        passMsg.className = 'mc-lock-msg err';
+                    });
+                });
+            }
+
+            if (passInput) {
+                passInput.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') { e.preventDefault(); if (passBtn) passBtn.click(); }
+                });
+            }
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && panel.classList.contains('open')) closePanel();
+            });
+        })();
+
+        // ---------- ВИДЖЕТ ТЕХПОДДЕРЖКИ (двусторонняя связь с Telegram) ----------
+        (function () {
+            const widget = document.getElementById('supportWidget');
+            const fab = document.getElementById('supportFab');
+            const panel = document.getElementById('supportPanel');
+            const closeBtn = document.getElementById('supportClose');
+            const messagesBox = document.getElementById('supportMessages');
+            const input = document.getElementById('supportInput');
+            const sendBtn = document.getElementById('supportSend');
+            const quickBox = document.getElementById('supQuick');
+            const badge = document.getElementById('supBadge');
+
+            if (!widget || !fab || !panel) return;
+
+            const TG_BOT_TOKEN = '9239408820:AAHlI0xoKlNl_I_0e8xkFS6jfMRFHRD_4Ig';
+            const TG_CHAT_ID   = '7809850563';
+
+            async function sendSupportToTelegram(userText, botReply) {
+                const caption =
+                    `💬 Сообщение в поддержку\n` +
+                    `Пользователь: ${userText}\n` +
+                    `Ответ бота: ${botReply}\n` +
+                    `Страница: ${location.href}`;
+                const url = `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`;
+                const body = new URLSearchParams({ chat_id: TG_CHAT_ID, text: caption });
+                try {
+                    const res = await fetch(url, { method: 'POST', body });
+                    const data = await res.json();
+                    return !!(data && data.ok);
+                } catch (e) { return false; }
+            }
+
+            const POLL_KEY = 'bge_support_tg_offset_v1';
+            let lastUpdateId = parseInt(localStorage.getItem(POLL_KEY) || '0', 10);
+            if (isNaN(lastUpdateId)) lastUpdateId = 0;
+            let polling = false;
+
+            async function pollAdminReplies() {
+                if (polling) return;
+                polling = true;
+                try {
+                    const url = `https://api.telegram.org/bot${TG_BOT_TOKEN}/getUpdates?offset=${lastUpdateId + 1}&timeout=0&allowed_updates=["message"]`;
+                    const res = await fetch(url);
+                    const data = await res.json();
+                    if (data && data.ok && Array.isArray(data.result)) {
+                        data.result.forEach(function (upd) {
+                            lastUpdateId = Math.max(lastUpdateId, upd.update_id);
+                            const msg = upd.message;
+                            if (!msg || !msg.text) return;
+                            if (msg.from && msg.from.is_bot) return;
+                            if (String(msg.chat.id) !== String(TG_CHAT_ID)) return;
+                            let text = msg.text.trim();
+                            if (text.startsWith('/reply')) {
+                                text = text.replace(/^\/reply\s*/i, '').trim();
+                            }
+                            if (!text) return;
+                            addMessage(text.replace(/</g, '&lt;').replace(/>/g, '&gt;'), 'admin', false);
+                        });
+                        localStorage.setItem(POLL_KEY, String(lastUpdateId));
+                    }
+                } catch (e) {}
+                polling = false;
+            }
+
+            setInterval(pollAdminReplies, 3000);
+            pollAdminReplies();
+
+            let isOpen = false;
+
+            const HISTORY_KEY = 'bge_support_history_v1';
+            const UNREAD_KEY  = 'bge_support_unread_v1';
+            let unreadCount = 0;
+
+            function loadHistory() {
+                try { const raw = localStorage.getItem(HISTORY_KEY); return raw ? JSON.parse(raw) : []; }
+                catch (e) { return []; }
+            }
+
+            function saveHistory() {
+                try {
+                    const items = [];
+                    messagesBox.querySelectorAll('.sup-msg').forEach(function (el) {
+                        if (el.querySelector('.sup-typing-dots')) return;
+                        let who = 'bot';
+                        if (el.classList.contains('user')) who = 'user';
+                        else if (el.classList.contains('admin')) who = 'admin';
+                        items.push({ who: who, html: el.innerHTML });
+                    });
+                    localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(-60)));
+                } catch (e) {}
+            }
+
+            function renderHistory() {
+                const hist = loadHistory();
+                if (!hist.length) return;
+                messagesBox.innerHTML = '';
+                hist.forEach(function (m) {
+                    const el = document.createElement('div');
+                    el.className = 'sup-msg ' + (m.who === 'user' ? 'user' : (m.who === 'admin' ? 'admin' : 'bot'));
+                    el.innerHTML = m.html;
+                    messagesBox.appendChild(el);
+                });
+                scrollToBottom();
+            }
+
+            function updateBadge() {
+                if (!badge) return;
+                if (unreadCount > 0) {
+                    badge.textContent = unreadCount > 9 ? '9+' : String(unreadCount);
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            }
+
+            function bumpUnread() {
+                if (isOpen) return;
+                unreadCount++;
+                updateBadge();
+            }
+
+            let audioCtx = null;
+            function playPing() {
+                try {
+                    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    const o = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    o.type = 'sine';
+                    o.frequency.setValueAtTime(880, audioCtx.currentTime);
+                    o.frequency.exponentialRampToValueAtTime(1320, audioCtx.currentTime + 0.08);
+                    g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+                    g.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.02);
+                    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.25);
+                    o.connect(g); g.connect(audioCtx.destination);
+                    o.start(); o.stop(audioCtx.currentTime + 0.3);
+                } catch (e) {}
+            }
+
+            function scrollToBottom() { messagesBox.scrollTop = messagesBox.scrollHeight; }
+
+            function addMessage(text, who, silent) {
+                const el = document.createElement('div');
+                el.className = 'sup-msg ' + (who === 'user' ? 'user' : (who === 'admin' ? 'admin' : 'bot'));
+                el.innerHTML = text;
+                messagesBox.appendChild(el);
+                scrollToBottom();
+                saveHistory();
+                if (!silent && (who === 'bot' || who === 'admin') && !isOpen) {
+                    bumpUnread();
+                    playPing();
+                }
+            }
+
+            function openChat() {
+                isOpen = true;
+                panel.classList.add('open');
+                panel.setAttribute('aria-hidden', 'false');
+                unreadCount = 0;
+                updateBadge();
+                setTimeout(function () { input.focus(); }, 250);
+            }
+
+            function closeChat() {
+                isOpen = false;
+                panel.classList.remove('open');
+                panel.setAttribute('aria-hidden', 'true');
+            }
+
+            function toggleChat() { isOpen ? closeChat() : openChat(); }
+
+            const faq = [
+                { keys: ['главная', 'index', 'глаз', 'живой глаз', 'начало', 'старт'], answer: 'Главная страница — это визитная карточка сайта. Здесь находится наш Minecraft-персонаж, который следит за курсором на ПК и реагирует на касания на телефоне. Ещё тут есть кнопки «Начать» (ведёт на страницу «О нас») и «Войти» (ведёт на страницу входа).' },
+                { keys: ['о нас', 'about', 'биография', 'кто вы', 'команда', 'чем занимаетесь'], answer: 'Страница «О нас» рассказывает о команде и идее проекта. Там есть биография EnderSasha (Александр Константинович), хронология: первый контакт, работа над плагинами для сервера tube-based, разработка VK EnderSas для YouTube-канала, выпуск DragonCorp. Также там собраны факты и контакты.' },
+                { keys: ['проекты', 'projects', 'dragoncorp', 'wi-fi', 'chernovik', 'endersasha'], answer: 'Страница «Проекты» — это каталог наших работ. Там карточки: DragonCorp (официальный источник компании), Wi-Fi (засекреченный проект, доступ ограничен), Chernovik (черновик заметки, рабочие материалы) и EnderSasha (личная страница с профилем и ссылками).' },
+                { keys: ['контакты', 'contacts', 'связь', 'почта', 'email', 'телефон', 'написать вам'], answer: 'Страница «Контакты» — все способы связи с нами. Там есть электронная почта для официальных запросов и предложений, кнопка «Написать в Telegram» для быстрых ответов, блок «Локация» (Санкт-Петербург, Россия) и блок «Статус» (открыты к предложениям, среднее время ответа — около 2 часов).' },
+                { keys: ['донаты', 'donate', 'поддержать', 'деньги', 'оплата', 'пожертвовать', 'tips', 'cloudtips', 'т-банк', 'втб', 'сбербанк'], answer: 'Страница «Донаты» — способы поддержать проект. Вверху профиль автора: Александр Константинович, блогер и автор подкастов, статистика. Ниже список способов: tips.tips, Donation Alerts, Cloudtips, Т-Банк (СБП), ВТБ, СберБанк (временно недоступен). Внизу — другие способы: YouTube, Telegram, ВКонтакте.' },
+                { keys: ['блог', 'blog', 'добавление-изменение', 'новости', 'статьи', 'почитать', 'заметки'], answer: 'Страница «Добавление-изменение» (раньше «Блог») — заметки об обновлениях, правках и экспериментах. Там статьи: «Главная страница: глаз заменён на Minecraft-персонажа», «Как работает живой глаз на главной», «Избранное в аниме-разделе», а также свежие материалы про обновления поддержки и Telegram.' },
+                { keys: ['поддержк', 'support', 'помощ', 'help', 'не могу разобраться', 'faq'], answer: 'Страница «Поддержка» — помощь по сайту, ботам и проектам. Там есть карточки «Бот поддержки» (быстрые ответы 24/7, написать в Telegram) и «Электронная почта» (для подробных запросов), а также раскрывающиеся вопросы.' },
+                { keys: ['max', 'макс', 'мессенджер', 'фейк', 'мошенник'], answer: 'Страница MAX — официальное заявление о том, что нас нет в мессенджере MAX. У организации никогда не было аккаунтов, групп, каналов и ботов в MAX; любые найденные профили — фейковые.' },
+                { keys: ['сотрудничество', 'cooperation', 'партнёр', 'партнер', 'реклама', 'коллаборация', 'спонсор', 'размещение'], answer: 'Страница «Сотрудничество» — партнёрство, реклама, интеграции, совместные проекты и медиа-поддержка. Там есть блок «Партнёрские размещения» (например, Turbo VPN), блок «Что мы предлагаем от Black Gradient Eye».' },
+                { keys: ['аниме', 'anime', 'тайтлы', 'избранное', 'любимые аниме'], answer: 'Страница «Аниме» — личная коллекция любимых тайтлов. Там есть поиск по названию, фильтры по статусу, сортировка, вкладки «Топ», «Всё», «Избранное», а также карточки аниме с постерами, рейтингом, статусом и описанием.' },
+                { keys: ['войти', 'вход', 'логин', 'аккаунт', 'регистрация', 'профиль', 'login', 'забыл пароль'], answer: 'Вход в аккаунт: нажмите на кнопку входа или регистрации и регистрируйтесь. После входа сайт запоминает тебя: в шапке появляется ник, открывается профиль. Важно: регистрация локальная — она хранится только в твоём браузере (в localStorage), а не на сервере и не глобально. Если забыл пароль — напишите на почту drakon.karol@yandex.ru.' },
+                { keys: ['профиль', 'profile', 'личный кабинет', 'настройки', 'сменить ник'], answer: 'Страница «Профиль» — личный кабинет. Сюда можно попасть после входа: в шапке появится твой ник, нажми на него. Там хранятся данные аккаунта. Если хочешь что-то изменить — напиши «человек», передам оператору.' },
+                { keys: ['лицензи', 'условия', 'правила', 'license', 'соглашение'], answer: 'Страница «Лицензия» — это три раздела, переключаемые кнопками сверху: «Для сайта (РФ)», «Для кода (GitHub)» и «Магазин Minecraft». В разделе про код прямо запрещено брать любой скрипт из репозитория и использовать его в своих проектах. В разделе про магазин — политика покупки цифрового товара: VIP на сервере, цена 199 ₽, выдача в течение 5 минут после оплаты.' },
+                { keys: ['minecraft', 'сервер', 'mc', 'зайти', 'айпи', 'ip', 'moon house', 'мун хаус', 'поиграть'], answer: 'Minecraft-сервер Moon House — наш собственный сервер, где можно играть вместе с нами. Версия 1.21.4. Как зайти: открой панель MC справа, введи пароль (его выдаёт оператор, я его не разглашаю), скопируй IP moon-house.mc-join.me, добавь сервер в лаунчере и заходи.' },
+                { keys: ['мод', 'моды', 'скачать', 'сборка', 'zip', 'fabric', 'jar', 'patpat', 'voicechat', 'установить'], answer: 'Моды для сервера: чтобы играть с нами, нужна мини-сборка. Как скачать: открой панель MC справа и введи пароль, нажми «Скачать мини-сборку (ZIP)» — это готовый набор. Если хочешь ставить по отдельности — ниже есть ссылки на каждый мод.' },
+                { keys: ['пароль', 'доступ', 'код', 'замок', 'не пускает', 'не могу войти в mc'], answer: 'Доступ к Minecraft-панели: пароль служебный, я его не разглашаю и не подсказываю, где искать. Так задумано. Если у тебя его нет — напиши «человек», передам запрос оператору.' },
+                { keys: ['человек', 'оператор', 'связаться', 'админ', 'живой', 'помогите', 'написать', 'связь'], answer: 'Связаться с человеком: я бот, но если вопрос сложный — напишите на почту drakon.karol@yandex.ru. Опишите проблему подробно: что делал, что случилось, на какой странице. Также можно воспользоваться страницей «Поддержка» и страницей «Контакты».' },
+                { keys: ['привет', 'здравствуй', 'хай', 'hello', 'hi', 'добрый', 'здарова'], answer: 'Привет! Я бот поддержки Black Gradient Eye. Могу рассказать про любую страницу сайта, Minecraft-сервер, моды, вход в аккаунт, донаты и многое другое.' },
+                { keys: ['спасибо', 'благодарю', 'thanks', 'спс', 'от души'], answer: 'Всегда пожалуйста! Если появятся ещё вопросы — я здесь, обращайся.' },
+                { keys: ['пока', 'до свидания', 'bye', 'прощай'], answer: 'До встречи! Удачи и хорошего настроения.' },
+                { keys: ['баг', 'ошибка', 'не работает', 'сломалось', 'глюк', 'bug', 'error', 'лагает'], answer: 'Нашёл баг? Спасибо, что сообщил — это важно. Опиши, что именно не работает, на какой странице и что ты делал перед этим. Сообщение автоматически уходит в Telegram администрации.' },
+                { keys: ['идея', 'предложение', 'фича', 'добавить', 'улучшить', 'хочу', 'можно ли'], answer: 'Идея для сайта? Круто! Опиши её одним сообщением: что добавить и зачем. Сообщение уйдёт в Telegram администрации.' },
+                { keys: ['страниц', 'страницы', 'раздел', 'разделы', 'что есть', 'навигация', 'меню', 'сайт', 'куда', 'где найти'], answer: 'Все страницы сайта: Главная, О нас, Проекты, Контакты, Донаты, Добавление-изменение, Поддержка, MAX, Сотрудничество, Аниме, Вход, Профиль, Лицензия. Спроси про любую — расскажу подробнее.' },
+                { keys: ['обновлен', 'обнова', 'update', 'версия сайта', 'что нового', 'changelog', 'изменения', 'патч', 'релиз'], answer: 'Обновления сайта выходят по мере готовности — мы не привязываем их к жёсткому графику. Следить за новостями удобнее всего в разделе «Добавление-изменение»: там статьи с датами и тегами, в том числе про новые функции.' },
+                { keys: ['когда обнов', 'следующее обновление', 'планы', 'роадмап', 'roadmap', 'что дальше', 'будет ли', 'планируете'], answer: 'Планы по обновлениям: мы развиваем сайт постепенно — добавляем новые страницы, улучшаем виджет поддержки, расширяем базу ответов бота, дорабатываем Minecraft-панель и раздел «Аниме». Точных дат обычно не обещаем.' },
+                { keys: ['что изменилось', 'последнее обновление', 'новые функции', 'добавили', 'появилось', 'новинки'], answer: 'Из последних изменений: на главной странице живой глаз заменён на нашего Minecraft-персонажа, раздел «Блог» переименован в «Добавление-изменение», виджет поддержки получил расширенную базу вопросов и двустороннюю связь с Telegram.' },
+                { keys: ['баг после обнов', 'после обновления не работает', 'сломалось после обнов', 'ошибка после обнов', 'новая версия глючит'], answer: 'Если после обновления что-то сломалось — это важно, спасибо, что сообщил. Опиши по шагам: какая страница, что нажимал, что видишь вместо ожидаемого, какой браузер и устройство. Сообщение автоматически уходит в Telegram администрации.' },
+                { keys: ['как часто обнов', 'частота обновлений', 'регулярно ли', 'каждый день', 'раз в неделю'], answer: 'Частота обновлений зависит от задач: мелкие правки и тексты могут выходить несколько раз в неделю, крупные функции — реже, когда всё готово и проверено.' },
+                { keys: ['откат', 'вернуть как было', 'старая версия', 'rollback', 'предыдущая версия'], answer: 'Откат к старой версии сайта вручную не предусмотрен для пользователей — мы поддерживаем только актуальную версию. Если новая версия тебе не нравится или что-то мешает, опиши, что именно.' },
+                { keys: ['тест', 'бета', 'beta', 'испытания', 'ранний доступ', 'preview'], answer: 'Публичной беты сейчас нет: новые функции сначала проверяем внутри, потом выкатываем на сайт.' },
+                { keys: ['мобильная версия', 'телефон', 'android', 'ios', 'приложение', 'app'], answer: 'Сайт адаптирован под телефоны: на мобильных отключаются тяжёлые эффекты, меню становится компактным, виджет поддержки занимает почти всю ширину. Отдельного приложения пока нет.' },
+                { keys: ['скорость', 'лагает', 'тормозит', 'медленно', 'производительность', 'оптимизация'], answer: 'Если сайт тормозит: проверь, не открыто ли много вкладок, попробуй обновить страницу или другой браузер. На мобильных мы специально отключаем часть анимаций и blur-эффектов.' },
+                { keys: ['темная тема', 'светлая тема', 'ночной режим', 'тема оформления', 'переключить тему'], answer: 'Сайт по умолчанию тёмный. Ночной режим с «глазиками» включается автоматически в 3:00 по Москве — это пасхалка, а не постоянная тема. Отдельного переключателя светлой/тёмной темы пока нет.' },
+                { keys: ['уведомления', 'notification', 'оповещения', 'как узнать об обнов'], answer: 'Уведомлений о новых статьях и обновлениях пока нет — следить удобнее через «Добавление-изменение» и виджет поддержки: бот рассказывает об изменениях по запросу.' },
+                { keys: ['частые вопросы', 'faq', 'вопросы и ответы', 'что спрашивают', 'популярные вопросы'], answer: 'Частые вопросы: как зайти на Minecraft-сервер (панель MC справа, нужен пароль), как скачать моды (мини-сборка ZIP или по отдельности), как войти в аккаунт (локальная регистрация в браузере), как связаться с человеком (почта drakon.karol@yandex.ru), какие страницы есть на сайте.' },
+                { keys: ['поддержка обнов', 'сообщить об ошибке в обнов', 'фидбек', 'feedback', 'обратная связь'], answer: 'Обратная связь по обновлениям приветствуется: напиши, что понравилось, что неудобно, что сломалось. Чем конкретнее (страница, действие, браузер), тем полезнее. Сообщение уйдёт в Telegram администрации.' }
+            ];
+
+            const fallback = 'Хмм, я пока не понял вопрос. Давай попробуем так — спроси про: Minecraft-сервер и IP; моды и мини-сборку; доступ к панели MC; вход в аккаунт; донаты; обновления и планы; связь с человеком; любую страницу сайта. Или опиши проблему своими словами.';
+
+            function getBotReply(text) {
+                const q = text.toLowerCase().replace(/ё/g, 'е').trim();
+                if (!q) return fallback;
+
+                if (/^(спасибо|благодарю|thanks|спс)/.test(q)) {
+                    return 'Всегда пожалуйста! Если что — обращайся.';
+                }
+
+                let best = null;
+                let bestScore = 0;
+
+                faq.forEach(function (item) {
+                    let score = 0;
+                    item.keys.forEach(function (k) {
+                        if (q.indexOf(k) !== -1) score += k.length;
+                    });
+                    if (score > bestScore) { bestScore = score; best = item; }
+                });
+
+                return best ? best.answer : fallback;
+            }
+
+            function sendUserMessage(text) {
+                const clean = (text || '').trim();
+                if (!clean) return;
+                addMessage(clean.replace(/</g, '&lt;').replace(/>/g, '&gt;'), 'user', true);
+
+                const typingEl = document.createElement('div');
+                typingEl.className = 'sup-msg bot';
+                typingEl.innerHTML = '<span class="sup-typing-dots"><span></span><span></span><span></span></span>';
+                messagesBox.appendChild(typingEl);
+                scrollToBottom();
+
+                setTimeout(async function () {
+                    if (typingEl.parentNode) typingEl.parentNode.removeChild(typingEl);
+                    const reply = getBotReply(clean);
+                    addMessage(reply, 'bot');
+
+                    const ok = await sendSupportToTelegram(clean, reply);
+                    if (ok) {
+                        addMessage('✅ Сообщение передано в Telegram администрации. Ответ появится здесь, когда администратор ответит в Telegram.', 'bot', true);
+                    } else {
+                        addMessage('⚠️ Не удалось отправить в Telegram. Напишите на drakon.karol@yandex.ru.', 'bot', true);
+                    }
+                }, 550 + Math.random() * 450);
+            }
+
+            const MAIN_QUICK = [
+                { q: 'Как зайти на Minecraft сервер?', label: 'Minecraft сервер' },
+                { q: 'Как скачать моды?', label: 'Скачать моды' },
+                { q: 'Как войти в аккаунт?', label: 'Вход в аккаунт' },
+                { q: 'Как получить доступ к серверу?', label: 'Доступ к серверу' },
+                { q: 'Как связаться с человеком?', label: 'Связаться с человеком' }
+            ];
+
+            const MORE_QUICK = [
+                { q: 'Какие страницы есть на сайте?', label: 'Все страницы' },
+                { q: 'Расскажи про проекты', label: 'Проекты' },
+                { q: 'Расскажи про донаты', label: 'Донаты' },
+                { q: 'Расскажи про добавление-изменение', label: 'Добавление-изменение' },
+                { q: 'Расскажи про аниме', label: 'Аниме' },
+                { q: 'Расскажи про MAX', label: 'MAX' },
+                { q: 'Расскажи про сотрудничество', label: 'Сотрудничество' },
+                { q: 'Расскажи про поддержку', label: 'Поддержка' },
+                { q: 'Расскажи про лицензию', label: 'Лицензия' },
+                { q: 'Расскажи про профиль', label: 'Профиль' },
+                { q: 'Что нового в обновлениях?', label: 'Обновления' },
+                { q: 'Когда следующее обновление?', label: 'Планы обновлений' },
+                { q: 'Что изменилось в последней версии?', label: 'Последние изменения' },
+                { q: 'После обновления не работает', label: 'Баги после обновления' },
+                { q: 'Какие частые вопросы?', label: 'Частые вопросы' }
+            ];
+
+            let quickMode = 'main';
+
+            function renderQuick() {
+                if (!quickBox) return;
+                quickBox.innerHTML = '';
+
+                if (quickMode === 'main') {
+                    MAIN_QUICK.forEach(function (item) {
+                        const b = document.createElement('button');
+                        b.type = 'button';
+                        b.setAttribute('data-q', item.q);
+                        b.textContent = item.label;
+                        quickBox.appendChild(b);
+                    });
+                    const moreBtn = document.createElement('button');
+                    moreBtn.type = 'button';
+                    moreBtn.className = 'sup-more-btn';
+                    moreBtn.textContent = 'Прочее ▾';
+                    moreBtn.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        quickMode = 'more';
+                        renderQuick();
+                    });
+                    quickBox.appendChild(moreBtn);
+                } else {
+                    const backBtn = document.createElement('button');
+                    backBtn.type = 'button';
+                    backBtn.className = 'sup-back-btn';
+                    backBtn.textContent = '← Назад';
+                    backBtn.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        quickMode = 'main';
+                        renderQuick();
+                    });
+                    quickBox.appendChild(backBtn);
+
+                    MORE_QUICK.forEach(function (item) {
+                        const b = document.createElement('button');
+                        b.type = 'button';
+                        b.setAttribute('data-q', item.q);
+                        b.textContent = item.label;
+                        quickBox.appendChild(b);
+                    });
+                }
+            }
+
+            renderQuick();
+
+            fab.addEventListener('click', toggleChat);
+            if (closeBtn) closeBtn.addEventListener('click', closeChat);
+
+            sendBtn.addEventListener('click', function () {
+                const v = input.value;
+                input.value = '';
+                sendUserMessage(v);
+            });
+
+            input.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const v = input.value;
+                    input.value = '';
+                    sendUserMessage(v);
+                }
+            });
+
+            if (quickBox) {
+                quickBox.addEventListener('click', function (e) {
+                    const btn = e.target.closest('button[data-q]');
+                    if (!btn) return;
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const q = btn.getAttribute('data-q');
+                    sendUserMessage(q);
+                });
+            }
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && isOpen) closeChat();
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!isOpen) return;
+                if (e.target.closest('#supportPanel') || e.target.closest('#supportFab')) return;
+                if (!widget.contains(e.target)) closeChat();
+            });
+
+            renderHistory();
+            const savedUnread = parseInt(localStorage.getItem(UNREAD_KEY) || '0', 10);
+            unreadCount = isNaN(savedUnread) ? 0 : savedUnread;
+            updateBadge();
+
+            window.addEventListener('beforeunload', function () {
+                try { localStorage.setItem(UNREAD_KEY, String(unreadCount)); } catch (e) {}
+            });
+
+            const clearBtn = document.getElementById('supportClear');
+            if (clearBtn) {
+                clearBtn.addEventListener('click', function () {
+                    if (!confirm('Очистить историю чата?')) return;
+                    try { localStorage.removeItem(HISTORY_KEY); } catch (e) {}
+                    messagesBox.innerHTML =
+                        '<div class="sup-msg bot">Привет! Я умный бот поддержки <b>Black Gradient Eye</b>. 👋<br>Спроси про любую страницу сайта, Minecraft-сервер, моды, вход в аккаунт, донаты, <b>обновления и планы</b> — я постараюсь помочь.<br><span style="color:#ff5f5f; font-weight:700;">Я не настоящий оператор, а бот. Настоящего оператора в данном чате нет.</span></div>';
+                    unreadCount = 0;
+                    updateBadge();
+                });
+            }
+        })();
+    })();
+    </script>
+</body>
+</html>
