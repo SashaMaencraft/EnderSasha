@@ -103,11 +103,7 @@
             flex-direction: column;
             gap: 8px;
         }
-        .profile-notice .notice-row {
-            display: flex;
-            align-items: flex-start;
-            gap: 8px;
-        }
+        .profile-notice .notice-row { display: flex; align-items: flex-start; gap: 8px; }
         .profile-notice .notice-icon { flex-shrink: 0; line-height: 1.2; }
         .profile-notice strong { color: #ffd166; }
         .profile-notice .notice-alpha {
@@ -139,8 +135,43 @@
         .status-badge.owner { background: linear-gradient(135deg, #ffd166, #ff9f43); box-shadow: 0 0 14px rgba(255,159,67,0.7); font-size: 0.85rem; }
         .status-badge.hidden { display: none; }
 
-        .profile-tabs { display: flex; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 4px; margin: 18px 0 18px; flex-wrap: wrap; gap: 2px; }
-        .profile-tab { flex: 1 1 80px; padding: 10px 8px; border-radius: 9px; border: none; background: transparent; color: rgba(255,255,255,0.55); font-family: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.25s; white-space: nowrap; min-height: 40px; }
+        /* ===== ИСПРАВЛЕНЫ ВКЛАДКИ (Android) ===== */
+        .profile-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 4px;
+            margin: 18px 0;
+            width: 100%;
+            max-width: 100%;
+            overflow: hidden;
+        }
+        .profile-tab {
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 10px 6px;
+            border-radius: 9px;
+            border: none;
+            background: transparent;
+            color: rgba(255,255,255,0.55);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s;
+            white-space: normal;
+            word-break: break-word;
+            line-height: 1.2;
+            text-align: center;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+        }
         .profile-tab.active { background: rgba(255,255,255,0.12); color: #fff; }
         .profile-tab.locked { opacity: 0.35; pointer-events: none; cursor: not-allowed; filter: grayscale(1); }
         .profile-tab.locked::after { content: ' 🔒'; font-size: 0.7em; }
@@ -230,21 +261,25 @@
             .nav-links { display: none; }
             .topbar { padding: 16px 20px; padding-top: calc(16px + env(safe-area-inset-top, 0px)); }
             .nav-menu { right: 20px; top: 80px; width: calc(100% - 40px); background: rgba(10,10,10,0.96); backdrop-filter: none; -webkit-backdrop-filter: none; }
-            .profile-page { padding-top: 110px; padding-left: 14px; padding-right: 14px; }
-            .profile-card { padding: 22px 18px; background: rgba(15,15,15,0.92); backdrop-filter: none; -webkit-backdrop-filter: none; }
-            .profile-tab { font-size: 0.74rem; padding: 8px 6px; min-height: 38px; }
+            .profile-page { padding-top: 110px; padding-left: 14px; padding-right: 14px; -webkit-overflow-scrolling: touch; }
+            .profile-card { padding: 20px 14px; background: rgba(15,15,15,0.92); backdrop-filter: none; -webkit-backdrop-filter: none; }
+            .profile-tabs { gap: 3px; padding: 3px; }
+            .profile-tab { font-size: 0.72rem; padding: 8px 4px; min-height: 36px; flex: 1 1 0; }
             .profile-name { font-size: 1.2rem; }
             .profile-avatar { width: 84px; height: 84px; font-size: 1.9rem; }
             .logo img { height: 34px; }
             .logo .logo-text { display: none; }
             .admin-verify-row button { flex: 1 1 100%; }
             .profile-row { font-size: 0.82rem; padding: 11px 12px; }
-            .profile-page { -webkit-overflow-scrolling: touch; }
             .friend-actions { flex-direction: column; }
             .profile-notice { font-size: 0.78rem; padding: 10px 12px; }
         }
-        @media (max-width: 380px) {
-            .profile-tab { font-size: 0.68rem; padding: 7px 4px; }
+        @media (max-width: 400px) {
+            .profile-tab { font-size: 0.66rem; padding: 7px 3px; min-height: 34px; }
+        }
+        @media (max-width: 340px) {
+            .profile-tab { font-size: 0.6rem; padding: 6px 2px; }
+            .profile-tabs { gap: 2px; padding: 2px; }
         }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
     </style>
@@ -293,7 +328,6 @@
     <main class="profile-page">
         <div class="profile-card" role="region" aria-labelledby="profileName">
 
-            <!-- ===== УВЕДОМЛЕНИЕ ===== -->
             <div class="profile-notice" role="note">
                 <div class="notice-row">
                     <span class="notice-icon">⚠️</span>
@@ -627,7 +661,6 @@
             if (profileStatus) profileStatus.textContent = statusText;
         }
 
-        // ===== ДОСТУП К ВКЛАДКЕ «ДРУЗЬЯ»: только админ/владелец =====
         function applyFriendsTabAccess() {
             const s = getSession();
             const allowed = !!(s && (isAdmin(s) || isOwner(s)));

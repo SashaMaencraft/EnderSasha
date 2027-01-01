@@ -72,9 +72,17 @@
         .post-list { display: flex; flex-direction: column; gap: 20px; }
         .post-card { background: rgba(13, 13, 13, 0.62); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 28px 30px; transition: all 0.4s ease; text-decoration: none; color: #fff; display: block; }
         .post-card:hover { border-color: rgba(255,255,255,0.25); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
+        .post-card.featured {
+            border-color: rgba(255, 209, 102, 0.45);
+            background: linear-gradient(135deg, rgba(255,79,154,0.12), rgba(168,85,247,0.10) 50%, rgba(79,155,255,0.12));
+            box-shadow: 0 0 34px rgba(255,209,102,0.18);
+        }
+        .post-card.featured .post-date { color: #ffd166; }
         .post-date { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.35); margin-bottom: 8px; }
         .post-card h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 8px; }
         .post-card p { color: rgba(255,255,255,0.5); font-size: 0.92rem; line-height: 1.6; }
+        .post-card ul { margin: 10px 0 0 18px; padding: 0; color: rgba(255,255,255,0.55); font-size: 0.9rem; line-height: 1.6; }
+        .post-card li { margin-bottom: 4px; }
         .post-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
         .post-tags span { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; padding: 4px 10px; border-radius: 50px; background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.08); }
         .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
@@ -150,6 +158,25 @@
             <p>Заметки об обновлениях, правках и экспериментах на сайте.</p>
         </div>
         <div class="post-list">
+
+            <!-- НОВАЯ ПРАЗДНИЧНАЯ КАРТОЧКА -->
+            <a href="#" class="post-card reveal featured">
+                <div class="post-date">1 января 2027 · С Новым годом!</div>
+                <h3>🎄 Новогоднее обновление сайта — что поменяли и сделали</h3>
+                <p>Поздравляем с Новым годом! К празднику мы собрали и выкатили крупное обновление. Коротко — что поменяли и сделали:</p>
+                <ul>
+                    <li><strong>Главная:</strong> живой глаз заменён на Minecraft-персонажа — теперь это видео <code>skin.mp4</code> с плавным парением, свечением и 3D-наклоном за курсором.</li>
+                    <li><strong>Профиль:</strong> добавлены плашка о локальной базе и альфа-версии, исправлены вкладки на Android (больше не вылезают за рамки), вкладка «Друзья» открыта только администраторам и владельцу.</li>
+                    <li><strong>Вход/регистрация:</strong> добавлена плашка «без общей базы + альфа-версия», сброс пароля через EmailJS только для Gmail, Яндекс — в разработке.</li>
+                    <li><strong>Магазин Minecraft:</strong> добавлена карточка «Флай» (149 ₽) со своей ссылкой оплаты, обновлены плюсы VIP, кнопка отправки чека блокируется до нажатия «Оплатить».</li>
+                    <li><strong>Оптимизация под Android и Telegram WebView:</strong> отключены тяжёлые blur/градиентные анимации на мобильных, ускорена прокрутка, убраны лаги в магазине и на других страницах.</li>
+                    <li><strong>Документы:</strong> обновлена лицензия (раздел «Дополнения и изменения», changelog) и добавлен файл <code>LICENSE.md</code> для GitHub.</li>
+                    <li><strong>Разделы:</strong> «Блог» переименован в «Добавление-изменение» и получил новое оформление.</li>
+                </ul>
+                <p style="margin-top:10px;">Спасибо, что были с нами в этом году. Впереди — ещё больше обновлений и сюрпризов. 🎁</p>
+                <div class="post-tags"><span>Новый год</span><span>Обновление</span><span>Android</span><span>Telegram</span><span>Сайт</span></div>
+            </a>
+
             <a href="#" class="post-card reveal">
                 <div class="post-date">29 декабря 2026</div>
                 <h3>Главная страница: глаз заменён на Minecraft-персонажа</h3>
@@ -189,7 +216,7 @@
         </div>
     </main>
 
-    <footer class="site-footer"><p>&copy; 2026 Black Gradient Eye. Все права защищены. | <a href="license.html">Лицензия</a></p></footer>
+    <footer class="site-footer"><p>&copy; 2026–2027 Black Gradient Eye. Все права защищены. | <a href="license.html">Лицензия</a></p></footer>
 
     <script>
     (function () {
